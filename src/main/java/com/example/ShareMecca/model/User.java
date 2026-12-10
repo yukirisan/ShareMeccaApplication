@@ -3,7 +3,9 @@ package com.example.ShareMecca.model;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.relational.core.mapping.Table;
 
-/** 実験用Model ユーザーのデータを一時的に保持 */
+/**
+ * ユーザー情報を表すエンティティです。ユーザーのID、名前、パスワードを保持
+ */
 @Table("users")
 public class User {
 
@@ -20,28 +22,12 @@ public class User {
   }
 
   // Getter
-  public Long getId() {
-    return id;
-  }
-
-  public String getName() {
-    return name;
-  }
-
-  public String getPassword() {
-    return password;
-  }
+  public Long getId() { return id; }
+  public String getName() { return name; }
+  public String getPassword() { return password; }
 
   // Setter
-  public void setId(Long id) {
-    this.id = id;
-  }
-
-  public void setName(String name) {
-    this.name = name;
-  }
-
-  public void setPassword(String password) {
-    this.password = password;
-  }
+  public void setId(Long id) { this.id = id; }
+  public void setName(String name) { this.name = name; }
+  public void setPassword(String password) { this.password = password; }
 }
