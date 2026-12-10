@@ -1,1 +1,19 @@
-<header xmlns:th="http://www.thymeleaf.org" th:fragment="siteHeader" class="site-header"><div class="site-header-inner"><a th:href="@{/}" class="site-logo">みんなの聖地巡礼マップ ーてくてくー</a><span class="header-user" th:text="${loginUserName}"></span><details class="nav-menu"><summary aria-label="メニューを開く">☰</summary><nav aria-label="サイトメニュー"><a th:href="@{/search}">聖地を検索</a><a th:href="@{/japanMap}">地図から探す</a><a th:href="@{/mypage}">マイページ</a><a th:href="@{/account}">アカウント情報</a><a th:href="@{/sacred-places/new}">聖地を作成</a><a th:href="@{/lists}">聖地リスト</a><a th:href="@{/logout}">ログアウト</a></nav></details></div></header>
+<header xmlns:th="http://www.thymeleaf.org"
+    th:fragment="siteHeader" class="site-header">
+  <div class="site-header-inner">
+    <a th:href="@{/}" class="site-logo">みんなの聖地巡礼マップ ーてくてくー</a>
+    <span class="header-user" th:text="${loginUserName}"></span>
+    <details class="nav-menu">
+      <summary aria-label="メニューを開く">☰</summary>
+      <nav aria-label="サイトメニュー">
+        <a th:href="@{/search}">聖地を検索</a>
+        <a th:href="@{/japanMap}">地図から探す</a>
+        <a th:href="@{/mypage}">マイページ</a>
+        <a th:href="@{/account}">アカウント情報</a>
+        <a th:href="@{/sacred-places/new}">聖地を作成</a>
+        <a th:href="@{/lists}">聖地リスト</a>
+        <a th:href="@{/logout}">ログアウト</a>
+      </nav>
+    </details>
+  </div>
+</header>

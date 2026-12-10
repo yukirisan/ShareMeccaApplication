@@ -1,1 +1,17 @@
-<header xmlns:th="http://www.thymeleaf.org" th:fragment="guestHeader" class="site-header"><div class="site-header-inner"><a th:href="@{/}" class="site-logo">みんなの聖地巡礼マップ ーてくてくー</a><a class="header-action" th:href="@{/register}">新規登録</a><a class="header-action" th:href="@{/login}">ログイン</a><details class="nav-menu"><summary aria-label="メニューを開く">☰</summary><nav aria-label="サイトメニュー"><a th:href="@{/search}">聖地を検索</a><a th:href="@{/japanMap}">地図から探す</a><a th:href="@{/login}">ログイン</a><a th:href="@{/register}">新規登録</a></nav></details></div></header>
+<header xmlns:th="http://www.thymeleaf.org"
+    th:fragment="guestHeader" class="site-header">
+  <div class="site-header-inner">
+    <a th:href="@{/}" class="site-logo">みんなの聖地巡礼マップ ーてくてくー</a>
+    <a class="header-action" th:href="@{/register}">新規登録</a>
+    <a class="header-action" th:href="@{/login}">ログイン</a>
+    <details class="nav-menu">
+      <summary aria-label="メニューを開く">☰</summary>
+      <nav aria-label="サイトメニュー">
+        <a th:href="@{/search}">聖地を検索</a>
+        <a th:href="@{/japanMap}">地図から探す</a>
+        <a th:href="@{/login}">ログイン</a>
+        <a th:href="@{/register}">新規登録</a>
+      </nav>
+    </details>
+  </div>
+</header>
