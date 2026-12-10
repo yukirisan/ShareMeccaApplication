@@ -338,7 +338,7 @@ class PortalIntegrationTest {
     Long b = service.savePlace(null, user, form("トップ掲載"), List.of());
     jdbc.update(
         "INSERT INTO homepage_featured_places(sacred_place_id,display_order) VALUES (?,?)", b, 1);
-    assertEquals(List.of(b), service.homePlaces().stream().map(PlaceView::id).toList());
+    assertEquals(List.of(b), service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
     jdbc.update("INSERT INTO admin_user_management(user_id,display_order) VALUES (?,?)", user, 1);
     ListForm empty = new ListForm();
     empty.setTitle("概要なし");
@@ -350,7 +350,7 @@ class PortalIntegrationTest {
     service.deletePlace(b, user);
     assertEquals(
         0, jdbc.queryForObject("SELECT COUNT(*) FROM homepage_featured_places", Integer.class));
-    assertEquals(List.of(a), service.homePlaces().stream().map(PlaceView::id).toList());
+    assertEquals(List.of(a), service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
   }
 
   @Test
