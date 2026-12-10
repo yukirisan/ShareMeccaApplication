@@ -11,8 +11,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
+@RequestMapping("/lists")
 public class ListController {
   private final PortalService service;
 
@@ -24,14 +26,14 @@ public class ListController {
     return (Long) session.getAttribute("loginUserId");
   }
 
-  @GetMapping("/lists")
+  @GetMapping
   public String lists(HttpSession s, Model m) {
     if (user(s) == null) return "redirect:/login";
     m.addAttribute("lists", service.ownLists(user(s)));
     return "lists";
   }
 
-  @GetMapping("/lists/new")
+  @GetMapping("/new")
   public String newList(HttpSession s, Model m) {
     if (user(s) == null) return "redirect:/login";
     m.addAttribute("form", new ListForm());
@@ -39,7 +41,7 @@ public class ListController {
     return "list-form";
   }
 
-  @GetMapping("/lists/{id}")
+  @GetMapping("/{id}")
   public String listDetail(@PathVariable("id") Long id, HttpSession s, Model m) {
     ListView l = service.list(id);
     m.addAttribute("list", l);
@@ -48,7 +50,7 @@ public class ListController {
     return "list-detail";
   }
 
-  @GetMapping("/lists/{id}/edit")
+  @GetMapping("/{id}/edit")
   public String editList(@PathVariable("id") Long id, HttpSession s, Model m) {
     if (user(s) == null) return "redirect:/login";
     m.addAttribute("form", service.editList(id, user(s)));
@@ -56,13 +58,13 @@ public class ListController {
     return "list-form";
   }
 
-  @PostMapping("/lists")
+  @PostMapping
   public String createList(
       @ModelAttribute("form") ListForm f, BindingResult e, HttpSession s, Model m) {
     return saveList(null, f, e, s, m);
   }
 
-  @PostMapping("/lists/{id}/edit")
+  @PostMapping("/{id}/edit")
   public String updateList(
       @PathVariable("id") Long id,
       @ModelAttribute("form") ListForm f,
@@ -91,7 +93,7 @@ public class ListController {
     m.addAttribute("places", service.search(""));
   }
 
-  @PostMapping("/lists/{id}/delete")
+  @PostMapping("/{id}/delete")
   public String deleteList(@PathVariable("id") Long id, HttpSession s) {
     if (user(s) == null) return "redirect:/login";
     service.deleteList(id, user(s));

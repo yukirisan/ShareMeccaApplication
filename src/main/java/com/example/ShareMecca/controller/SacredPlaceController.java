@@ -17,10 +17,12 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 
 @Controller
+@RequestMapping("/sacred-places")
 public class SacredPlaceController {
   private final PortalService service;
   private final PhotoStorageService storage;
@@ -35,7 +37,7 @@ public class SacredPlaceController {
     return (Long) session.getAttribute("loginUserId");
   }
 
-  @GetMapping("/sacred-places/new")
+  @GetMapping("/new")
   public String newPlace(HttpSession s, Model m) {
     if (user(s) == null) return "redirect:/login";
     m.addAttribute("form", new PlaceForm());
@@ -43,7 +45,7 @@ public class SacredPlaceController {
     return "place-form";
   }
 
-  @GetMapping("/sacred-places/{id}")
+  @GetMapping("/{id}")
   public String detail(@PathVariable("id") Long id, HttpSession s, Model m) {
     PlaceView p = service.place(id);
     m.addAttribute("place", p);
@@ -53,7 +55,7 @@ public class SacredPlaceController {
     return "place-detail";
   }
 
-  @GetMapping("/sacred-places/{id}/edit")
+  @GetMapping("/{id}/edit")
   public String editPlace(@PathVariable("id") Long id, HttpSession s, Model m) {
     if (user(s) == null) return "redirect:/login";
     m.addAttribute("form", service.editPlace(id, user(s)));
@@ -61,7 +63,7 @@ public class SacredPlaceController {
     return "place-form";
   }
 
-  @PostMapping("/sacred-places")
+  @PostMapping
   public String createPlace(
       @ModelAttribute("form") PlaceForm f,
       BindingResult errors,
@@ -71,7 +73,7 @@ public class SacredPlaceController {
     return savePlace(null, f, errors, photos, s, m);
   }
 
-  @PostMapping("/sacred-places/{id}/edit")
+  @PostMapping("/{id}/edit")
   public String updatePlace(
       @PathVariable("id") Long id,
       @ModelAttribute("form") PlaceForm f,
@@ -126,7 +128,7 @@ public class SacredPlaceController {
     m.addAttribute("photos", id == null ? List.of() : service.photos(id));
   }
 
-  @PostMapping("/sacred-places/{id}/delete")
+  @PostMapping("/{id}/delete")
   public String deletePlace(@PathVariable("id") Long id, HttpSession s) {
     if (user(s) == null) return "redirect:/login";
     service.deletePlace(id, user(s));

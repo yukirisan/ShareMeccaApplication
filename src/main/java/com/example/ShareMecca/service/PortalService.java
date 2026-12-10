@@ -107,7 +107,8 @@ public class PortalService {
     f.setTitle(p.title());
     f.setComment(p.comment());
     f.setExternalUrl(p.externalUrl());
-    f.setLocationIds(repo.locations(id).stream().map(LocationView::id).toList());
+    f.setLocationIds(
+        repo.locations(id).stream().map(value -> Objects.requireNonNull(value).id()).toList());
     return f;
   }
 
@@ -118,7 +119,8 @@ public class PortalService {
     ListForm f = new ListForm();
     f.setTitle(l.title());
     f.setComment(l.comment());
-    f.setSacredPlaceIds(repo.listPlaces(id).stream().map(PlaceView::id).toList());
+    f.setSacredPlaceIds(
+        repo.listPlaces(id).stream().map(value -> Objects.requireNonNull(value).id()).toList());
     return f;
   }
 
@@ -169,7 +171,9 @@ public class PortalService {
         comment = text(form.getComment(), 5000, "説明", true),
         external = url(form.getExternalUrl());
     List<Long> selected = ids(form.getLocationIds());
-    Set<Long> known = new HashSet<>(repo.allLocations().stream().map(LocationView::id).toList());
+    Set<Long> known =
+        new HashSet<>(
+            repo.allLocations().stream().map(value -> Objects.requireNonNull(value).id()).toList());
     if (!known.containsAll(selected)) throw new IllegalArgumentException("登録済みの場所を選択してください。");
     List<String> lats = form.getLatitudes() == null ? List.of() : form.getLatitudes();
     List<String> lngs = form.getLongitudes() == null ? List.of() : form.getLongitudes();
@@ -187,7 +191,7 @@ public class PortalService {
       throw new IllegalArgumentException("場所を1か所以上選択してください。");
     List<PhotoView> old = id == null ? List.of() : repo.photos(id);
     List<Long> remove = ids(form.getRemovePhotoIds());
-    if (!old.stream().map(PhotoView::id).toList().containsAll(remove))
+    if (!old.stream().map(value -> Objects.requireNonNull(value).id()).toList().containsAll(remove))
       throw new IllegalArgumentException("削除する写真の指定が正しくありません。");
     if (old.size() - remove.size() + newPhotos.size() > 5)
       throw new IllegalArgumentException("写真は合計5枚まで登録できます。");
@@ -214,7 +218,8 @@ public class PortalService {
   @Transactional
   public void deletePlace(Long id, Long user) {
     checkOwner(id, user, false, true);
-    List<String> urls = repo.photos(id).stream().map(PhotoView::photoUrl).toList();
+    List<String> urls =
+        repo.photos(id).stream().map(value -> Objects.requireNonNull(value).photoUrl()).toList();
     repo.deletePlace(id, user);
     deleteFilesAfterCommit(urls);
   }
@@ -244,7 +249,9 @@ public class PortalService {
         comment = text(form.getComment(), 5000, "概要", true);
     List<Long> selected = ids(form.getSacredPlaceIds());
     if (selected.size() > 500) throw new IllegalArgumentException("聖地は500件以内で選択してください。");
-    Set<Long> known = new HashSet<>(repo.search("").stream().map(PlaceView::id).toList());
+    Set<Long> known =
+        new HashSet<>(
+            repo.search("").stream().map(value -> Objects.requireNonNull(value).id()).toList());
     if (!known.containsAll(selected)) throw new IllegalArgumentException("存在しない聖地が含まれています。");
     Long listId = id;
     if (listId == null) listId = repo.insertList(user, title, comment);
