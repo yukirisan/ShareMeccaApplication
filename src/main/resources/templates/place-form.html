@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>聖地の登録・編集 | てくてく</title>
+<link rel="stylesheet" th:href="@{/css/common-header.css}"><link rel="stylesheet" th:href="@{/css/portal.css}"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
+<th:block th:if="${isLoggedIn}"><div th:replace="~{fragments/header :: siteHeader}"></div></th:block>
+<th:block th:unless="${isLoggedIn}"><div th:replace="~{fragments/header-guest :: guestHeader}"></div></th:block>
+<main><a class="back-link" th:href="@{/mypage}">← マイページへ</a><section class="card form-card">
+<p class="eyebrow">SACRED PLACE</p><h1 th:text="${postId == null ? '聖地を登録する' : '聖地を編集する'}"></h1>
+<p class="error" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
+<form th:action="${postId == null} ? @{/sacred-places} : @{/sacred-places/{id}/edit(id=${postId})}" method="post" enctype="multipart/form-data" th:object="${form}">
+<input type="hidden" name="_csrf" th:value="${csrfToken}">
+<label for="title">名前 <span class="required">必須</span></label><input id="title" th:field="*{title}" required maxlength="100">
+<label for="comment">説明 <span class="required">必須</span></label><textarea id="comment" th:field="*{comment}" required maxlength="5000" rows="7"></textarea>
+<label for="externalUrl">関連URL（任意）</label><input id="externalUrl" th:field="*{externalUrl}" type="url" placeholder="https://example.com">
+<fieldset><legend>位置情報 <span class="required">1か所以上</span></legend><p class="hint">登録済みの場所を選ぶか、地図をクリックして新しい場所を追加します。保存時に登録されます。</p>
+<div id="location-map" class="map"></div>
+<div class="location-options"><label class="check-option" th:each="l : ${locations}"><input type="checkbox" name="locationIds" th:value="${l.id}" th:checked="${form.locationIds != null and #lists.contains(form.locationIds,l.id)}" th:attr="data-lat=${l.latitude},data-lng=${l.longitude}"><span th:text="|緯度 ${l.latitude} ／ 経度 ${l.longitude}|"></span></label></div>
+<h3>新しい場所</h3><p class="hint">地図が使えない場合も、下の座標欄から入力できます。</p>
+<div id="new-coordinates"><div class="coordinate-row" th:each="lat,stat : ${form.latitudes}"><label>緯度<input name="latitudes" th:value="${lat}" type="number" min="-90" max="90" step="0.0000001"></label><label>経度<input name="longitudes" th:value="${form.longitudes != null and stat.index lt #lists.size(form.longitudes) ? form.longitudes[stat.index] : ''}" type="number" min="-180" max="180" step="0.0000001"></label><button class="remove-coordinate secondary" type="button">除去</button></div>
+<div class="coordinate-row" th:if="${#lists.isEmpty(form.latitudes)}"><label>緯度<input name="latitudes" type="number" min="-90" max="90" step="0.0000001"></label><label>経度<input name="longitudes" type="number" min="-180" max="180" step="0.0000001"></label><button class="remove-coordinate secondary" type="button">除去</button></div></div>
+<button id="add-coordinate" class="secondary" type="button">＋ 座標欄を追加</button><p id="map-message" class="hint" role="status"></p>
+</fieldset>
+<label for="photos">写真（任意・合計5枚まで）</label><input id="photos" name="photos" type="file" accept="image/png,image/jpeg" multiple>
+<p class="hint">PNG・JPEG、1枚5MB以内。入力エラーの場合は新しい写真を再選択してください。</p>
+<div class="existing-photos"><label th:each="p : ${photos}"><img th:src="${p.photoUrl}" alt="登録済み写真"><span><input type="checkbox" name="removePhotoIds" th:value="${p.id}" th:checked="${form.removePhotoIds != null and #lists.contains(form.removePhotoIds,p.id)}"> この写真を削除</span></label></div>
+<div class="form-actions"><button class="large" type="submit">保存する</button><a th:href="${postId == null} ? @{/mypage} : @{/sacred-places/{id}(id=${postId})}">キャンセル</a></div></form>
+<section class="delete-area" th:if="${postId != null}"><h2>聖地を削除する</h2><p>関連する写真とリスト内の登録も削除されます。場所自体は残ります。</p>
+<form th:action="@{/sacred-places/{id}/delete(id=${postId})}" method="post" onsubmit="return confirm('この聖地を削除しますか？元には戻せません。');"><input type="hidden" name="_csrf" th:value="${csrfToken}"><button class="danger" type="submit">この聖地を削除する</button></form></section>
+</section></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script th:src="@{/js/portal-map.js}" defer></script></body></html>

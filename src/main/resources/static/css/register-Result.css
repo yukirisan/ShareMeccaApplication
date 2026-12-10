@@ -1,0 +1,289 @@
+body.register-result-page {
+	min-height: 100vh;
+	margin: 0;
+	color: #513b4b;
+	background:
+		radial-gradient(ellipse at 8% 18%, rgba(255, 219, 232, 0.62), transparent 28rem),
+		radial-gradient(ellipse at 94% 46%, rgba(255, 235, 206, 0.55), transparent 30rem),
+		#fffaf8;
+	font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+body.register-result-page .site-header {
+	background: linear-gradient(110deg, #a94d78, #c45d83);
+	box-shadow: 0 4px 18px rgba(114, 55, 81, 0.16);
+}
+
+body.register-result-page .header-action-button {
+	border-radius: 999px;
+}
+
+body.register-result-page .hamburger-button {
+	border-radius: 12px;
+}
+
+.confirm-container {
+	box-sizing: border-box;
+	padding: 48px 20px 72px;
+}
+
+.confirm-card {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 700px;
+	margin: 0 auto;
+	padding: 38px 48px;
+	border: 1px solid #f0d7e0;
+	border-radius: 30px;
+	background: rgba(255, 255, 255, 0.95);
+	box-shadow: 0 18px 48px rgba(151, 84, 111, 0.13);
+}
+
+.confirm-heading {
+	margin-bottom: 24px;
+	text-align: center;
+}
+
+.confirm-icon {
+	display: grid;
+	width: 62px;
+	height: 62px;
+	margin: 0 auto 15px;
+	place-items: center;
+	border-radius: 21px;
+	background: linear-gradient(145deg, #fce4ed, #f7eafa);
+	color: #b4577c;
+	font-size: 34px;
+	font-weight: 700;
+}
+
+.confirm-card.is-error .confirm-icon {
+	background: #fff0ef;
+	color: #b65353;
+}
+
+.confirm-eyebrow {
+	margin: 0 0 6px;
+	color: #bd718e;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+}
+
+.confirm-card.is-error .confirm-eyebrow {
+	color: #b65353;
+}
+
+.confirm-card h1 {
+	margin: 0;
+	color: #673d59;
+	font-size: clamp(24px, 4vw, 32px);
+	letter-spacing: 0.04em;
+	line-height: 1.4;
+}
+
+.confirm-card.is-error h1 {
+	color: #74494b;
+}
+
+.confirm-message,
+.confirm-submessage {
+	margin: 0 0 22px;
+	color: #786575;
+	line-height: 1.8;
+	text-align: center;
+}
+
+.confirm-message {
+	padding: 13px 16px;
+	border: 1px solid #f0d7e0;
+	border-radius: 16px;
+	background: #fff7fa;
+	color: #8d536d;
+}
+
+.confirm-card.is-error .confirm-message {
+	border-color: #f1d4d1;
+	background: #fff7f6;
+	color: #8e5551;
+}
+
+.confirm-submessage {
+	margin-top: 24px;
+}
+
+.confirm-group {
+	margin-bottom: 20px;
+}
+
+.confirm-group label {
+	display: block;
+	margin-bottom: 8px;
+	color: #68435c;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.credential-value,
+.password-display {
+	box-sizing: border-box;
+	min-height: 54px;
+	margin: 0;
+	padding: 15px 17px;
+	border: 1px solid #ead4de;
+	border-radius: 14px;
+	background: #fffafd;
+	color: #513b4b;
+	font-size: 16px;
+	overflow-wrap: anywhere;
+}
+
+.password-display {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 5px 8px 5px 17px;
+}
+
+.password-display input {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+}
+
+.password-display button {
+	display: grid;
+	width: 42px;
+	height: 42px;
+	flex: 0 0 42px;
+	padding: 9px;
+	place-items: center;
+	border: 1px solid #e8c3d2;
+	border-radius: 50%;
+	background: #fff5f8;
+	color: #a94d78;
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s;
+}
+
+.password-display button:hover {
+	border-color: #d79ab1;
+	background: #fce8ef;
+}
+
+.password-display svg {
+	width: 22px;
+	height: 22px;
+	fill: none;
+	stroke: currentColor;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.8;
+}
+
+.password-display svg[hidden] {
+	display: none;
+}
+
+.password-hint {
+	margin: -6px 0 0;
+	color: #987e8d;
+	font-size: 13px;
+	line-height: 1.7;
+	text-align: center;
+}
+
+.confirm-buttons {
+	display: flex;
+	justify-content: center;
+	margin-top: 30px;
+}
+
+.confirm-buttons a {
+	display: inline-flex;
+	min-width: 190px;
+	min-height: 50px;
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	padding: 0 22px;
+	border-radius: 999px;
+	font-size: 15px;
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.complete-button {
+	background: linear-gradient(135deg, #d8799c, #bd5b84);
+	box-shadow: 0 9px 20px rgba(170, 87, 120, 0.2);
+	color: white;
+}
+
+.complete-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 13px 24px rgba(170, 87, 120, 0.28);
+}
+
+.back-button {
+	border: 1px solid #e8c3d2;
+	background: #fff7fa;
+	color: #a94d78;
+}
+
+.back-button:hover {
+	transform: translateY(-2px);
+	background: #fce8ef;
+}
+
+.register-result-page :focus-visible {
+	outline: 3px solid #915878;
+	outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+	.confirm-container {
+		padding: 28px 16px 48px;
+	}
+
+	.confirm-card {
+		padding: 30px 22px;
+		border-radius: 26px;
+	}
+
+	body.register-result-page .site-header-inner {
+		gap: 7px;
+		padding-right: 12px;
+		padding-left: 12px;
+	}
+
+	body.register-result-page .site-logo {
+		flex: 1;
+		min-width: 0;
+		font-size: 14px;
+		line-height: 1.4;
+	}
+
+	body.register-result-page .header-action-button {
+		min-width: 0;
+		min-height: 36px;
+		padding: 0 7px;
+		font-size: 12px;
+	}
+
+	body.register-result-page .hamburger-button {
+		width: 38px;
+		height: 38px;
+		flex: 0 0 38px;
+	}
+
+	.confirm-buttons a {
+		width: 100%;
+	}
+}

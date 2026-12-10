@@ -1,0 +1,224 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+header {
+    background-color: #286b57;
+    color: white;
+    padding: 20px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.search-panel {
+    max-width: 800px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+}
+
+.search-panel h1 {
+    margin: 0 0 12px;
+    color: #286b57;
+    font-size: 22px;
+    text-align: center;
+}
+
+.map-search-form {
+    display: flex;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 6px;
+    border-radius: 10px;
+    background-color: white;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.map-search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 0;
+    outline: none;
+    background: none;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.map-search-form input:focus-visible {
+    outline: 2px solid #b5452f;
+    outline-offset: -2px;
+}
+
+.map-search-form button {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 0;
+    border-radius: 8px;
+    background-color: #b5452f;
+    color: white;
+    cursor: pointer;
+}
+
+.map-search-form button:hover {
+    background-color: #96361f;
+}
+
+.map-search-form button:focus-visible {
+    outline: 3px solid #b5452f;
+    outline-offset: 2px;
+}
+
+.map-area {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 16px;
+}
+
+.map-text-search {
+    margin-bottom: 20px;
+    padding: 18px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.map-text-search label {
+    display: block;
+    margin-bottom: 8px;
+    color: #286b57;
+    font-weight: 700;
+}
+
+.map-text-search-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.map-text-search input {
+    box-sizing: border-box;
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #cbd5cf;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.map-text-search input:focus {
+    border-color: #286b57;
+    outline: 2px solid rgba(40, 107, 87, 0.18);
+}
+
+.map-text-search button {
+    min-width: 82px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #286b57;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.map-text-search button:hover {
+    background: #1e5142;
+}
+
+.map-search-message {
+    margin: -10px 0 20px;
+    color: #a94442;
+    font-weight: 700;
+}
+
+.map-data-message {
+    margin: -10px 0 20px;
+    color: #555;
+}
+
+.map-data-error {
+    color: #a94442;
+}
+
+/* 日本地図 */
+#japanSvg {
+    display: block;
+    width: 100%;
+    max-height: calc(100vh - 200px);   /* 画面の高さにおさまるようにする */
+    background-color: #f7f4ec;
+    border: 1px solid #ccc;
+}
+
+/* 都道府県1つ分 */
+.pref {
+    fill: #d6d8cf;          /* 聖地なし：グレー */
+    stroke: white;          /* 県のさかいめの線 */
+    stroke-width: 1;
+    cursor: pointer;
+}
+
+.pref.has-spot {
+    fill: #286b57;          /* 聖地あり：緑 */
+}
+
+/* マウスをのせたら色が少し変わる */
+.pref:hover {
+    fill: #b8bcae;
+}
+
+.pref.has-spot:hover {
+    fill: #3f8f76;
+}
+
+/* マウスをのせたときに出る県の名前 */
+#prefLabel {
+    position: fixed;        /* 画面のどこにでも置けるようにする */
+    display: none;          /* 最初はかくす */
+    padding: 4px 10px;
+    background-color: white;
+    border: 1px solid #286b57;
+    border-radius: 6px;
+    pointer-events: none;   /* 名前の上でもクリックできるように */
+}
+
+/* 県の地図（Leaflet） */
+#prefView {
+    display: none;          /* 最初はかくす */
+}
+
+#map {
+    height: 600px;          /* 高さがないと地図が出ない */
+}
+
+@media (max-width: 480px) {
+    .map-search-form input {
+        padding: 10px;
+    }
+
+    .map-search-form button {
+        width: 42px;
+        height: 42px;
+    }
+}

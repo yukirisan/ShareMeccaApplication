@@ -1,0 +1,225 @@
+:root {
+    color-scheme: light;
+    font-family: "Yu Gothic", "Meiryo", sans-serif;
+    color: #23312c;
+    background: #f3f6f4;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 0.65rem 0.9rem;
+    color: #fff;
+    background: #28735a;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(0.94);
+}
+
+.admin-login {
+    width: min(440px, calc(100% - 2rem));
+    margin: 8vh auto;
+    padding: 2rem;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 32px #1c3e2b14;
+}
+
+.admin-login h1 {
+    margin-bottom: 0.5rem;
+}
+
+.admin-login form {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.admin-login input,
+.position-input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid #c9d5cf;
+    border-radius: 5px;
+}
+
+.back-link,
+.admin-nav a {
+    color: #21694f;
+}
+
+.notice,
+.success,
+.error {
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+}
+
+.notice {
+    background: #fff5d8;
+}
+
+.success {
+    background: #e2f5e9;
+    color: #195f3e;
+}
+
+.error {
+    background: #ffebeb;
+    color: #9c2525;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem max(1.25rem, calc((100% - 1180px) / 2));
+    color: #fff;
+    background: #205b46;
+}
+
+.brand {
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.secondary-button {
+    background: #fff;
+    color: #205b46;
+}
+
+.admin-main {
+    width: min(1180px, calc(100% - 2rem));
+    margin: 1.5rem auto 4rem;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
+    padding: 1rem;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+}
+
+.pagination[hidden] {
+    display: none;
+}
+
+.pagination button {
+    min-width: 2.5rem;
+    padding: 0.45rem 0.65rem;
+    color: #21694f;
+    background: #fff;
+    border: 1px solid #c9d5cf;
+}
+
+.pagination button[aria-current="page"] {
+    color: #fff;
+    background: #28735a;
+    border-color: #28735a;
+}
+
+.pagination-ellipsis {
+    padding: 0 0.2rem;
+}
+
+.admin-section {
+    scroll-margin-top: 1rem;
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.admin-section h1,
+.admin-section h2 {
+    margin-top: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e1e9e4;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    white-space: nowrap;
+    background: #f7faf8;
+}
+
+td form {
+    margin: 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.danger-button {
+    background: #a43838;
+}
+
+.description {
+    max-width: 34rem;
+    margin: 0.35rem 0 0;
+    overflow-wrap: anywhere;
+    color: #64736c;
+    white-space: pre-wrap;
+}
+
+.position-input {
+    width: 5rem;
+}
+
+@media (max-width: 640px) {
+    .admin-header {
+        padding: 0.8rem 1rem;
+    }
+
+    .admin-main {
+        width: calc(100% - 1rem);
+    }
+
+    .admin-section {
+        padding: 1rem 0.75rem;
+    }
+}

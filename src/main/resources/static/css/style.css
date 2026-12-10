@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5f5;
+    color: #222;
+}
+
+header {
+    padding: 16px 20px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header p {
+    margin: 6px 0 0;
+    color: #666;
+}
+
+#map {
+    width: 100%;
+    height: 75vh;
+    margin-top: 0px;
+}
+
+.guide {
+    background: white;
+    padding: 14px 20px;
+    line-height: 1.7;
+}
+
+/* 聖地登録モーダル */
+#sacredPlaceDialog {
+    width: min(90%, 500px);
+    max-height: 85vh;
+    overflow-y: auto;
+    border: none;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+#sacredPlaceDialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+}
+
+.modal-close {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.coordinate-info {
+    padding: 10px;
+    margin-bottom: 16px;
+    background: #f3f3f3;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.coordinate-info p {
+    margin: 4px 0;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#submitPlaceButton {
+    color: white;
+    background: #287a50;
+}
+
+#submitPlaceButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#formMessage {
+    color: #c0392b;
+    font-size: 14px;
+}
+
+
+.sacred-place-popup {
+    width: 260px;
+}
+
+.sacred-place-popup h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.sacred-place-popup label {
+    display: block;
+    margin: 8px 0 4px;
+    font-weight: bold;
+}
+
+.sacred-place-popup textarea,
+.sacred-place-popup input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.sacred-place-popup textarea {
+    height: 80px;
+    resize: vertical;
+}
+
+.sacred-place-popup button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    border: none;
+    border-radius: 5px;
+    background: #287a50;
+    color: white;
+    cursor: pointer;
+}
+
+.sacred-place-popup button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sacred-place-popup .form-message {
+    color: #c0392b;
+    font-size: 12px;
+}

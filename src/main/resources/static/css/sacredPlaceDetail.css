@@ -1,0 +1,235 @@
+html,
+body {
+	margin: 0;
+	font-family: sans-serif;
+	background-color: #f5f5f5;
+	color: #333;
+}
+
+/* ===== まん中 ===== */
+main {
+	max-width: 800px;
+	margin: 0 auto;
+	padding: 20px 16px 48px;
+}
+
+/* 地図に戻る */
+.back-link {
+	display: inline-block;
+	margin-bottom: 12px;
+	color: #286b57;
+	text-decoration: none;
+}
+
+.back-link:hover {
+	text-decoration: underline;
+}
+
+/* ===== 上：地図 ===== */
+#placeMap {
+	height: 320px;                   /* 高さがないと地図が出ない */
+	margin-bottom: 20px;
+	border-radius: 16px;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== まん中：聖地のカード ===== */
+.place-card {
+	padding: 24px;
+	border-radius: 16px;
+	background-color: white;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* 聖地名（下に線） */
+.place-title {
+	margin: 0 0 6px;
+	padding-bottom: 10px;
+	border-bottom: 2px solid #eee;
+	font-size: 24px;
+	overflow-wrap: anywhere;         /* 長い名前でも、はみ出さない */
+}
+
+.poster {
+	margin: 0 0 20px;
+	color: #888;
+	font-size: 14px;
+}
+
+/* メモ */
+.memo-box {
+	margin-bottom: 20px;
+	padding: 16px;
+	border-radius: 12px;
+	background-color: #f7f7f5;
+}
+
+.memo-box h2 {
+	margin: 0 0 6px;
+	color: #286b57;
+	font-size: 14px;
+}
+
+.memo {
+	margin: 0;
+	line-height: 1.8;
+	white-space: pre-wrap;           /* 改行をそのまま出す */
+}
+
+/* 写真（ないときは NO IMAGE） */
+.place-photo,
+.photo-empty {
+	width: 100%;
+	height: 280px;
+	margin-bottom: 20px;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+.photo-empty {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	background-color: #c8c8c8;
+	color: white;
+	font-size: 22px;
+	letter-spacing: 3px;
+}
+
+.photo-empty .camera {
+	font-size: 26px;
+	filter: grayscale(1) brightness(3);   /* 📷 を白っぽくする */
+}
+
+/* URL */
+.url-area {
+	margin: 0 0 20px;
+}
+
+.url-area a {
+	color: #286b57;
+}
+
+/* Googleマップで開く・URLをコピー */
+.action-buttons {
+	display: flex;
+	gap: 12px;
+}
+
+.action-button {
+	flex: 1;
+	padding: 12px 0;
+	border: 1px solid #286b57;
+	border-radius: 8px;
+	background-color: white;
+	color: #286b57;
+	font-size: 15px;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.action-button:hover {
+	background-color: #eaf3ef;
+}
+
+/* ===== 下：投稿の編集ボタン ===== */
+.edit-area {
+    margin-top: 28px;
+    text-align: center;
+}
+
+.edit-button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    border: 2px solid #e0457b;
+    border-radius: 40px;
+    background-color: white;
+    color: #e0457b;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.edit-button:hover {
+    background-color: #e0457b;
+    color: white;
+}
+
+.edit-button:focus-visible {
+    outline: 3px solid #e0457b;
+    outline-offset: 4px;
+}
+
+/* ===== スマホなど、画面がせまいとき ===== */
+@media (max-width: 600px) {
+	#placeMap {
+		height: 240px;
+	}
+
+	.action-buttons {
+		flex-direction: column;
+	}
+}
+
+/* ===== 投稿の削除 ===== */
+.delete-area {
+    margin-top: 36px;
+    padding: 24px;
+    border: 1px solid #efcccc;
+    border-radius: 12px;
+    background-color: #fff8f7;
+    text-align: center;
+}
+
+.delete-area h2 {
+    margin: 0 0 10px;
+    color: #a52b2b;
+    font-size: 18px;
+}
+
+.delete-area p {
+    margin: 0 0 20px;
+    color: #755454;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.delete-area .delete-button {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    border: 1px solid #b73535;
+    border-radius: 40px;
+    background-color: #fff;
+    color: #b73535;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-area .delete-button:hover {
+    background-color: #b73535;
+    color: #fff;
+}
+
+.delete-area .delete-button:focus-visible {
+    outline: 3px solid #b73535;
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .delete-area {
+        padding: 20px 16px;
+    }
+}

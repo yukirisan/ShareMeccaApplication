@@ -1,0 +1,121 @@
+html,
+body {
+	margin: 0;
+	font-family: sans-serif;
+	background-color: #f5f5f5;
+	color: #333;
+}
+
+/* ===== まん中 ===== */
+main {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 24px 16px;
+}
+
+h1 {
+	margin: 0 0 20px;
+	font-size: 24px;
+	text-align: center;
+}
+
+/* ===== マップのカード ===== */
+.map-list {
+	display: flex;
+	flex-direction: column;          /* カードをたてにならべる */
+	gap: 16px;
+}
+
+.map-card {
+	display: flex;                   /* 写真・情報・★ を横にならべる */
+	gap: 16px;
+	padding: 16px;
+	background-color: white;
+	border: 1px solid #ccc;
+	border-radius: 12px;
+}
+
+/* 写真（ないときは灰色の四角） */
+.map-photo {
+	flex: 0 0 110px;                 /* 横はばは110pxで固定 */
+	width: 110px;
+	height: 110px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 8px;
+	background-color: #c8c8c8;
+	color: white;
+	object-fit: cover;               /* 本物の写真のときに、きれいに切りぬく */
+}
+
+/* マップ名・概要など */
+.map-info {
+	flex: 1;                         /* 残りの幅を全部使う */
+}
+
+.map-info h2 {
+	margin: 0 0 6px;
+	font-size: 19px;
+}
+
+.map-info h2 a {
+	color: #286b57;
+	text-decoration: none;
+}
+
+.summary {
+	margin: 0 0 10px;
+	color: #555;
+}
+
+/* 作成者・スポット数・最終更新日 */
+.map-meta {
+	display: flex;
+	flex-wrap: wrap;                 /* 入りきらないときは次の行へ */
+	gap: 4px 20px;
+	font-size: 14px;
+	color: #777;
+}
+
+/* ★ ボタン */
+.star-button {
+	align-self: flex-start;          /* 右上に置く */
+	border: none;
+	background: none;
+	color: #f2b01e;                  /* 黄色 */
+	font-size: 28px;
+	cursor: pointer;
+}
+
+/* 0件のとき */
+.empty {
+	color: #888;
+	text-align: center;
+}
+
+/* ===== ページ切りかえ ===== */
+.pagination {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 32px;
+}
+
+.pagination a {
+	width: 36px;
+	height: 36px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	color: #333;
+	text-decoration: none;
+}
+
+/* 今いるページ（四角でかこむ） */
+.pagination a.is-current {
+	border-color: #333;
+	font-weight: bold;
+}

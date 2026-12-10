@@ -1,0 +1,156 @@
+.registration-message {
+    padding: 12px 14px;
+    border-radius: 8px;
+}
+
+.registration-message:empty {
+    display: none;
+}
+
+.registration-message.success {
+    background: #eaf3ef;
+    color: #286b57;
+}
+
+.registration-message.error {
+    background: #fff1f1;
+    color: #9b2d2d;
+}
+
+.map-description {
+    margin: 0 0 18px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+}
+
+.map-cover-photo {
+    width: 100%;
+    max-height: 280px;
+    margin-bottom: 18px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.registration-field {
+    margin: 0 0 18px;
+}
+
+.registration-field label,
+.photo-upload-field label,
+.registration-url-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #286b57;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.registration-field input,
+.registration-field textarea,
+.registration-url-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd6d1;
+    border-radius: 8px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+}
+
+.registration-field input,
+.registration-url-field input {
+    min-height: 46px;
+}
+
+.registration-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.registration-field input:focus,
+.registration-field textarea:focus,
+.registration-url-field input:focus {
+    border-color: #286b57;
+    outline: 3px solid rgba(40, 107, 87, 0.12);
+}
+
+.photo-upload-field {
+    margin: 0 0 20px;
+}
+
+.photo-upload-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #aabbb3;
+    border-radius: 8px;
+    background: #f7f7f5;
+}
+
+.field-help {
+    margin: 7px 0 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.registration-url-field {
+    margin-top: 0;
+}
+
+.location-status {
+    margin: 0 0 18px;
+    color: #286b57;
+    font-size: 14px;
+}
+
+.action-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.secondary-action {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.map-place-management {
+    margin-top: 24px;
+}
+
+.map-place-options {
+    padding: 0;
+    list-style: none;
+}
+
+.map-place-options li {
+    padding: 16px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.map-place-options li label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.map-place-options li img {
+    display: block;
+    max-width: 180px;
+    height: auto;
+    margin-top: 8px;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .place-card {
+        padding: 20px 16px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+}

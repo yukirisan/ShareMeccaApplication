@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>トップ | てくてく</title>
+<link rel="stylesheet" th:href="@{/css/common-header.css}"><link rel="stylesheet" th:href="@{/css/portal.css}"></head><body>
+<th:block th:if="${isLoggedIn}"><div th:replace="~{fragments/header :: siteHeader}"></div></th:block>
+<th:block th:unless="${isLoggedIn}"><div th:replace="~{fragments/header-guest :: guestHeader}"></div></th:block>
+<main><section class="hero"><p class="eyebrow">「好き」が見つかる、つながる。</p><h1>思い出の場所を、<br>みんなの聖地に。</h1><p>聖地を見つけて、あなただけの巡礼リストを作りましょう。</p>
+<div class="actions"><a class="button" th:href="@{/sacred-places/new}">聖地を登録する</a><a class="button secondary" th:href="@{/japanMap}">地図から探す</a></div></section><form class="search" th:action="@{/search}" method="get"><label for="q">キーワードで聖地を探す</label>
+<div class="row"><input id="q" name="q" type="search" th:value="${q}" placeholder="作品名・聖地の名前・説明"><button>検索</button></div></form><h2 class="section-title">みんなが登録した聖地</h2><div class="cards"><article class="card place-card" th:each="p : ${places}">
+<a th:href="@{/sacred-places/{id}(id=${p.id})}"><img th:if="${p.photoUrl != null}" th:src="${p.photoUrl}" alt="聖地の写真" loading="lazy">
+<div th:if="${p.photoUrl == null}" class="no-image">TEKUTEKU</div><h2 th:text="${p.title}"></h2></a>
+<p class="muted" th:text="|投稿者：${p.userName}|"></p><p class="excerpt" th:text="${p.comment}"></p></article></div>
+<p class="empty" th:if="${#lists.isEmpty(places)}">該当する聖地はありません。</p></main></body></html>

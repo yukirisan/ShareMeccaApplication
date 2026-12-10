@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="jp" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン結果</title>
+    <!-- 共通ヘッダーのCSS -->
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+</head>
+<body>
+    <!-- ログイン後のハンバーガーメニュー -->
+    <th:block th:if="${isLoggedIn}">
+        <div th:replace="~{fragments/header :: siteHeader}"></div>
+    </th:block>
+
+    <!-- ログイン前のハンバーガーメニュー -->
+    <th:block th:unless="${isLoggedIn}">
+        <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
+    </th:block>
+    
+    <h1>ログイン結果</h1>
+    <form>
+        <p th:text="${message}">結果メッセージ</p>
+
+        <p><a  th:href="@{/login}">ログイン画面へ戻る</a></p>
+    </form>
+
+    <!-- 共通ヘッダーのJavaScript -->
+    
+</body>
+</html>

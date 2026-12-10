@@ -1,0 +1,114 @@
+
+/* ページ全体 */
+body {
+    margin: 0;
+    font-family: sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ヘッダー */
+header {
+    padding: 20px;
+    background-color: #286b57;
+    color: white;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 25px;
+}
+
+/* ログアウト画面 */
+.logout-container {
+    box-sizing: border-box;
+    width: 90%;
+    max-width: 450px;
+    margin: 100px auto;
+    padding: 40px 30px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #00000015;
+    text-align: center;
+}
+
+.logout-container h2 {
+    margin-bottom: 20px;
+}
+
+.logout-container p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* ボタン配置 */
+.button-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.button-area form {
+    margin: 0;
+}
+
+.button-area button,
+.button-area a {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* ログアウトするボタン */
+.yes-button {
+    border: none;
+    background-color: #286b57;
+    color: white;
+}
+
+.yes-button:hover {
+    background-color: #1e5142;
+}
+
+/* キャンセルボタン */
+.cancel-button {
+    border: 1px solid #286b57;
+    color: #286b57;
+}
+
+.cancel-button:hover {
+    background-color: #e8f2ed;
+}
+
+/* 完了マーク */
+.complete-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: #e8f2ed;
+    color: #286b57;
+    font-size: 30px;
+}
+
+/* トップに戻る */
+.home-button {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 6px;
+    background-color: #286b57;
+    color: white;
+    text-decoration: none;
+}
+
+.home-button:hover {
+    background-color: #1e5142;
+}
