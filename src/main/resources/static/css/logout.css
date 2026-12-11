@@ -6,18 +6,6 @@ body {
     color: #333;
 }
 
-/* ヘッダー */
-header {
-    padding: 20px;
-    background-color: #286b57;
-    color: white;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 25px;
-}
-
 /* ログアウト画面 */
 .logout-container {
     box-sizing: border-box;

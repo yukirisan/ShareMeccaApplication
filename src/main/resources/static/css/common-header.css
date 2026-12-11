@@ -1,151 +1,139 @@
-.site-header{
-    background:#2f6757;
-    color:#fff;
-    position:relative;
-    z-index:1000
-}
+/* 文字の形（Noto Sans JP）を読み込む ※必ず一番上に書く */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
 
-.site-header-inner{
-    max-width:1200px;
-    margin:auto;
-    min-height:82px;
-    padding:18px 24px;
-    display:flex;
-    align-items:center;
-    gap:16px
-}
-.site-logo{
-    color:#fff;
-    text-decoration:none;
-    font-size:clamp(15px,2.3vw,24px);
-    font-weight:800;
-    flex:1
-}
-.header-user{
-    font-size:14px
-}
-.header-action{
-    color:white;
-    text-decoration:none;
-    border:1px solid #ffffff99;
-    border-radius:6px;
-    padding:8px 12px;
-    white-space:nowrap
-}
-.nav-menu summary{
-    cursor:pointer;
-    list-style:none;
-    border:1px solid #ffffff77;
-    border-radius:8px;
-    padding:5px 12px;
-    font-size:28px
-}
-.nav-menu nav{
-    position:absolute;
-    right:20px;
-    top:80px;
-    width:260px;
-    background:white;
-    border-radius:12px;
-    padding:12px;
-    box-shadow:0 8px 35px #0003;
-    display:grid;
-    gap:4px
-}
-.nav-menu nav a{
-    padding:13px;
-    color:#2f6757;
-    text-decoration:none;
-    border-radius:7px
-}
-.nav-menu nav a:hover{
-    background:#edf5f1
-}
-@media(max-width:600px){
-    .site-header-inner{
-        padding:16px 12px;
-        gap:8px
-    }
-    .header-user{
-        display:none
-    }
-   .header-action{
-        font-size:12px;
-        padding:6px
-   }
-   .nav-menu summary{
-        font-size:23px
-   }
-}
-
-/* 背景を白く、下にうすい線 */
-.site-header,
-.site-header .site-header-inner {
-	background: #ffffff;
-	box-shadow: none;
-	color: #3a2e2a;
-}
-
+/* ===== ヘッダー全体 ===== */
 .site-header {
-	border-bottom: 1px solid #f0e6de;
+    position: relative;               /* メニューの位置の基準にする */
+    z-index: 1000;                    /* ほかの部品より手前に出す */
+    background: #fff;                 /* 背景を白にする */
+    border-bottom: 1px solid #f0e6de; /* 下に薄い線を引く */
+    color: #3a2e2a;                   /* 文字の色（こげ茶） */
 }
 
-/* ロゴ（オレンジの太字） */
-.site-header .site-logo {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	color: #e0662b;
-	font-weight: 700;
-	text-decoration: none;
+/* ヘッダーの中の文字の形と行の高さをそろえる（どのページでも同じ見た目にするため） */
+.site-header,
+.site-header * {
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.5;
 }
 
-/* ロゴの足あと（logo.png） */
-.site-header .logo-mark {
-	width: 32px;
-	height: auto;
+/* ヘッダーの中身を横一列に並べる */
+.site-header-inner {
+    display: flex;          /* 横に並べる */
+    align-items: center;    /* 上下の真ん中にそろえる */
+    gap: 16px;              /* 部品どうしのすき間 */
+    max-width: 1200px;      /* 横幅の最大 */
+    min-height: 82px;       /* ヘッダーの高さ */
+    margin: 0 auto;         /* 真ん中に置く */
+    padding: 18px 24px;     /* 内側の余白 */
+    box-sizing: border-box; /* 余白をふくめて幅を計算する */
 }
 
-/* 右の小さい文 */
-.site-header .header-tagline {
-	margin-left: auto;
-	color: #8a7a72;
-	font-size: 12px;
+/* ===== 左側：ロゴ ===== */
+/* 「みんなの聖地巡礼マップ ーてくてくー」の文字 */
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;              /* 足あと画像と文字のすき間 */
+    flex: 1;               /* 残りの幅を使って、右の部品を右はしに寄せる */
+    color: #e0662b;        /* オレンジ色 */
+    font-size: 20px;
+    font-weight: 700;      /* 太字 */
+    text-decoration: none; /* 下線を消す */
 }
 
-/* ログイン後：ユーザー名 */
-.site-header .header-user {
-	color: #8a7a72;
-	font-size: 13px;
+/* 足あとの画像（logo.png） */
+.logo-mark {
+    width: 44px;
+    height: auto; /* たてと横の比率を保つ */
 }
 
-/* ログイン前：新規登録・ログイン */
-.site-header .header-action {
-	padding: 6px 14px;
-	border: 1px solid #e0662b;
-	border-radius: 999px;
-	background: white;
-	color: #e0662b;
-	font-size: 13px;
-	text-decoration: none;
+/* ===== 右側 ===== */
+/* キャッチコピー「好き」からはじまる、聖地めぐり。 */
+.header-tagline {
+    color: #8a7a72; /* 灰色 */
+    font-size: 12px;
 }
 
-.site-header .header-action:hover {
-	background: #fdeee3;
+/* ログインしている人の名前 */
+.header-user {
+    color: #8a7a72;
+    font-size: 13px;
 }
 
-/* ☰（メニューを開くボタン） */
-.site-header .nav-menu summary {
-	border: 1px solid #f0e6de;
-	border-radius: 10px;
-	background: white;
-	color: #3a2e2a;
-	cursor: pointer;
+/* 「新規登録」「ログイン」のボタン */
+.header-action {
+    padding: 6px 14px;
+    border: 1px solid #e0662b; /* オレンジの枠 */
+    border-radius: 999px;      /* 丸いボタンにする */
+    background: #fff;
+    color: #e0662b;
+    font-size: 13px;
+    text-decoration: none;
+    white-space: nowrap;       /* 文字を折り返さない */
 }
 
-/* 画面がせまいときは、右の小さい文をかくす */
+/* ボタンにマウスを乗せたとき */
+.header-action:hover {
+    background: #fdeee3; /* 薄いオレンジ */
+}
+
+/* ===== ☰ メニュー ===== */
+/* ☰ のボタン */
+.nav-menu summary {
+    padding: 2px 12px;
+    border: 1px solid #f0e6de;
+    border-radius: 10px; /* 角を丸くする */
+    background: #fff;
+    color: #3a2e2a;
+    font-size: 24px;
+    list-style: none;    /* 最初から付いている ▶ の印を消す */
+    cursor: pointer;     /* マウスを指の形にする */
+}
+
+/* ▶ の印を消す（Chrome などのブラウザ用） */
+.nav-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+/* ☰ にマウスを乗せたとき */
+.nav-menu summary:hover {
+    background: #fdeee3;
+}
+
+/* ☰ を押したときに出るメニューの白い箱 */
+.nav-menu nav {
+    position: absolute; /* ヘッダーの右下に重ねて出す */
+    top: 80px;
+    right: 20px;
+    display: grid;      /* リンクをたてに並べる */
+    gap: 4px;
+    width: 260px;
+    padding: 12px;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.2); /* 影をつける */
+}
+
+/* メニューの中の各リンク */
+.nav-menu nav a {
+    padding: 13px;
+    border-radius: 7px;
+    color: #3a2e2a;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+/* リンクにマウスを乗せたとき */
+.nav-menu nav a:hover {
+    background: #fdeee3;
+    color: #e0662b;
+}
+
+/* ===== 画面が細いとき（幅760px以下） ===== */
 @media (max-width: 760px) {
-	.site-header .header-tagline {
-		display: none;
-	}
+    /* キャッチコピーを消す */
+    .header-tagline {
+        display: none;
+    }
 }

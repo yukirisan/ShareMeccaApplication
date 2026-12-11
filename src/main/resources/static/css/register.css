@@ -9,19 +9,6 @@ body.register-page {
 	font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
 }
 
-body.register-page .site-header {
-	background: linear-gradient(110deg, #a94d78, #c45d83);
-	box-shadow: 0 4px 18px rgba(114, 55, 81, 0.16);
-}
-
-body.register-page .header-action-button {
-	border-radius: 999px;
-}
-
-body.register-page .hamburger-button {
-	border-radius: 12px;
-}
-
 .register-container {
 	box-sizing: border-box;
 	width: min(90%, 500px);
