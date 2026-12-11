@@ -1,1 +1,151 @@
-.site-header{background:#2f6757;color:#fff;position:relative;z-index:1000}.site-header-inner{max-width:1200px;margin:auto;min-height:82px;padding:18px 24px;display:flex;align-items:center;gap:16px}.site-logo{color:#fff;text-decoration:none;font-size:clamp(15px,2.3vw,24px);font-weight:800;flex:1}.header-user{font-size:14px}.header-action{color:white;text-decoration:none;border:1px solid #ffffff99;border-radius:6px;padding:8px 12px;white-space:nowrap}.nav-menu summary{cursor:pointer;list-style:none;border:1px solid #ffffff77;border-radius:8px;padding:5px 12px;font-size:28px}.nav-menu nav{position:absolute;right:20px;top:80px;width:260px;background:white;border-radius:12px;padding:12px;box-shadow:0 8px 35px #0003;display:grid;gap:4px}.nav-menu nav a{padding:13px;color:#2f6757;text-decoration:none;border-radius:7px}.nav-menu nav a:hover{background:#edf5f1}@media(max-width:600px){.site-header-inner{padding:16px 12px;gap:8px}.header-user{display:none}.header-action{font-size:12px;padding:6px}.nav-menu summary{font-size:23px}}
+.site-header{
+    background:#2f6757;
+    color:#fff;
+    position:relative;
+    z-index:1000
+}
+
+.site-header-inner{
+    max-width:1200px;
+    margin:auto;
+    min-height:82px;
+    padding:18px 24px;
+    display:flex;
+    align-items:center;
+    gap:16px
+}
+.site-logo{
+    color:#fff;
+    text-decoration:none;
+    font-size:clamp(15px,2.3vw,24px);
+    font-weight:800;
+    flex:1
+}
+.header-user{
+    font-size:14px
+}
+.header-action{
+    color:white;
+    text-decoration:none;
+    border:1px solid #ffffff99;
+    border-radius:6px;
+    padding:8px 12px;
+    white-space:nowrap
+}
+.nav-menu summary{
+    cursor:pointer;
+    list-style:none;
+    border:1px solid #ffffff77;
+    border-radius:8px;
+    padding:5px 12px;
+    font-size:28px
+}
+.nav-menu nav{
+    position:absolute;
+    right:20px;
+    top:80px;
+    width:260px;
+    background:white;
+    border-radius:12px;
+    padding:12px;
+    box-shadow:0 8px 35px #0003;
+    display:grid;
+    gap:4px
+}
+.nav-menu nav a{
+    padding:13px;
+    color:#2f6757;
+    text-decoration:none;
+    border-radius:7px
+}
+.nav-menu nav a:hover{
+    background:#edf5f1
+}
+@media(max-width:600px){
+    .site-header-inner{
+        padding:16px 12px;
+        gap:8px
+    }
+    .header-user{
+        display:none
+    }
+   .header-action{
+        font-size:12px;
+        padding:6px
+   }
+   .nav-menu summary{
+        font-size:23px
+   }
+}
+
+/* 背景を白く、下にうすい線 */
+.site-header,
+.site-header .site-header-inner {
+	background: #ffffff;
+	box-shadow: none;
+	color: #3a2e2a;
+}
+
+.site-header {
+	border-bottom: 1px solid #f0e6de;
+}
+
+/* ロゴ（オレンジの太字） */
+.site-header .site-logo {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #e0662b;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+/* ロゴの足あと（logo.png） */
+.site-header .logo-mark {
+	width: 32px;
+	height: auto;
+}
+
+/* 右の小さい文 */
+.site-header .header-tagline {
+	margin-left: auto;
+	color: #8a7a72;
+	font-size: 12px;
+}
+
+/* ログイン後：ユーザー名 */
+.site-header .header-user {
+	color: #8a7a72;
+	font-size: 13px;
+}
+
+/* ログイン前：新規登録・ログイン */
+.site-header .header-action {
+	padding: 6px 14px;
+	border: 1px solid #e0662b;
+	border-radius: 999px;
+	background: white;
+	color: #e0662b;
+	font-size: 13px;
+	text-decoration: none;
+}
+
+.site-header .header-action:hover {
+	background: #fdeee3;
+}
+
+/* ☰（メニューを開くボタン） */
+.site-header .nav-menu summary {
+	border: 1px solid #f0e6de;
+	border-radius: 10px;
+	background: white;
+	color: #3a2e2a;
+	cursor: pointer;
+}
+
+/* 画面がせまいときは、右の小さい文をかくす */
+@media (max-width: 760px) {
+	.site-header .header-tagline {
+		display: none;
+	}
+}
