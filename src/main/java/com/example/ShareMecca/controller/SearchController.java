@@ -6,6 +6,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+/**
+ * 検索機能を提供するコントローラー
+ */
 @Controller
 public class SearchController {
   private final PortalService service;
@@ -14,6 +17,7 @@ public class SearchController {
     this.service = service;
   }
 
+  // 検索結果ページを表示するメソッド
   @GetMapping({"/search", "/sacred-places", "/sacredPlaceSearch"})
   public String search(@RequestParam(name = "q", defaultValue = "") String q, Model model) {
     model.addAttribute("q", q);

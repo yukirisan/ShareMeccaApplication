@@ -8,7 +8,7 @@
 
     <link rel="stylesheet" th:href="@{/css/logout.css}">
     <!-- 共通ヘッダーのCSS -->
-<link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
 </head>
 
 <body>
@@ -22,9 +22,6 @@
         <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
     </th:block>
 
-
-
-
     <main class="logout-container">
 
         <h2>ログアウト</h2>
@@ -35,19 +32,14 @@
 
             <!-- ログアウトする -->
             <form th:action="@{/logout}" method="post">
-<input type="hidden" name="_csrf" th:value="${csrfToken}">
-                <button type="submit" class="yes-button">
-                    はい
-                </button>
+                <input type="hidden" name="_csrf" th:value="${csrfToken}">
+                <button type="submit" class="yes-button">はい</button>
             </form>
 
             <!-- キャンセルする -->
-            <a th:href="@{/}" class="cancel-button">
-                キャンセル
-            </a>
+            <a th:href="@{/}" class="cancel-button">キャンセル</a>
 
         </div>
-
     </main>
     
     <!-- 共通ヘッダーのJavaScript -->

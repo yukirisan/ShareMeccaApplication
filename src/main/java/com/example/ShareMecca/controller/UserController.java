@@ -13,6 +13,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+/**
+ * ユーザーの登録、ログイン、ログアウト、およびアカウント管理に関連する
+ * リクエストを処理するコントローラー
+ */
 @Controller
 public class UserController {
 
@@ -36,9 +40,9 @@ public class UserController {
       @RequestParam String passwordConfirm,
       Model model,
       HttpServletResponse response) {
-
+    // キャッシュを無効化
     response.setHeader("Cache-Control", "no-store");
-
+    // 入力内容を検証して、登録処理を行う
     try {
       // データベースに登録する
       userService.resister(name, password, passwordConfirm);
@@ -47,7 +51,7 @@ public class UserController {
       model.addAttribute("registerName", name.trim());
       model.addAttribute("registeredPassword", password);
       model.addAttribute("message", "ユーザー登録に成功しました！");
-
+      
     } catch (IllegalArgumentException e) {
       model.addAttribute("errorMessage", e.getMessage());
       model.addAttribute("name", name);
@@ -60,11 +64,11 @@ public class UserController {
   // ログイン画面
   @GetMapping("/login")
   public String loginPage(
-      @RequestParam(required = false) String error, Model model, HttpSession session) {
-
-    if (session.getAttribute("loginUserId") != null) {
-      return "redirect:/";
-    }
+      @RequestParam(required = false) String error,
+      Model model,
+      HttpSession session) {
+    // すでにログインしている場合はトップページにリダイレクト
+    if (session.getAttribute("loginUserId") != null) { return "redirect:/"; }
 
     if (error != null) {
       model.addAttribute("errorMessage", "ユーザー名またはパスワードが正しくありません。");
@@ -80,15 +84,12 @@ public class UserController {
       @RequestParam String password,
       HttpServletRequest request,
       HttpSession session) {
-
+    // ユーザー認証
     Optional<User> authenticatedUser = userService.authenticate(name, password);
-
-    if (authenticatedUser.isEmpty()) {
-      return "redirect:/login?error";
-    }
-
+    if (authenticatedUser.isEmpty()) { return "redirect:/login?error"; }
     User user = authenticatedUser.get();
 
+    // セッションIDを変更してセッション固定攻撃を防ぐ
     request.changeSessionId();
     session.setAttribute("loginUserId", user.getId());
     session.setAttribute("loginUserName", user.getName());
@@ -99,26 +100,23 @@ public class UserController {
   // ログアウト画面
   @GetMapping("/logout")
   public String logout(HttpSession session, Model model) {
-
     return "logout";
   }
 
   // ログアウト処理
   @PostMapping("/logout")
   public String logout(HttpSession session) {
-
     session.invalidate();
-
     return "logoutResult";
   }
 
+  // アカウント情報ページ
   @GetMapping("/account")
   public String accountPage(HttpSession session, Model model) {
     Long userId = (Long) session.getAttribute("loginUserId");
-    if (userId == null) {
-      return "redirect:/login";
-    }
+    if (userId == null) { return "redirect:/login"; }
 
+    // ユーザー情報を取得
     Optional<User> user = userService.findById(userId);
     if (user.isEmpty()) {
       session.invalidate();
@@ -130,6 +128,7 @@ public class UserController {
     return "account";
   }
 
+  // アカウント情報更新処理
   @PostMapping("/account/update")
   public String updateAccount(
       @RequestParam String name,
@@ -139,13 +138,14 @@ public class UserController {
       HttpSession session,
       RedirectAttributes redirectAttributes) {
 
+    // ユーザーIDをセッションから取得
     Long userId = (Long) session.getAttribute("loginUserId");
-    if (userId == null) {
-      return "redirect:/login";
-    }
+    if (userId == null) { return "redirect:/login"; }
 
+    // アカウント情報を更新
     try {
-      userService.updateAccount(userId, name, currentPassword, newPassword, newPasswordConfirm);
+      userService.updateAccount(
+          userId, name, currentPassword, newPassword, newPasswordConfirm);
       session.setAttribute("loginUserName", name.trim());
       redirectAttributes.addFlashAttribute("accountSuccess", "アカウント情報を更新しました。");
     } catch (IllegalArgumentException e) {
@@ -155,6 +155,7 @@ public class UserController {
     return "redirect:/account";
   }
 
+  // ログアウト確認画面
   @GetMapping("/logout/confirm")
   public String logoutConfirm() {
     return "logout";

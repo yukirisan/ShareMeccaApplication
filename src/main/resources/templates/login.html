@@ -1,65 +1,64 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ログイン画面</title>
-
-    <link rel="stylesheet" th:href="@{/css/login.css}">
-    <!-- 共通ヘッダーのCSS -->
-<link rel="stylesheet" th:href="@{/css/common-header.css}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ログイン画面</title>
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+  <!-- 共通ヘッダーのCSS -->
+  <link rel="stylesheet" th:href="@{/css/common-header.css}">
 </head>
 
 <body class="login-page">
-    <!-- ログイン後のハンバーガーメニュー -->
-    <th:block th:if="${isLoggedIn}">
-        <div th:replace="~{fragments/header :: siteHeader}"></div>
-    </th:block>
+  <!-- ログイン後のハンバーガーメニュー -->
+  <th:block th:if="${isLoggedIn}">
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+  </th:block>
 
-    <!-- ログイン前のハンバーガーメニュー -->
-    <th:block th:unless="${isLoggedIn}">
-        <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-    </th:block>
+  <!-- ログイン前のハンバーガーメニュー -->
+  <th:block th:unless="${isLoggedIn}">
+    <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
+  </th:block>
 
+  <main class="login-container">
 
-    <main class="login-container">
-        <div class="login-heading">
-            <span class="login-heading-icon" aria-hidden="true">♡</span>
-            <p class="login-eyebrow">おかえりなさい</p>
-            <h1>ログイン</h1>
-            <p class="login-intro">お気に入りの聖地マップを見つけましょう。</p>
+    <div class="login-heading">
+      <span class="login-heading-icon" aria-hidden="true">♡</span>
+      <p class="login-eyebrow">おかえりなさい</p>
+      <h1>ログイン</h1>
+      <p class="login-intro">お気に入りの聖地マップを見つけましょう。</p>
+    </div>
+
+    <form id="loginForm" th:action="@{/login}" method="post">
+      <input type="hidden" name="_csrf" th:value="${csrfToken}">
+      <p class="login-error" role="alert" th:if="${errorMessage}"
+          th:text="${errorMessage}"></p>
+
+      <div class="form-group">
+        <label for="name">ユーザー名</label>
+        <input id="name" type="text" name="name" autocomplete="username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">パスワード</label>
+
+        <div class="password-field">
+          <input id="password" class="password-input" type="password" name="password"
+              autocomplete="current-password" required>
+          <button type="button" id="togglePassword" class="toggle-password"
+              aria-controls="password">表示</button>
         </div>
-
-        <form id="loginForm" th:action="@{/login}" method="post">
-<input type="hidden" name="_csrf" th:value="${csrfToken}">
-            <p class="login-error" role="alert" th:if="${errorMessage}" th:text="${errorMessage}"></p>
-
-            <div class="form-group">
-                <label for="name">ユーザー名</label>
-                <input id="name" type="text" name="name" autocomplete="username" required>
-            </div>
-
-            <div class="form-group">
-                <label for="password">パスワード</label>
-                <div class="password-field">
-                    <input id="password" class="password-input" type="password" name="password"
-                           autocomplete="current-password" required>
-                    <button type="button" id="togglePassword" class="toggle-password"
-                            aria-controls="password">表示</button>
-                </div>
-            </div>
+      </div>
             
-            <button type="submit" class="login-button">ログイン</button>
-        </form>
+      <button type="submit" class="login-button">ログイン</button>
+    </form>
 
-        <div class="register-link">
-            <p>はじめての方はこちら</p>
-            <a th:href="@{/register}">新規登録</a>
-        </div>
+    <div class="register-link">
+      <p>はじめての方はこちら</p>
+      <a th:href="@{/register}">新規登録</a>
+    </div>
 
-    </main>
-
-    
-    <script th:src="@{/js/login.js}" defer></script>
+  </main>
+  <script th:src="@{/js/login.js}" defer></script>
 </body>
 </html>
