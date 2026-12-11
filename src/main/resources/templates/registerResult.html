@@ -1,88 +1,89 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>新規登録結果</title>
-    <link rel="stylesheet" th:href="@{/css/register-Result.css}">
-    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新規登録結果</title>
+  <link rel="stylesheet" th:href="@{/css/register-Result.css}">
+  <link rel="stylesheet" th:href="@{/css/common-header.css}">
 </head>
 <body class="register-result-page">
-    <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
+  <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
 
-    <main class="confirm-container">
-        <section class="confirm-card"
-                 th:classappend="${registrationSuccess} ? ' is-success' : ' is-error'">
-            <div class="confirm-heading">
-                <span class="confirm-icon" aria-hidden="true"
-                      th:text="${registrationSuccess} ? '♡' : '!'">♡</span>
-                <p class="confirm-eyebrow"
-                   th:text="${registrationSuccess} ? 'ようこそ、てくてくへ' : '登録状況のお知らせ'">ようこそ、てくてくへ</p>
-                <h1 th:if="${registrationSuccess}">登録が完了しました</h1>
-                <h1 th:unless="${registrationSuccess}">登録できませんでした</h1>
-            </div>
+  <main class="confirm-container">
+    <section class="confirm-card"
+        th:classappend="${registrationSuccess} ? ' is-success' : ' is-error'">
+      <div class="confirm-heading">
+        <span class="confirm-icon" aria-hidden="true"
+              th:text="${registrationSuccess} ? '♡' : '!'">♡</span>
+        <p class="confirm-eyebrow"
+           th:text="${registrationSuccess} ? 'ようこそ、てくてくへ' : '登録状況のお知らせ'">
+          ようこそ、てくてくへ
+        </p>
+        
+        <h1 th:if="${registrationSuccess}">登録が完了しました</h1>
+        <h1 th:unless="${registrationSuccess}">登録できませんでした</h1>
+      </div>
 
-            <p class="confirm-message" role="status" th:text="${message}"></p>
+      <p class="confirm-message" role="status" th:text="${message}"></p>
 
-            <div th:if="${registrationSuccess}">
-                <p class="confirm-submessage">
-                    以下のログインIDでログインできます。
-                </p>
+      <div th:if="${registrationSuccess}">
+        <p class="confirm-submessage">
+          以下のログインIDでログインできます。
+        </p>
 
-                <div class="confirm-group">
-                    <label>ログインID（ユーザー名）</label>
-                    <p class="credential-value" th:text="${registerName}"></p>
-                </div>
+        <div class="confirm-group">
+          <label>ログインID（ユーザー名）</label>
+          <p class="credential-value" th:text="${registerName}"></p>
+        </div>
 
-                <div class="confirm-group">
-                    <label>パスワード</label>
-                    <div class="password-display">
-                        <input
-                            id="registeredPassword"
-                            type="password"
-                            th:value="${registeredPassword}"
-                            autocomplete="off"
-                            readonly
-                            aria-label="登録したパスワード"
-                        >
-                        <button
-                            type="button"
-                            id="toggleRegisteredPassword"
-                            aria-label="パスワードを表示"
-                            aria-pressed="false"
-                            title="パスワードを表示">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M1.5 12s3.8-7 10.5-7 10.5 7 10.5 7-3.8 7-10.5 7S1.5 12 1.5 12Z"></path>
-                                <circle cx="12" cy="12" r="3"></circle>
-                            </svg>
-                            <svg viewBox="0 0 24 24" aria-hidden="true" hidden>
-                                <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
-                                <path d="M9.9 5.2A11 11 0 0 1 12 5c6.7 0 10.5 7 10.5 7a14 14 0 0 1-3.1 3.8M6.2 6.2C3.2 8.1 1.5 12 1.5 12s3.8 7 10.5 7c1.2 0 2.3-.2 3.3-.6"></path>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
+        <div class="confirm-group">
+          <label>パスワード</label>
 
-                <p class="password-hint">
-                    目のマークを押すとパスワードを表示できます。安全のため、他の人に見られない場所でご確認ください。
-                </p>
+          <div class="password-display">
+            <input id="registeredPassword" type="password" th:value="${registeredPassword}"
+                autocomplete="off" readonly aria-label="登録したパスワード">
+                
+              <button type="button" id="toggleRegisteredPassword"
+                  aria-label="パスワードを表示" aria-pressed="false" title="パスワードを表示">
+                
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M1.5 12
+                    s3.8-7 10.5-7 10.5 7 10.5 7-3.8 7-10.5 7
+                    S1.5 12 1.5 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+                  
+              <svg viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                <path d="M9.9 5.2
+                    A11 11 0 0 1 12 5c6.7 0 10.5 7 10.5 7a14 14 0 0 1-3.1 3.8M6.2 6.2
+                    C3.2 8.1 1.5 12 1.5 12s3.8 7 10.5 7c1.2 0 2.3-.2 3.3-.6"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-                <div class="confirm-buttons">
-                    <a th:href="@{/login}" class="complete-button">
-                        ログイン画面へ
-                    </a>
-                </div>
-            </div>
+        <p class="password-hint">
+          目のマークを押すとパスワードを表示できます。
+          安全のため、他の人に見られない場所でご確認ください。
+        </p>
 
-            <div th:unless="${registrationSuccess}" class="confirm-buttons">
-                <a th:href="@{/register}" class="back-button">
-                    登録画面へ戻る
-                </a>
-            </div>
-        </section>
-    </main>
+        <div class="confirm-buttons">
+          <a th:href="@{/login}" class="complete-button">
+            ログイン画面へ
+          </a>
+        </div>
+      </div>
 
-    
-    <script th:src="@{/js/register-result.js}" defer></script>
+      <div th:unless="${registrationSuccess}" class="confirm-buttons">
+        <a th:href="@{/register}" class="back-button">
+          登録画面へ戻る
+        </a>
+      </div>
+    </section>
+  </main>
+  
+  <script th:src="@{/js/register-result.js}" defer></script>
 </body>
 </html>

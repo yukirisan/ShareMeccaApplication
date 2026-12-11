@@ -1,16 +1,67 @@
 <!DOCTYPE html>
-<html lang="ja" xmlns:th="http://www.thymeleaf.org"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>聖地の詳細 | てくてく</title>
-<link rel="stylesheet" th:href="@{/css/common-header.css}"><link rel="stylesheet" th:href="@{/css/portal.css}"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"></head><body>
-<th:block th:if="${isLoggedIn}"><div th:replace="~{fragments/header :: siteHeader}"></div></th:block>
-<th:block th:unless="${isLoggedIn}"><div th:replace="~{fragments/header-guest :: guestHeader}"></div></th:block>
-<main><a class="back-link" th:href="@{/search}">← 聖地一覧へ</a>
-<article class="card"><p class="eyebrow">SACRED PLACE</p><h1 th:text="${place.title}"></h1><p class="muted" th:text="|投稿者：${place.userName}|"></p>
-<p class="body-text" th:text="${place.comment}"></p>
-<div class="photo-gallery"><img th:each="photo : ${photos}" th:src="${photo.photoUrl}" alt="聖地の写真" loading="lazy"></div>
-<p th:if="${place.externalUrl != null}"><a th:href="${place.externalUrl}" target="_blank" rel="noopener noreferrer">関連ページを見る ↗</a></p>
-<h2>関連する場所</h2><div id="detail-map" class="map" aria-label="登録された場所の地図"></div>
-<ul class="coordinates"><li th:each="l : ${locations}" th:attr="data-lat=${l.latitude},data-lng=${l.longitude}">
-<span th:text="|緯度 ${l.latitude} ／ 経度 ${l.longitude}|"></span>
-<a th:href="@{https://www.google.com/maps/search/(api=1,query=${l.latitude + ',' + l.longitude})}" target="_blank" rel="noopener noreferrer">Googleマップで開く</a></li></ul>
-</article><div class="bottom-action" th:if="${canEdit}"><a class="button large" th:href="@{/sacred-places/{id}/edit(id=${place.id})}">この聖地を編集する</a></div></main><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script th:src="@{/js/portal-map.js}" defer></script></body></html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>聖地の詳細 | てくてく</title>
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  </head>
+  <body>
+    <th:block th:if="${isLoggedIn}">
+      <div th:replace="~{fragments/header :: siteHeader}"></div>
+    </th:block>
+    
+    <th:block th:unless="${isLoggedIn}">
+      <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
+    </th:block>
+    
+    <main>
+      <a class="back-link" th:href="@{/search}">← 聖地一覧へ</a>
+
+      <article class="card">
+        <p class="eyebrow">SACRED PLACE</p>
+        <h1 th:text="${place.title}"></h1>
+        <p class="muted" th:text="|投稿者：${place.userName}|"></p>
+        <p class="body-text" th:text="${place.comment}"></p>
+        
+        <div class="photo-gallery">
+          <img th:each="photo : ${photos}" th:src="${photo.photoUrl}"
+              alt="聖地の写真" loading="lazy">
+        </div>
+        
+        <p th:if="${place.externalUrl != null}">
+          <a th:href="${place.externalUrl}" target="_blank" rel="noopener noreferrer">
+            関連ページを見る ↗
+          </a>
+        </p>
+        
+        <h2>関連する場所</h2>
+        <div id="detail-map" class="map" aria-label="登録された場所の地図"></div>
+        
+        <ul class="coordinates">
+          <li th:each="l : ${locations}"
+              th:attr="data-lat=${l.latitude},data-lng=${l.longitude}">
+            <span th:text="|緯度 ${l.latitude} ／ 経度 ${l.longitude}|"></span>
+
+            <a th:href="@{https://www.google.com/maps/search/(api=1,query=${l.latitude
+                + ',' + l.longitude})}" target="_blank" rel="noopener noreferrer">
+              Googleマップで開く
+            </a>
+
+          </li>
+        </ul>
+      </article>
+      
+      <div class="bottom-action" th:if="${canEdit}">
+        <a class="button large" th:href="@{/sacred-places/{id}/edit(id=${place.id})}">
+          この聖地を編集する
+        </a>
+      </div>
+    </main>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script th:src="@{/js/portal-map.js}" defer></script>
+  </body>
+</html>
