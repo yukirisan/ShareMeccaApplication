@@ -94,7 +94,7 @@ public class UserController {
     session.setAttribute("loginUserId", user.getId());
     session.setAttribute("loginUserName", user.getName());
 
-    return "redirect:/";
+    return userService.isAdmin(user.getId()) ? "redirect:/admin" : "redirect:/";
   }
 
   // ログアウト画面

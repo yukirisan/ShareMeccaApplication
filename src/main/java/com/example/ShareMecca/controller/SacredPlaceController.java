@@ -4,6 +4,7 @@ import com.example.ShareMecca.dto.PlaceForm;
 import com.example.ShareMecca.dto.PlaceView;
 import com.example.ShareMecca.service.PhotoStorageService;
 import com.example.ShareMecca.service.PortalService;
+import com.example.ShareMecca.service.UserService;
 import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -29,13 +30,16 @@ import org.springframework.web.multipart.MultipartFile;
 public class SacredPlaceController {
   private final PortalService service;
   private final PhotoStorageService storage;
+  private final UserService users;
   private static final Logger LOG = LoggerFactory.getLogger(SacredPlaceController.class);
 
   public SacredPlaceController(
       PortalService service,
-      PhotoStorageService storage) {
+      PhotoStorageService storage,
+      UserService users) {
     this.service = service;
     this.storage = storage;
+    this.users = users;
   }
 
   // ユーザーIDをセッションから取得するヘルパーメソッド
@@ -56,7 +60,12 @@ public class SacredPlaceController {
   @GetMapping("/{id}")
   public String detail(
       @PathVariable("id") Long id,
+      @RequestParam(name = "adminQuery", required = false) String adminQuery,
       HttpSession s, Model m) {
+    if (adminQuery != null && users.isAdmin(user(s))) {
+      m.addAttribute("adminQuery", adminQuery);
+    }
+
     PlaceView p = service.place(id);
     m.addAttribute("place", p);
     m.addAttribute("locations", service.locations(id));

@@ -38,6 +38,11 @@ public class PortalService {
     return repo.search(q == null ? "" : q.strip());
   }
 
+  // 管理画面の検索語で聖地一覧を取得する。
+  public List<PlaceView> searchAdminPlaces(String keyword) {
+    return repo.searchAdminPlaces(keyword);
+  }
+
   // ホーム画面に表示する聖地を取得するメソッド
   public List<PlaceView> homePlaces() {
     return repo.homePlaces();

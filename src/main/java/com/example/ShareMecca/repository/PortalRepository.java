@@ -90,6 +90,22 @@ public class PortalRepository {
         keyword);
   }
 
+  // 管理画面用に聖地名・投稿者名・説明で検索し、新着順に取得する。
+  public List<PlaceView> searchAdminPlaces(String keyword) {
+    return jdbc.query(
+        PLACE_SELECT
+            + """
+              WHERE strpos(lower(sp.title), lower(?)) > 0
+                  OR strpos(lower(u.name), lower(?)) > 0
+                  OR strpos(lower(sp.comment), lower(?)) > 0
+              ORDER BY sp.created_at DESC, sp.id DESC
+              """,
+        PLACE,
+        keyword,
+        keyword,
+        keyword);
+  }
+
   // 指定されたユーザーが所有する聖地を取得するメソッド
   public List<PlaceView> ownPlaces(Long userId) {
     return jdbc.query(
