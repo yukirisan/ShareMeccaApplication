@@ -8,11 +8,11 @@
     <link rel="stylesheet" th:href="@{/css/index.css}">
 </head>
 <body>
-
     <!-- ヘッダー（ログイン前・ログイン後で切りかわる） -->
     <th:block th:if="${isLoggedIn}">
         <div th:replace="~{fragments/header :: siteHeader}"></div>
     </th:block>
+
     <th:block th:unless="${isLoggedIn}">
         <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
     </th:block>
@@ -22,7 +22,10 @@
         <div class="wrap">
             <p class="eyebrow">FIND YOUR FAVORITE SCENE</p>
             <h1>あのシーンに、<br><span class="accent">会いにいこう。</span></h1>
-            <p class="lead">画面の向こうの景色が、次の行き先になる。お気に入りの作品から、あなただけの聖地を見つけよう。</p>
+            <p class="lead">
+                画面の向こうの景色が、次の行き先になる。
+                お気に入りの作品から、あなただけの聖地を見つけよう。
+            </p>
 
             <!-- 検索（Enter か 虫めがねを押すと /search?q=〇〇 へ） -->
             <form class="search-form" th:action="@{/search}" method="get">
@@ -48,7 +51,9 @@
 
                 <!-- 右：件数と「すべて見る」 -->
                 <div class="section-side">
-                    <span class="count" th:text="|${#lists.size(places)} SPOTS|">3 SPOTS</span>
+                    <span class="count" th:text="|${#lists.size(places)} SPOTS|">
+                        3 SPOTS
+                    </span>
                     <a th:href="@{/search}" class="more-link">すべて見る →</a>
                 </div>
             </div>
@@ -70,13 +75,17 @@
             </div>
 
             <!-- 1件もないとき -->
-            <p class="empty" th:if="${#lists.isEmpty(places)}">まだ聖地が登録されていません。</p>
+            <p class="empty" th:if="${#lists.isEmpty(places)}">
+                まだ聖地が登録されていません。
+            </p>
         </div>
     </main>
 
     <!-- ===== 3. フッター ===== -->
     <footer class="site-footer">
-        てくてく<span class="slash">/</span>好きな物語の、その先へ。
+        てくてく
+        <span class="slash">/</span>
+        好きな物語の、その先へ。
     </footer>
 
 </body>
