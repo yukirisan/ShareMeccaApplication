@@ -9,19 +9,6 @@ body.login-page {
 	font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
 }
 
-body.login-page .site-header {
-	background: linear-gradient(110deg, #a94d78, #c45d83);
-	box-shadow: 0 4px 18px rgba(114, 55, 81, 0.16);
-}
-
-body.login-page .header-action-button {
-	border-radius: 999px;
-}
-
-body.login-page .hamburger-button {
-	border-radius: 12px;
-}
-
 .login-container {
 	box-sizing: border-box;
 	width: min(90%, 480px);
