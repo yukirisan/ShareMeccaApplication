@@ -45,6 +45,26 @@ DBパスワードは同梱していません。`application.properties` に書�
 リストのタイトル・概要は必須です。所属聖地は0件でも保存でき、最大500件の聖地を選択できます。
 位置情報の保存時は小数点以下7桁に揃えます。
 
+## 初期管理者の設定
+
+この版は空のDBから使用を開始します。作成済みのテーブルがある場合は、空のDBを新規作成して `DB_URL` を切り替えてください。
+
+管理者を作る場合は、起動に使うPowerShellで以下を実行します。ユーザー名は1～50文字、パスワードは半角英数字8～72文字です。
+
+```powershell
+$env:SHAREMECCA_ADMIN_NAME = Read-Host '管理者ユーザー名'
+$adminPassword = Read-Host '管理者パスワード' -AsSecureString
+$env:SHAREMECCA_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', $adminPassword).Password
+try {
+    .\mvnw.cmd spring-boot:run
+} finally {
+    Remove-Item Env:SHAREMECCA_ADMIN_NAME, Env:SHAREMECCA_ADMIN_PASSWORD
+    Remove-Variable adminPassword
+}
+```
+
+環境変数を両方とも設定せずに起動すると、通常機能を使えます。作成済みの管理者はDBに保存されます。同じ名前を再指定してもパスワードは上書きされません。片方だけの設定や一般ユーザーとの名前の重複は起動時のエラーになります。
+
 ## 主な画面
 
 | URL | 機能 |
