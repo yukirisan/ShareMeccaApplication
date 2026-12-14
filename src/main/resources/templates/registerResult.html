@@ -14,8 +14,6 @@
     <section class="confirm-card"
         th:classappend="${registrationSuccess} ? ' is-success' : ' is-error'">
       <div class="confirm-heading">
-        <span class="confirm-icon" aria-hidden="true"
-              th:text="${registrationSuccess} ? '♡' : '!'">♡</span>
         <p class="confirm-eyebrow"
            th:text="${registrationSuccess} ? 'ようこそ、てくてくへ' : '登録状況のお知らせ'">
           ようこそ、てくてくへ

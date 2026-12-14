@@ -1,319 +1,196 @@
-html,
-body {
+/* 文字の形（Noto Sans JP）を読み込む ※必ず一番上に書く */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
+
+/*
+  マイページ専用のCSS
+  ※ どれも「body.mypage-page」から始めているので、マイページにしか効きません。
+     portal.css より強くなるので、ほかの画面には影響しません。
+*/
+
+/* ===== ページ全体 ===== */
+body.mypage-page {
+	min-height: 100vh;
 	margin: 0;
-	font-family: sans-serif;
-	background-color: #f5f5f5;
-	color: #333;
+	color: #3a2e2a; /* 文字の色（こげ茶） */
+	/* ふんわりしたオレンジの背景（ログイン画面と同じ） */
+	background:
+		radial-gradient(ellipse at 8% 18%, rgba(253, 226, 208, 0.7), transparent 28rem),
+		radial-gradient(ellipse at 94% 46%, rgba(255, 236, 214, 0.6), transparent 30rem),
+		#fcfaf8;
+	font-family: "Noto Sans JP", sans-serif;
 }
 
-/* ===== まん中 ===== */
-main {
-	max-width: 900px;
-	margin: 0 auto;                  /* 画面の真ん中に置く */
-	padding: 24px 16px;
-}
-
-/* タイトル「マイページ」 */
-h1 {
-	margin: 0 0 8px;
-	font-size: 26px;
-	text-align: center;
-}
-
-/* 〇〇 さん */
-.user-name {
-	margin: 0 0 20px;
-	font-size: 18px;
-	text-align: center;
-}
-
-/* ===== アカウント情報 確認・変更 ===== */
-.account-button {
-	display: block;                  /* 横いっぱいのボタンにする */
-	margin-bottom: 24px;
-	padding: 24px 0;
-	border: 2px solid #286b57;
-	border-radius: 12px;
-	background-color: white;
-	color: #286b57;
-	font-size: 20px;
-	font-weight: bold;
-	text-align: center;
-	text-decoration: none;           /* 下線を消す */
-}
-
-.account-button:hover {
-	background-color: #eaf3ef;       /* マウスをのせたら薄い緑に */
-}
-
-.account-card {
-	max-width: 560px;
-	margin: 0 auto;
-	padding: 24px;
-	background-color: white;
-	border: 1px solid #ccc;
-	border-radius: 12px;
-}
-
-.account-form {
-	display: grid;
-	gap: 10px;
-}
-
-.account-form label {
-	margin-top: 8px;
-	font-weight: bold;
-}
-
-.account-form input {
+/* 中身を真ん中に置く */
+body.mypage-page main {
 	box-sizing: border-box;
-	width: 100%;
-	padding: 10px 12px;
-	border: 1px solid #aaa;
-	border-radius: 6px;
-	font-size: 16px;
+	max-width: 880px;
+	margin: 0 auto;
+	padding: 44px 24px 72px;
 }
 
-.account-form hr {
-	width: 100%;
-	margin: 16px 0 8px;
-	border: 0;
-	border-top: 1px solid #ddd;
-}
-
-.account-note {
-	margin: 8px 0;
-	color: #666;
-	font-size: 13px;
-}
-
-.account-actions {
+/* ===== 見出しとボタンを左右に並べる ===== */
+body.mypage-page .page-heading {
 	display: flex;
-	gap: 12px;
-	margin-top: 12px;
-}
-
-.account-save-button,
-.account-cancel-button {
-	padding: 12px 18px;
-	border-radius: 8px;
-	text-decoration: none;
-	font-weight: bold;
-	text-align: center;
-}
-
-.account-save-button {
-	border: 0;
-	background-color: #286b57;
-	color: white;
-	cursor: pointer;
-}
-
-.account-cancel-button {
-	border: 1px solid #aaa;
-	background-color: white;
-	color: #333;
-}
-
-.account-message {
-	max-width: 560px;
-	margin: 0 auto 16px;
-	padding: 10px 12px;
-	border-radius: 8px;
-	text-align: center;
-}
-
-.account-success {
-	border: 1px solid #286b57;
-	background-color: #eaf3ef;
-	color: #286b57;
-}
-
-.account-error {
-	border: 1px solid #b33;
-	background-color: #fff0f0;
-	color: #b33;
-}
-
-/* ===== 白い箱（共通） ===== */
-.box {
-	margin-bottom: 24px;
-	padding: 16px;
-	background-color: white;
-	border: 1px solid #ccc;
-	border-radius: 12px;
-}
-
-.box h2 {
-	margin: 0 0 12px;
-	font-size: 18px;
-}
-
-/* ===== お気に入り・行きたいリスト（横に2つならべる） ===== */
-.two-boxes {
-	display: flex;
-	gap: 24px;
-}
-
-.two-boxes .box {
-	flex: 1;                         /* 2つを同じ幅に */
-}
-
-/* 中のリスト */
-.item-list {
-	margin: 0;
-	padding: 0;
-	list-style: none;                /* ・の印を消す */
-}
-
-.item-list li {
-	margin-bottom: 10px;
-}
-
-/* リストの1行（箱全体を押せる） */
-.item-list li a {
-	display: block;
-	padding: 14px 12px;
-	border: 1px solid #ddd;
-	border-radius: 8px;
-	color: #333;
-	text-decoration: none;
-}
-
-.item-list li a:hover {
-	background-color: #eaf3ef;       /* マウスをのせたら薄い緑に */
-	color: #286b57;
-}
-
-/* まだないとき */
-.empty-text {
-	margin: 8px 0 12px;
-	color: #888;
-	text-align: center;
-}
-
-/* 「詳細を表示」（右下） */
-.more-link {
-	display: block;
-	text-align: right;
-	color: #286b57;
-}
-
-/* ===== スタンプラリー ===== */
-.stamp-area {
-	display: flex;
-	align-items: flex-end;           /* 「〇枚目」を下にそろえる */
+	align-items: center;
+	justify-content: space-between; /* 左と右に分ける */
 	gap: 16px;
 }
 
-/* スタンプカード（○を 3こ×2だん にならべる） */
-.stamp-card {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);   /* 横に3つ */
-	gap: 10px;
-	padding: 12px;
-	border: 1px solid #ccc;
-	border-radius: 8px;
+/* 一番上の見出しの下のすき間 */
+body.mypage-page main > .page-heading {
+	margin-bottom: 28px;
 }
 
-/* マイページのスタンプ（18個を 6こ×3だん に小さくならべる） */
-.stamp-card.mini {
-	grid-template-columns: repeat(6, 1fr);
+/* 「MY PAGE」 */
+body.mypage-page .eyebrow {
+	margin: 0 0 5px;
+	color: #e0662b;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.15em; /* 文字の間を少しあける */
 }
 
-/* ○ 1つ分 */
-.stamp {
-	width: 44px;
-	height: 44px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border: 2px solid #ccc;
-	border-radius: 50%;              /* 丸にする */
+/* 「マイページ」の大きな文字 */
+body.mypage-page h1 {
+	margin: 0;
+	color: #3a2e2a;
+	font-size: 30px;
+	letter-spacing: 0.04em;
+}
+
+/* 「〇〇 さん」 */
+body.mypage-page .user-name {
+	margin: 6px 0 0;
+	color: #8a7a72;
 	font-size: 14px;
 }
 
-.stamp-card.mini .stamp {
-	width: 32px;
-	height: 32px;
+/* ===== 白いカード ===== */
+body.mypage-page .card {
+	margin-bottom: 24px;
+	padding: 28px 32px;
+	border: 1px solid #f0e6de;
+	border-radius: 24px;
+	background: rgba(255, 255, 255, 0.95);
+	box-shadow: 0 14px 40px rgba(224, 102, 43, 0.1); /* オレンジっぽい影 */
 }
 
-/* 押してあるスタンプ */
-.stamp.is-done {
-	border-color: #286b57;
-	background-color: #286b57;
-	color: white;
+/* カードの中の見出しの下のすき間 */
+body.mypage-page .card .page-heading {
+	margin-bottom: 14px;
 }
 
-/* 〇枚目 */
-.card-count {
-	margin: 0 0 0 auto;              /* 右によせる */
+/* 「自分が登録した聖地」などの見出し */
+body.mypage-page h2 {
+	margin: 0;
+	color: #3a2e2a;
 	font-size: 18px;
 }
 
-.count-circle {
+/* ===== ボタン ===== */
+/* オレンジのボタン（「＋ 聖地を登録」など） */
+body.mypage-page .button {
 	display: inline-flex;
-	justify-content: center;
 	align-items: center;
-	width: 40px;
-	height: 40px;
-	border: 2px solid #333;
-	border-radius: 50%;
-	font-weight: bold;
+	min-height: 42px;
+	padding: 0 22px;
+	border: 0;
+	border-radius: 999px; /* 丸いボタンにする */
+	background: linear-gradient(135deg, #ec8a52, #e0662b);
+	box-shadow: 0 8px 18px rgba(224, 102, 43, 0.2);
+	color: #fff;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: transform 0.2s;
 }
 
-/* ===== 作成済マップ ===== */
-.map-card {
-	display: flex;                   /* 写真とマップ名を横にならべる */
-	gap: 16px;
-	padding: 12px;
-	border: 1px solid #ddd;
-	border-radius: 8px;
-	color: #333;
+/* マウスを乗せると少し上に浮く */
+body.mypage-page .button:hover {
+	transform: translateY(-2px);
+}
+
+/* 小さいボタン */
+body.mypage-page .button.small {
+	min-height: 36px;
+	padding: 0 16px;
+	font-size: 13px;
+}
+
+/* 枠だけのボタン（「アカウント情報の変更」） */
+body.mypage-page .button.secondary {
+	border: 1px solid #f3d3c0;
+	background: #fff7f2;
+	box-shadow: none;
+	color: #e0662b;
+}
+
+body.mypage-page .button.secondary:hover {
+	border-color: #e0662b;
+	background: #fdeee3;
+}
+
+/* ===== リスト ===== */
+body.mypage-page .link-list {
+	margin: 0;
+	padding: 0;
+	list-style: none; /* ・の印を消す */
+}
+
+/* 1行ずつ線で区切る */
+body.mypage-page .link-list li {
+	border-top: 1px solid #f0e6de;
+}
+
+/* 一番上の行は線なし */
+body.mypage-page .link-list li:first-child {
+	border-top: 0;
+}
+
+/* リストの1行（行全体を押せる） */
+body.mypage-page .link-list a {
+	display: flex;
+	justify-content: space-between; /* 名前を左、件数を右に */
+	padding: 14px 8px;
+	border-radius: 10px;
+	color: #3a2e2a;
+	font-size: 15px;
 	text-decoration: none;
 }
 
-.map-card:hover {
-	background-color: #f7faf9;
+/* マウスを乗せたら薄いオレンジに */
+body.mypage-page .link-list a:hover {
+	background: #fdeee3;
+	color: #e0662b;
 }
 
-/* 作成済マップが2つ以上のときのすき間 */
-.map-card + .map-card {
-	margin-top: 12px;
+/* 「3件」などの灰色の文字 */
+body.mypage-page .muted {
+	color: #8a7a72;
+	font-size: 13px;
 }
 
-/* 写真（ないときは灰色の四角） */
-.map-photo {
-	flex: 0 0 120px;                 /* 横はばは120pxで固定 */
-	width: 120px;
-	height: 120px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border-radius: 8px;
-	background-color: #c8c8c8;
-	color: white;
-	object-fit: cover;               /* 本物の写真のときに、きれいに切りぬく */
+/* まだ何もないとき */
+body.mypage-page .empty {
+	margin: 8px 0;
+	padding: 18px;
+	border: 1px dashed #f0e6de; /* 点線の枠 */
+	border-radius: 14px;
+	color: #8a7a72;
+	font-size: 14px;
+	text-align: center;
 }
 
-img.map-photo {
-	object-fit: cover;
+/* 「リストをすべて見る →」 */
+body.mypage-page .more-link {
+	display: inline-block;
+	margin-top: 14px;
+	color: #e0662b;
+	font-size: 13px;
+	font-weight: 700;
+	text-decoration: none;
 }
 
-.map-info h3 {
-	margin: 0 0 8px;
-	font-size: 18px;
-}
-
-.map-info p {
-	margin: 0;
-	color: #666;
-}
-
-/* ===== スマホなど、画面がせまいとき ===== */
-@media (max-width: 600px) {
-	.two-boxes {
-		flex-direction: column;      /* 2つの箱を、たてにならべる */
-		gap: 0;
-	}
+body.mypage-page .more-link:hover {
+	text-decoration: underline;
 }
