@@ -249,6 +249,7 @@ class PortalIntegrationTest {
     var regularLogin = regular.post(
         "/login", "_csrf=" + regularToken + "&name=regular&password=Password123");
     assertEquals(302, regularLogin.statusCode());
+    assertTrue(regular.get("/account").body().contains("href=\"/mypage\" class=\"account-cancel-button\""));
     assertEquals("/", URI.create(regularLogin.headers().firstValue("Location").orElseThrow()).getPath());
     assertFalse(regular.get("/").body().contains("href=\"/admin\""));
     assertEquals(404, regular.get("/admin").statusCode());
@@ -260,11 +261,25 @@ class PortalIntegrationTest {
     var adminLogin = admin.post(
         "/login", "_csrf=" + adminToken + "&name=operator&password=Password123");
     assertEquals(302, adminLogin.statusCode());
+    assertTrue(admin.get("/account").body().contains("href=\"/admin\" class=\"account-cancel-button\""));
     assertEquals("/admin", URI.create(adminLogin.headers().firstValue("Location").orElseThrow()).getPath());
     assertFalse(admin.get("/").body().contains("href=\"/admin\""));
     var adminResponse = admin.get("/admin");
     assertEquals(200, adminResponse.statusCode());
     assertTrue(adminResponse.body().contains("<h1>管理画面</h1>"));
+    for (String path : List.of("/admin", "/admin/users", "/admin/places")) {
+      var menuPage = admin.get(path);
+      assertEquals(200, menuPage.statusCode(), path);
+      assertTrue(menuPage.body().contains("href=\"/admin\" class=\"site-logo\""), path);
+      Matcher menu = Pattern.compile("<nav aria-label=\"管理者メニュー\">.*?</nav>", Pattern.DOTALL)
+          .matcher(menuPage.body());
+      assertTrue(menu.find(), path);
+      var links = Pattern.compile("href=\"([^\"]+)\"").matcher(menu.group());
+      assertEquals(
+          List.of("/account", "/admin/users", "/admin/places", "/logout"),
+          links.results().map(link -> link.group(1)).toList());
+    }
+    assertFalse(admin.get("/").body().contains("aria-label=\"管理者メニュー\""));
     assertTrue(adminResponse.body().contains("href=\"/admin/users\""));
     assertTrue(adminResponse.body().contains("href=\"/admin/places\""));
     Long regularId = users.authenticate("regular", "Password123").orElseThrow().getId();
