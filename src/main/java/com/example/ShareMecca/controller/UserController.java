@@ -49,7 +49,6 @@ public class UserController {
 
       model.addAttribute("registrationSuccess", true);
       model.addAttribute("registerName", name.trim());
-      model.addAttribute("registeredPassword", password);
       model.addAttribute("message", "ユーザー登録に成功しました！");
       
     } catch (IllegalArgumentException e) {

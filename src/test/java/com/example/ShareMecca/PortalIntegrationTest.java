@@ -421,8 +421,11 @@ class PortalIntegrationTest {
     String token = b.token(b.get("/register").body());
     String credentials = "name=alice&password=Password123&passwordConfirm=Password123";
     assertEquals(403, b.post("/register/complete", credentials).statusCode());
-    assertEquals(
-        200, b.post("/register/complete", "_csrf=" + token + "&" + credentials).statusCode());
+    var registration = b.post("/register/complete", "_csrf=" + token + "&" + credentials);
+    assertEquals(200, registration.statusCode());
+    assertTrue(registration.body().contains("登録が完了しました"));
+    assertFalse(registration.body().contains("Password123"));
+    assertFalse(registration.body().contains("type=\"password\""));
     assertEquals(
         302, b.post("/login", "_csrf=" + token + "&name=alice&password=Password123").statusCode());
     Long user = jdbc.queryForObject("SELECT id FROM users WHERE name='alice'", Long.class);

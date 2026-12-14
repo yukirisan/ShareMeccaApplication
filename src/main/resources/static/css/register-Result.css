@@ -74,17 +74,17 @@ body.register-result-page {
 	color: #c0521f;
 }
 
-/* 「以下のログインIDで～」 */
+/* 「以下のユーザー名で～」 */
 .confirm-submessage {
 	margin-top: 24px;
 }
 
-/* ===== ログインIDとパスワード ===== */
+/* ===== ユーザー名 ===== */
 .confirm-group {
 	margin-bottom: 20px;
 }
 
-/* 「ログインID」「パスワード」の文字 */
+/* ユーザー名のラベル */
 .confirm-group label {
 	display: block;
 	margin-bottom: 8px;
@@ -93,9 +93,8 @@ body.register-result-page {
 	font-weight: 700;
 }
 
-/* IDとパスワードを表示する箱 */
-.credential-value,
-.password-display {
+/* ユーザー名を表示する箱 */
+.credential-value {
 	box-sizing: border-box;
 	min-height: 54px;
 	margin: 0;
@@ -105,72 +104,7 @@ body.register-result-page {
 	background: #fffcfa;
 	color: #3a2e2a;
 	font-size: 16px;
-	overflow-wrap: anywhere; /* 長いIDでもはみ出さない */
-}
-
-/* パスワードの箱（文字と目のボタンを横に並べる） */
-.password-display {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-	padding: 5px 8px 5px 17px;
-}
-
-.password-display input {
-	flex: 1;
-	min-width: 0;
-	padding: 0;
-	border: 0;
-	outline: 0;
-	background: transparent;
-	color: inherit;
-	font: inherit;
-}
-
-/* 目のボタン */
-.password-display button {
-	display: grid;
-	width: 42px;
-	height: 42px;
-	flex: 0 0 42px;
-	padding: 9px;
-	place-items: center;
-	border: 1px solid #f3d3c0;
-	border-radius: 50%; /* 丸にする */
-	background: #fff7f2;
-	color: #e0662b;
-	cursor: pointer;
-	transition: background-color 0.2s, border-color 0.2s;
-}
-
-.password-display button:hover {
-	border-color: #e0662b;
-	background: #fdeee3;
-}
-
-/* 目のマークの線 */
-.password-display svg {
-	width: 22px;
-	height: 22px;
-	fill: none;
-	stroke: currentColor;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-	stroke-width: 1.8;
-}
-
-/* かくしている方の目のマークは表示しない */
-.password-display svg[hidden] {
-	display: none;
-}
-
-/* 「目のマークを押すと～」 */
-.password-hint {
-	margin: -6px 0 0;
-	color: #8a7a72;
-	font-size: 13px;
-	line-height: 1.7;
-	text-align: center;
+	overflow-wrap: anywhere; /* 長いユーザー名でもはみ出さない */
 }
 
 /* ===== ボタン ===== */
