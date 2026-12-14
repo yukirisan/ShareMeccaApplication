@@ -5,10 +5,14 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import org.springframework.core.io.ClassPathResource;
 
+/**
+ * SQLファイルを読み込むためのユーティリティクラス
+ */
 public final class SqlLoader {
 
   private SqlLoader() {}
 
+  // 指定されたパスのSQLファイルを読み込むメソッド
   public static String loadSql(String path) throws IOException {
     ClassPathResource resource = new ClassPathResource(path);
 

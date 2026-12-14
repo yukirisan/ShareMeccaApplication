@@ -8,20 +8,12 @@
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
 </head>
 <body>
-    <!-- ログイン後のハンバーガーメニュー -->
-    <th:block th:if="${isLoggedIn}">
-        <div th:replace="~{fragments/header :: siteHeader}"></div>
-    </th:block>
-
-    <!-- ログイン前のハンバーガーメニュー -->
-    <th:block th:unless="${isLoggedIn}">
-        <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-    </th:block>
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
     
     <h1>ログイン結果</h1>
+
     <form>
         <p th:text="${message}">結果メッセージ</p>
-
         <p><a  th:href="@{/login}">ログイン画面へ戻る</a></p>
     </form>
 

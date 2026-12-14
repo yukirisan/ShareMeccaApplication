@@ -45,6 +45,26 @@ DBパスワードは同梱していません。`application.properties` に書�
 リストのタイトル・概要は必須です。所属聖地は0件でも保存でき、最大500件の聖地を選択できます。
 位置情報の保存時は小数点以下7桁に揃えます。
 
+## 初期管理者の設定
+
+この版は空のDBから使用を開始します。作成済みのテーブルがある場合は、空のDBを新規作成して `DB_URL` を切り替えてください。
+
+管理者を作る場合は、起動に使うPowerShellで以下を実行します。ユーザー名は1～50文字、パスワードは半角英数字8～72文字です。
+
+```powershell
+$env:SHAREMECCA_ADMIN_NAME = Read-Host '管理者ユーザー名'
+$adminPassword = Read-Host '管理者パスワード' -AsSecureString
+$env:SHAREMECCA_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new('', $adminPassword).Password
+try {
+    .\mvnw.cmd spring-boot:run
+} finally {
+    Remove-Item Env:SHAREMECCA_ADMIN_NAME, Env:SHAREMECCA_ADMIN_PASSWORD
+    Remove-Variable adminPassword
+}
+```
+
+環境変数を両方とも設定せずに起動すると、通常機能を使えます。作成済みの管理者はDBに保存されます。同じ名前を再指定してもパスワードは上書きされません。片方だけの設定や一般ユーザーとの名前の重複は起動時のエラーになります。
+
 ## 主な画面
 
 | URL | 機能 |
@@ -67,6 +87,11 @@ JavaScriptは地図操作と座標欄の追加・除去が中心です。
 DBへの登録・検索・検証・本人確認はJavaで処理します。
 聖地登録はフォーム全体を一度送信するので、途中の場所登録による写真選択の消失を避けています。
 エラーで画面が再表示された場合は、新しい写真を再選択してください。
+
+## 都道府県で聖地を探す
+
+聖地検索で都道府県を選ぶと、その都道府県内に登録地点が1つ以上ある聖地が表示されます。キーワードと併用できます。
+境界データには [Natural Earth 1:10m 由来の日本地図](https://github.com/winterwang/japan-map) を使用しています。境界線や海岸の近く、一部の小さな島では判定にずれが生じる場合があります。
 
 ## 削除の動作
 

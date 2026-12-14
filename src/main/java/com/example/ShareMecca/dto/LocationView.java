@@ -2,4 +2,10 @@ package com.example.ShareMecca.dto;
 
 import java.math.BigDecimal;
 
-public record LocationView(Long id, BigDecimal latitude, BigDecimal longitude) {}
+/**
+ * 位置情報を表すためのDTO（Data Transfer Object）
+ */
+public record LocationView(
+    Long id,
+    BigDecimal latitude,
+    BigDecimal longitude) {}
