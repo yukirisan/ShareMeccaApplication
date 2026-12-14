@@ -56,6 +56,17 @@
         </ul>
       </article>
       
+      <section class="delete-area" th:if="${adminQuery != null}">
+        <h2>聖地の削除</h2>
+        <p>削除すると、写真も削除され、この聖地は登録されているリストから外れます。</p>
+        <form th:action="@{/admin/places/{id}/delete(id=${place.id})}" method="post"
+            onsubmit="return confirm('この聖地を削除しますか？');">
+          <input type="hidden" name="_csrf" th:value="${csrfToken}">
+          <input type="hidden" name="q" th:value="${adminQuery}">
+          <button class="danger" type="submit">この聖地を削除する</button>
+        </form>
+      </section>
+
       <div class="bottom-action" th:if="${canEdit}">
         <a class="button large" th:href="@{/sacred-places/{id}/edit(id=${place.id})}">
           この聖地を編集する

@@ -335,6 +335,22 @@ class PortalIntegrationTest {
     assertFalse(authorSearch.body().contains("Seaside Shrine"));
     assertTrue(admin.get("/admin/places?q=missing").body().contains("該当する聖地が見つかりません。"));
 
+    String deletePath = "/admin/places/" + otherPlace + "/delete";
+    assertTrue(detail.body().contains("action=\"" + deletePath + "\""));
+    var regularDetail = regular.get(filteredDetailPath);
+    assertFalse(regularDetail.body().contains(deletePath));
+    assertEquals(404, regular.post(deletePath, "_csrf=" + regularToken).statusCode());
+    assertEquals(403, admin.post(deletePath, "q=LOOKOUT").statusCode());
+    assertEquals(200, admin.get(detailPath).statusCode());
+
+    var deleted = admin.post(deletePath, "_csrf=" + adminToken + "&q=LOOKOUT");
+    assertEquals(302, deleted.statusCode());
+    URI redirect = URI.create(deleted.headers().firstValue("Location").orElseThrow());
+    assertEquals("/admin/places", redirect.getPath());
+    assertEquals("q=LOOKOUT", redirect.getQuery());
+    assertEquals(404, admin.get(detailPath).statusCode());
+    assertEquals(404, admin.post(deletePath, "_csrf=" + adminToken).statusCode());
+
     jdbc.update("UPDATE users SET is_admin = FALSE WHERE name = ?", "operator");
     assertEquals(404, admin.get("/admin").statusCode());
     assertEquals(404, admin.get("/admin/users").statusCode());

@@ -309,10 +309,26 @@ public class PortalService {
   @Transactional
   public void deletePlace(Long id, Long user) {
     checkOwner(id, user, false, true);
+    deleteLockedPlace(id, user);
+  }
+
+  // 管理者による削除では、聖地をロックしてから投稿者のIDを取得する。
+  @Transactional
+  public void deletePlaceAsAdmin(Long id) {
+    Long owner;
+    try {
+      owner = repo.placeOwner(id, true);
+    } catch (EmptyResultDataAccessException e) {
+      throw missing();
+    }
+    deleteLockedPlace(id, owner);
+  }
+
+  private void deleteLockedPlace(Long id, Long owner) {
     List<String> urls =
         repo.photos(id).stream().map(value ->
             Objects.requireNonNull(value).photoUrl()).toList();
-    repo.deletePlace(id, user);
+    repo.deletePlace(id, owner);
     deleteFilesAfterCommit(urls);
   }
 
