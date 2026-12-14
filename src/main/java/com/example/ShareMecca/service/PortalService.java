@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.net.URI;
 import java.util.*;
+import java.util.function.Predicate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.EmptyResultDataAccessException;
@@ -31,6 +32,13 @@ public class PortalService {
       PhotoStorageService storage) {
     this.repo = repo;
     this.storage = storage;
+  }
+
+  // 指定した地域に登録地点がある聖地だけを検索結果に残す。
+  @Transactional(readOnly = true)
+  public List<PlaceView> search(String q, Predicate<LocationView> containsLocation) {
+    Set<Long> matchingIds = repo.placeIdsAt(containsLocation);
+    return search(q).stream().filter(place -> matchingIds.contains(place.id())).toList();
   }
 
   // キーワードで聖地を検索するメソッド
@@ -309,10 +317,26 @@ public class PortalService {
   @Transactional
   public void deletePlace(Long id, Long user) {
     checkOwner(id, user, false, true);
+    deleteLockedPlace(id, user);
+  }
+
+  // 管理者による削除では、聖地をロックしてから投稿者のIDを取得する。
+  @Transactional
+  public void deletePlaceAsAdmin(Long id) {
+    Long owner;
+    try {
+      owner = repo.placeOwner(id, true);
+    } catch (EmptyResultDataAccessException e) {
+      throw missing();
+    }
+    deleteLockedPlace(id, owner);
+  }
+
+  private void deleteLockedPlace(Long id, Long owner) {
     List<String> urls =
         repo.photos(id).stream().map(value ->
             Objects.requireNonNull(value).photoUrl()).toList();
-    repo.deletePlace(id, user);
+    repo.deletePlace(id, owner);
     deleteFilesAfterCommit(urls);
   }
 

@@ -8,7 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/portal.css}">
   </head>
   <body>
-    <header th:replace="~{fragments/header :: siteHeader}"></header>
+    <header th:replace="~{fragments/header :: siteHeader(adminMenu=true)}"></header>
     <main>
       <h1>管理画面</h1>
       <div class="actions">

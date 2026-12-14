@@ -85,7 +85,8 @@ class PortalIntegrationTest {
     users.resister("regular", "Password123", "Password123");
     Long regular = users.authenticate("regular", "Password123").orElseThrow().getId();
     assertFalse(users.isAdmin(regular));
-    assertThrows(IllegalStateException.class, () -> users.initializeAdmin("regular", "Password123"));
+    assertThrows(
+        IllegalStateException.class, () -> users.initializeAdmin("regular", "Password123"));
     assertFalse(users.isAdmin(regular));
     assertThrows(IllegalStateException.class, () -> users.initializeAdmin("operator", null));
 
@@ -114,8 +115,11 @@ class PortalIntegrationTest {
             "admin_user_management"),
         new HashSet<>(
             jdbc.queryForList(
-                "SELECT table_name FROM information_schema.tables WHERE table_schema='public' AND"
-                    + " table_type='BASE TABLE'",
+                """
+                SELECT table_name
+                FROM information_schema.tables
+                WHERE table_schema='public' AND table_type='BASE TABLE'
+                """,
                 String.class)));
     var scripts = new org.springframework.jdbc.datasource.init.ResourceDatabasePopulator();
     scripts.setSeparator("@@");
@@ -185,13 +189,16 @@ class PortalIntegrationTest {
     assertThrows(IllegalArgumentException.class, () -> PortalService.coordinate("NaN", 90));
     Long p =
         service.savePlace(
-            null, a, form("写真"), List.of("/images/00000000-0000-0000-0000-000000000001.png"));
+            null,
+            a,
+            form("写真"),
+            List.of("/images/00000000-0000-0000-0000-000000000001.png"));
     Long photo = service.photos(p).getFirst().id();
     PlaceForm edit = service.editPlace(p, a);
     edit.setRemovePhotoIds(List.of(999L));
     assertThrows(IllegalArgumentException.class, () -> service.savePlace(p, a, edit, List.of()));
     assertEquals(1, service.photos(p).size());
-    assertEquals(service.photos(p).getFirst().photoUrl(),service.place(p).photoUrl());
+    assertEquals(service.photos(p).getFirst().photoUrl(), service.place(p).photoUrl());
     edit.setRemovePhotoIds(List.of(photo));
     service.savePlace(p, a, edit, List.of());
     assertTrue(service.photos(p).isEmpty());
@@ -246,10 +253,16 @@ class PortalIntegrationTest {
 
     Browser regular = new Browser();
     String regularToken = regular.token(regular.get("/login").body());
-    var regularLogin = regular.post(
-        "/login", "_csrf=" + regularToken + "&name=regular&password=Password123");
+    var regularLogin =
+        regular.post("/login", "_csrf=" + regularToken + "&name=regular&password=Password123");
     assertEquals(302, regularLogin.statusCode());
-    assertEquals("/", URI.create(regularLogin.headers().firstValue("Location").orElseThrow()).getPath());
+    assertTrue(
+        regular
+            .get("/account")
+            .body()
+            .contains("href=\"/mypage\" class=\"account-cancel-button\""));
+    assertEquals(
+        "/", URI.create(regularLogin.headers().firstValue("Location").orElseThrow()).getPath());
     assertFalse(regular.get("/").body().contains("href=\"/admin\""));
     assertEquals(404, regular.get("/admin").statusCode());
     assertEquals(404, regular.get("/admin/users").statusCode());
@@ -257,14 +270,31 @@ class PortalIntegrationTest {
 
     Browser admin = new Browser();
     String adminToken = admin.token(admin.get("/login").body());
-    var adminLogin = admin.post(
-        "/login", "_csrf=" + adminToken + "&name=operator&password=Password123");
+    var adminLogin =
+        admin.post("/login", "_csrf=" + adminToken + "&name=operator&password=Password123");
     assertEquals(302, adminLogin.statusCode());
-    assertEquals("/admin", URI.create(adminLogin.headers().firstValue("Location").orElseThrow()).getPath());
+    assertTrue(
+        admin.get("/account").body().contains("href=\"/admin\" class=\"account-cancel-button\""));
+    assertEquals(
+        "/admin", URI.create(adminLogin.headers().firstValue("Location").orElseThrow()).getPath());
     assertFalse(admin.get("/").body().contains("href=\"/admin\""));
     var adminResponse = admin.get("/admin");
     assertEquals(200, adminResponse.statusCode());
     assertTrue(adminResponse.body().contains("<h1>管理画面</h1>"));
+    for (String path : List.of("/admin", "/admin/users", "/admin/places")) {
+      var menuPage = admin.get(path);
+      assertEquals(200, menuPage.statusCode(), path);
+      assertTrue(menuPage.body().contains("href=\"/admin\" class=\"site-logo\""), path);
+      Matcher menu =
+          Pattern.compile("<nav aria-label=\"管理者メニュー\">.*?</nav>", Pattern.DOTALL)
+              .matcher(menuPage.body());
+      assertTrue(menu.find(), path);
+      var links = Pattern.compile("href=\"([^\"]+)\"").matcher(menu.group());
+      assertEquals(
+          List.of("/account", "/admin/users", "/admin/places", "/logout"),
+          links.results().map(link -> link.group(1)).toList());
+    }
+    assertFalse(admin.get("/").body().contains("aria-label=\"管理者メニュー\""));
     assertTrue(adminResponse.body().contains("href=\"/admin/users\""));
     assertTrue(adminResponse.body().contains("href=\"/admin/places\""));
     Long regularId = users.authenticate("regular", "Password123").orElseThrow().getId();
@@ -320,11 +350,57 @@ class PortalIntegrationTest {
     assertFalse(authorSearch.body().contains("Seaside Shrine"));
     assertTrue(admin.get("/admin/places?q=missing").body().contains("該当する聖地が見つかりません。"));
 
+    String deletePath = "/admin/places/" + otherPlace + "/delete";
+    assertTrue(detail.body().contains("action=\"" + deletePath + "\""));
+    var regularDetail = regular.get(filteredDetailPath);
+    assertFalse(regularDetail.body().contains(deletePath));
+    assertEquals(404, regular.post(deletePath, "_csrf=" + regularToken).statusCode());
+    assertEquals(403, admin.post(deletePath, "q=LOOKOUT").statusCode());
+    assertEquals(200, admin.get(detailPath).statusCode());
+
+    var deleted = admin.post(deletePath, "_csrf=" + adminToken + "&q=LOOKOUT");
+    assertEquals(302, deleted.statusCode());
+    URI redirect = URI.create(deleted.headers().firstValue("Location").orElseThrow());
+    assertEquals("/admin/places", redirect.getPath());
+    assertEquals("q=LOOKOUT", redirect.getQuery());
+    assertEquals(404, admin.get(detailPath).statusCode());
+    assertEquals(404, admin.post(deletePath, "_csrf=" + adminToken).statusCode());
+
     jdbc.update("UPDATE users SET is_admin = FALSE WHERE name = ?", "operator");
     assertEquals(404, admin.get("/admin").statusCode());
     assertEquals(404, admin.get("/admin/users").statusCode());
     assertEquals(404, admin.get("/admin/places").statusCode());
     assertFalse(admin.get("/").body().contains("href=\"/admin\""));
+  }
+
+  // 複数県に地点を持つ聖地を、都道府県とキーワードで絞り込む。
+  @Test
+  void searchPlacesByPrefecture() throws Exception {
+    Long author = user("prefecture-author");
+    PlaceForm both = form("共通ロケ地");
+    both.setLatitudes(List.of("35.6812", "34.9858"));
+    both.setLongitudes(List.of("139.7671", "135.7588"));
+    service.savePlace(null, author, both, List.of());
+
+    PlaceForm kyoto = form("別のロケ地");
+    kyoto.setLatitudes(List.of("35.0116"));
+    kyoto.setLongitudes(List.of("135.7681"));
+    service.savePlace(null, author, kyoto, List.of());
+
+    Browser browser = new Browser();
+    var tokyo = browser.get("/search?prefecture=%E6%9D%B1%E4%BA%AC%E9%83%BD");
+    assertEquals(200, tokyo.statusCode());
+    assertTrue(tokyo.body().contains("<h2>共通ロケ地</h2>"));
+    assertFalse(tokyo.body().contains("<h2>別のロケ地</h2>"));
+    String kyotoSearch = "/search?prefecture=%E4%BA%AC%E9%83%BD%E5%BA%9C";
+    var kyotoResults = browser.get(kyotoSearch);
+    assertEquals(200, kyotoResults.statusCode());
+    assertTrue(kyotoResults.body().contains("<h2>共通ロケ地</h2>"));
+    assertTrue(kyotoResults.body().contains("<h2>別のロケ地</h2>"));
+    var combined = browser.get(kyotoSearch + "&q=%E5%85%B1%E9%80%9A");
+    assertEquals(200, combined.statusCode());
+    assertTrue(combined.body().contains("<h2>共通ロケ地</h2>"));
+    assertFalse(combined.body().contains("<h2>別のロケ地</h2>"));
   }
 
   // HTTP経由でユーザー登録、ログイン、主要画面、編集、CSRF制御を確認する。
@@ -474,7 +550,9 @@ class PortalIntegrationTest {
     Long b = service.savePlace(null, user, form("トップ掲載"), List.of());
     jdbc.update(
         "INSERT INTO homepage_featured_places(sacred_place_id,display_order) VALUES (?,?)", b, 1);
-    assertEquals(List.of(b), service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
+    assertEquals(
+        List.of(b),
+        service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
     jdbc.update("INSERT INTO admin_user_management(user_id,display_order) VALUES (?,?)", user, 1);
     ListForm empty = new ListForm();
     empty.setTitle("概要なし");
@@ -486,26 +564,40 @@ class PortalIntegrationTest {
     service.deletePlace(b, user);
     assertEquals(
         0, jdbc.queryForObject("SELECT COUNT(*) FROM homepage_featured_places", Integer.class));
-    assertEquals(List.of(a), service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
+    assertEquals(
+        List.of(a),
+        service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
   }
 
   // 写真の表示順と代表画像の切り替え、更新日時、初期データSQLの再実行を確認する。
   @Test
   void photoCoverComesFromOrderedPhotoRows() {
-    Long owner=user("photos");
-    Long id=service.savePlace(null,owner,form("複数写真"),List.of(
-        "/images/00000000-0000-0000-0000-000000000011.png",
-        "/images/00000000-0000-0000-0000-000000000012.png"));
-    assertEquals(service.photos(id).getFirst().photoUrl(),service.place(id).photoUrl());
-    Long first=service.photos(id).getFirst().id();
-    PlaceForm edit=service.editPlace(id,owner);edit.setRemovePhotoIds(List.of(first));
-    service.savePlace(id,owner,edit,List.of());
-    assertEquals("/images/00000000-0000-0000-0000-000000000012.png",service.place(id).photoUrl());
-    jdbc.update("UPDATE sacred_place_photos SET display_order=3 WHERE sacred_place_id=?",id);
-    assertNotNull(jdbc.queryForObject("SELECT updated_at FROM sacred_place_photos WHERE sacred_place_id=?",java.sql.Timestamp.class,id));
-    var script=new org.springframework.jdbc.datasource.init.ResourceDatabasePopulator();script.setSeparator("@@");
+    Long owner = user("photos");
+    Long id =
+        service.savePlace(
+            null,
+            owner,
+            form("複数写真"),
+            List.of(
+                "/images/00000000-0000-0000-0000-000000000011.png",
+                "/images/00000000-0000-0000-0000-000000000012.png"));
+    assertEquals(service.photos(id).getFirst().photoUrl(), service.place(id).photoUrl());
+    Long first = service.photos(id).getFirst().id();
+    PlaceForm edit = service.editPlace(id, owner);
+    edit.setRemovePhotoIds(List.of(first));
+    service.savePlace(id, owner, edit, List.of());
+    assertEquals("/images/00000000-0000-0000-0000-000000000012.png", service.place(id).photoUrl());
+    jdbc.update("UPDATE sacred_place_photos SET display_order=3 WHERE sacred_place_id=?", id);
+    assertNotNull(
+        jdbc.queryForObject(
+            "SELECT updated_at FROM sacred_place_photos WHERE sacred_place_id=?",
+            java.sql.Timestamp.class,
+            id));
+    var script = new org.springframework.jdbc.datasource.init.ResourceDatabasePopulator();
+    script.setSeparator("@@");
     script.addScript(new org.springframework.core.io.ClassPathResource("sql/data.sql"));
-    script.execute(jdbc.getDataSource());script.execute(jdbc.getDataSource());
-    assertEquals(1,service.photos(id).size());
+    script.execute(jdbc.getDataSource());
+    script.execute(jdbc.getDataSource());
+    assertEquals(1, service.photos(id).size());
   }
 }

@@ -45,7 +45,7 @@
 
         <div class="account-actions">
           <button type="submit" class="account-save-button">変更を保存</button>
-          <a th:href="@{/mypage}" class="account-cancel-button">キャンセル</a>
+          <a th:href="${isAdmin} ? @{/admin} : @{/mypage}" class="account-cancel-button">キャンセル</a>
         </div>
       </form>
     </section>

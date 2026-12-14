@@ -7,9 +7,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/admin")
@@ -49,6 +52,21 @@ public class AdminController {
     model.addAttribute("q", keyword);
     model.addAttribute("places", portal.searchAdminPlaces(keyword));
     return "admin-places";
+  }
+
+  // 管理者だけが聖地を削除でき、削除後は元の検索条件で一覧に戻る。
+  @PostMapping("/places/{id}/delete")
+  public String deletePlace(
+      @PathVariable("id") Long id,
+      @RequestParam(name = "q", defaultValue = "") String query,
+      HttpSession session,
+      RedirectAttributes redirectAttributes) {
+    requireAdmin(session);
+    portal.deletePlaceAsAdmin(id);
+    if (!query.isBlank()) {
+      redirectAttributes.addAttribute("q", query);
+    }
+    return "redirect:/admin/places";
   }
 
   private void requireAdmin(HttpSession session) {
