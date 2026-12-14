@@ -11,13 +11,7 @@
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
   </head>
   <body class="mypage-page">
-    <th:block th:if="${isLoggedIn}">
-      <div th:replace="~{fragments/header :: siteHeader}"></div>
-    </th:block>
-
-    <th:block th:unless="${isLoggedIn}">
-      <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-    </th:block>
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
 
     <main>
       <!-- 上の見出し -->

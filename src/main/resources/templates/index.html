@@ -8,14 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/index.css}">
 </head>
 <body>
-    <!-- ヘッダー（ログイン前・ログイン後で切りかわる） -->
-    <th:block th:if="${isLoggedIn}">
-        <div th:replace="~{fragments/header :: siteHeader}"></div>
-    </th:block>
-
-    <th:block th:unless="${isLoggedIn}">
-        <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-    </th:block>
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
 
     <!-- ===== 1. 上の部分（見出し・検索） ===== -->
     <section class="hero">

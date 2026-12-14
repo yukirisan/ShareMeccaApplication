@@ -246,6 +246,8 @@ class PortalIntegrationTest {
     assertEquals(404, guest.get("/admin/users").statusCode());
     assertEquals(404, guest.get("/admin/places").statusCode());
     assertFalse(guest.get("/").body().contains("href=\"/admin\""));
+    assertTrue(guest.get("/").body().contains("class=\"header-action\" href=\"/login\""));
+    assertFalse(guest.get("/").body().contains("href=\"/logout\""));
 
     UserService users = context.getBean(UserService.class);
     users.resister("regular", "Password123", "Password123");
@@ -261,9 +263,12 @@ class PortalIntegrationTest {
             .get("/account")
             .body()
             .contains("href=\"/mypage\" class=\"account-cancel-button\""));
+    assertFalse(regular.get("/account").body().contains("aria-label=\"管理者メニュー\""));
     assertEquals(
         "/", URI.create(regularLogin.headers().firstValue("Location").orElseThrow()).getPath());
     assertFalse(regular.get("/").body().contains("href=\"/admin\""));
+    assertTrue(regular.get("/").body().contains("href=\"/logout\""));
+    assertFalse(regular.get("/").body().contains("class=\"header-action\""));
     assertEquals(404, regular.get("/admin").statusCode());
     assertEquals(404, regular.get("/admin/users").statusCode());
     assertEquals(404, regular.get("/admin/places").statusCode());
@@ -281,7 +286,7 @@ class PortalIntegrationTest {
     var adminResponse = admin.get("/admin");
     assertEquals(200, adminResponse.statusCode());
     assertTrue(adminResponse.body().contains("<h1>管理画面</h1>"));
-    for (String path : List.of("/admin", "/admin/users", "/admin/places")) {
+    for (String path : List.of("/admin", "/admin/users", "/admin/places", "/account")) {
       var menuPage = admin.get(path);
       assertEquals(200, menuPage.statusCode(), path);
       assertTrue(menuPage.body().contains("href=\"/admin\" class=\"site-logo\""), path);
@@ -291,8 +296,8 @@ class PortalIntegrationTest {
       assertTrue(menu.find(), path);
       var links = Pattern.compile("href=\"([^\"]+)\"").matcher(menu.group());
       assertEquals(
-          List.of("/account", "/admin/users", "/admin/places", "/logout"),
-          links.results().map(link -> link.group(1)).toList());
+          List.of("/account", "/admin/places", "/admin/users", "/logout"),
+          links.results().map(link -> link.group(1)).sorted().toList());
     }
     assertFalse(admin.get("/").body().contains("aria-label=\"管理者メニュー\""));
     assertTrue(adminResponse.body().contains("href=\"/admin/users\""));
@@ -339,6 +344,10 @@ class PortalIntegrationTest {
     String filteredDetailPath = detailPath + "?adminQuery=LOOKOUT";
     assertTrue(descriptionSearch.body().contains("href=\"" + filteredDetailPath + "\""));
     var detail = admin.get(filteredDetailPath);
+    assertTrue(detail.body().contains("aria-label=\"管理者メニュー\""));
+    assertTrue(detail.body().contains("href=\"/admin\" class=\"site-logo\""));
+    assertFalse(admin.get(detailPath).body().contains("aria-label=\"管理者メニュー\""));
+    assertFalse(regular.get(filteredDetailPath).body().contains("aria-label=\"管理者メニュー\""));
     assertEquals(200, detail.statusCode());
     assertTrue(detail.body().contains("href=\"/admin/places?q=LOOKOUT\""));
     assertFalse(guest.get(filteredDetailPath).body().contains("← 聖地管理へ戻る"));

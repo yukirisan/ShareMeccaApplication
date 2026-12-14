@@ -9,13 +9,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   </head>
   <body>
-    <th:block th:if="${isLoggedIn}">
-      <div th:replace="~{fragments/header :: siteHeader}"></div>
-    </th:block>
-    
-    <th:block th:unless="${isLoggedIn}">
-      <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-    </th:block>
+    <div th:replace="~{fragments/header :: siteHeader(adminMenu=${adminQuery != null})}"></div>
     
     <main>
       <a class="back-link" th:if="${adminQuery != null}"

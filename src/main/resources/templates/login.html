@@ -10,15 +10,7 @@
 </head>
 
 <body class="login-page">
-  <!-- ログイン後のハンバーガーメニュー -->
-  <th:block th:if="${isLoggedIn}">
-    <div th:replace="~{fragments/header :: siteHeader}"></div>
-  </th:block>
-
-  <!-- ログイン前のハンバーガーメニュー -->
-  <th:block th:unless="${isLoggedIn}">
-    <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-  </th:block>
+  <div th:replace="~{fragments/header :: siteHeader}"></div>
 
   <main class="login-container">
 

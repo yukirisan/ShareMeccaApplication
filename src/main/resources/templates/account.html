@@ -8,7 +8,7 @@
   <title>アカウント情報 | ShareMecca</title>
 </head>
 <body>
-  <div th:replace="~{fragments/header :: siteHeader}"></div>
+  <div th:replace="~{fragments/header :: siteHeader(adminMenu=${isAdmin})}"></div>
 
   <main>
     <h1>アカウント情報</h1>
