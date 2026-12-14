@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>管理画面 | てくてく</title>
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
+    <main>
+      <h1>管理画面</h1>
+      <div class="actions">
+        <a class="button" th:href="@{/admin/users}">ユーザー管理</a>
+        <a class="button" th:href="@{/admin/places}">聖地管理</a>
+      </div>
+    </main>
+  </body>
+</html>

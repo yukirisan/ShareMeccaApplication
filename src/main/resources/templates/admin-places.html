@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>聖地管理 | てくてく</title>
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
+    <main>
+      <a class="back-link" th:href="@{/admin}">← 管理画面へ</a>
+      <h1>聖地管理</h1>
+      <form class="search" method="get" th:action="@{/admin/places}">
+        <label for="q">聖地名・投稿者名・説明</label>
+        <div class="row">
+          <input id="q" name="q" type="search" th:value="${q}">
+          <button type="submit">検索</button>
+        </div>
+        <a th:if="${!q.isEmpty()}" th:href="@{/admin/places}">絞り込みを解除</a>
+      </form>
+      <p class="muted" th:text="|${#lists.size(places)}件|"></p>
+      <p class="empty" th:if="${#lists.isEmpty(places)}">該当する聖地が見つかりません。</p>
+      <div class="cards">
+        <article class="card" th:each="place : ${places}">
+          <h2>
+            <a th:href="@{/sacred-places/{id}(id=${place.id},adminQuery=${q})}" th:text="${place.title}"></a>
+          </h2>
+          <p th:text="|投稿者：${place.userName}|"></p>
+          <p>登録日：<time th:datetime="${place.createdAt}"
+              th:text="${place.createdAt.toLocalDate()}"></time></p>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

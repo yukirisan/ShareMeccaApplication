@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ユーザー管理 | てくてく</title>
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+  </head>
+  <body>
+    <header th:replace="~{fragments/header :: siteHeader}"></header>
+    <main>
+      <a class="back-link" th:href="@{/admin}">← 管理画面へ</a>
+      <h1>ユーザー管理</h1>
+      <form class="search" method="get" th:action="@{/admin/users}">
+        <label for="q">ユーザー名</label>
+        <div class="row">
+          <input id="q" name="q" type="search" th:value="${q}">
+          <button type="submit">検索</button>
+        </div>
+        <a th:if="${!q.isEmpty()}" th:href="@{/admin/users}">絞り込みを解除</a>
+      </form>
+      <p class="muted" th:text="|${#lists.size(users)}件|"></p>
+      <p class="empty" th:if="${#lists.isEmpty(users)}">該当するユーザーが見つかりません。</p>
+      <div class="cards">
+        <article class="card" th:each="user : ${users}">
+          <h2 th:text="${user.name}"></h2>
+          <p th:text="${user.admin ? '管理者' : '一般ユーザー'}"></p>
+          <p th:text="|聖地の投稿数：${user.placeCount}件|"></p>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

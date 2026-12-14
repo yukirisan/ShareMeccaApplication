@@ -15,6 +15,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.server.ResponseStatusException;
 
+// 一時PostgreSQLとSpring Bootを起動し、サービスとHTTP画面の動作を検証する。
 class PortalIntegrationTest {
   static EmbeddedPostgres pg;
   static ConfigurableApplicationContext context;
@@ -22,6 +23,7 @@ class PortalIntegrationTest {
   static JdbcTemplate jdbc;
   static String base;
 
+  // 全テストで使う一時DBとアプリを起動し、接続先とサービスを取得する。
   @BeforeAll
   static void start() throws Exception {
     pg =
@@ -41,17 +43,20 @@ class PortalIntegrationTest {
     base = "http://localhost:" + context.getEnvironment().getProperty("local.server.port");
   }
 
+  // 全テストの終了後にアプリと一時DBを停止する。
   @AfterAll
   static void stop() throws Exception {
     if (context != null) context.close();
     if (pg != null) pg.close();
   }
 
+  // 各テストの前にデータを消去し、採番を初期化する。
   @BeforeEach
   void clean() {
     jdbc.execute("TRUNCATE users, locations RESTART IDENTITY CASCADE");
   }
 
+  // テスト用ユーザーをDBに直接登録し、IDを返す。
   Long user(String name) {
     return jdbc.queryForObject(
         "INSERT INTO users(name,password) VALUES (?,?) RETURNING id",
@@ -60,6 +65,7 @@ class PortalIntegrationTest {
         "test-hash");
   }
 
+  // 指定したタイトルと共通の説明・座標で聖地フォームを作る。
   PlaceForm form(String title) {
     PlaceForm f = new PlaceForm();
     f.setTitle(title);
@@ -69,6 +75,30 @@ class PortalIntegrationTest {
     return f;
   }
 
+  // 管理者設定の省略、初回登録、名前の重複、再設定時のパスワード保持を確認する。
+  @Test
+  void optionalAdminInitialization() {
+    UserService users = context.getBean(UserService.class);
+    users.initializeAdmin(null, null);
+    assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM users", Integer.class));
+
+    users.resister("regular", "Password123", "Password123");
+    Long regular = users.authenticate("regular", "Password123").orElseThrow().getId();
+    assertFalse(users.isAdmin(regular));
+    assertThrows(IllegalStateException.class, () -> users.initializeAdmin("regular", "Password123"));
+    assertFalse(users.isAdmin(regular));
+    assertThrows(IllegalStateException.class, () -> users.initializeAdmin("operator", null));
+
+    users.initializeAdmin("operator", "Password123");
+    Long admin = users.authenticate("operator", "Password123").orElseThrow().getId();
+    assertTrue(users.isAdmin(admin));
+
+    users.initializeAdmin("operator", "Different123");
+    assertTrue(users.authenticate("operator", "Password123").isPresent());
+    assertTrue(users.authenticate("operator", "Different123").isEmpty());
+  }
+
+  // 想定したテーブルだけが作成され、スキーマSQLを再実行できることを確認する。
   @Test
   void suppliedSchemaTablesAndRepeatableSchema() {
     assertEquals(
@@ -93,6 +123,7 @@ class PortalIntegrationTest {
     scripts.execute(jdbc.getDataSource());
   }
 
+  // 座標の共有、キーワード検索、投稿者だけが編集・削除できることを確認する。
   @Test
   void sharedCoordinatesAndOwnership() {
     Long a = user("alice"), b = user("bob");
@@ -115,6 +146,7 @@ class PortalIntegrationTest {
     service.savePlace(p, a, edit, List.of());
   }
 
+  // リストの重複登録防止と編集権限、削除時に関連データがどう扱われるかを確認する。
   @Test
   void listAssociationAndDeleteRules() {
     Long a = user("alice"), b = user("bob"), p = service.savePlace(null, a, form("聖地"), List.of());
@@ -141,6 +173,7 @@ class PortalIntegrationTest {
     assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM locations", Integer.class));
   }
 
+  // 不正な座標・URL・写真IDが拒否され、有効な写真IDで削除できることを確認する。
   @Test
   void validationAndPhotoScope() {
     Long a = user("alice");
@@ -165,6 +198,7 @@ class PortalIntegrationTest {
     assertNull(service.place(p).photoUrl());
   }
 
+  // Cookieを保持し、リダイレクトを自動追跡しないテスト用HTTPクライアント。
   static class Browser {
     final HttpClient client =
         HttpClient.newBuilder()
@@ -172,18 +206,21 @@ class PortalIntegrationTest {
             .followRedirects(HttpClient.Redirect.NEVER)
             .build();
 
+    // 指定したパスにGETリクエストを送り、応答を返す。
     HttpResponse<String> get(String path) throws Exception {
       return client.send(
           HttpRequest.newBuilder(URI.create(base + path)).GET().build(),
           HttpResponse.BodyHandlers.ofString());
     }
 
+    // フォームHTMLの隠し項目からCSRFトークンを取り出す。
     String token(String html) {
       Matcher m = Pattern.compile("name=\"_csrf\"[^>]*value=\"([^\"]+)\"").matcher(html);
       assertTrue(m.find(), "CSRF field");
       return m.group(1);
     }
 
+    // フォームデータをPOSTし、応答を返す。
     HttpResponse<String> post(String path, String body) throws Exception {
       return client.send(
           HttpRequest.newBuilder(URI.create(base + path))
@@ -194,6 +231,103 @@ class PortalIntegrationTest {
     }
   }
 
+  // 管理画面への直接アクセスとメニュー表示が管理者権限に従うことを確認する。
+  @Test
+  void adminPageRequiresAdminRole() throws Exception {
+    Browser guest = new Browser();
+    assertEquals(404, guest.get("/admin").statusCode());
+    assertEquals(404, guest.get("/admin/users").statusCode());
+    assertEquals(404, guest.get("/admin/places").statusCode());
+    assertFalse(guest.get("/").body().contains("href=\"/admin\""));
+
+    UserService users = context.getBean(UserService.class);
+    users.resister("regular", "Password123", "Password123");
+    users.initializeAdmin("operator", "Password123");
+
+    Browser regular = new Browser();
+    String regularToken = regular.token(regular.get("/login").body());
+    var regularLogin = regular.post(
+        "/login", "_csrf=" + regularToken + "&name=regular&password=Password123");
+    assertEquals(302, regularLogin.statusCode());
+    assertEquals("/", URI.create(regularLogin.headers().firstValue("Location").orElseThrow()).getPath());
+    assertFalse(regular.get("/").body().contains("href=\"/admin\""));
+    assertEquals(404, regular.get("/admin").statusCode());
+    assertEquals(404, regular.get("/admin/users").statusCode());
+    assertEquals(404, regular.get("/admin/places").statusCode());
+
+    Browser admin = new Browser();
+    String adminToken = admin.token(admin.get("/login").body());
+    var adminLogin = admin.post(
+        "/login", "_csrf=" + adminToken + "&name=operator&password=Password123");
+    assertEquals(302, adminLogin.statusCode());
+    assertEquals("/admin", URI.create(adminLogin.headers().firstValue("Location").orElseThrow()).getPath());
+    assertFalse(admin.get("/").body().contains("href=\"/admin\""));
+    var adminResponse = admin.get("/admin");
+    assertEquals(200, adminResponse.statusCode());
+    assertTrue(adminResponse.body().contains("<h1>管理画面</h1>"));
+    assertTrue(adminResponse.body().contains("href=\"/admin/users\""));
+    assertTrue(adminResponse.body().contains("href=\"/admin/places\""));
+    Long regularId = users.authenticate("regular", "Password123").orElseThrow().getId();
+    service.savePlace(null, regularId, form("ユーザー管理テストの聖地"), List.of());
+
+    var list = admin.get("/admin/users");
+    assertEquals(200, list.statusCode());
+    assertTrue(list.body().contains("<h2>regular</h2>"));
+    assertTrue(list.body().contains("<h2>operator</h2>"));
+    assertTrue(list.body().contains("聖地の投稿数：0件"));
+
+    var search = admin.get("/admin/users?q=GUL");
+    assertEquals(200, search.statusCode());
+    assertTrue(search.body().contains("<h2>regular</h2>"));
+    assertTrue(search.body().contains("<p>一般ユーザー</p>"));
+    assertTrue(search.body().contains("聖地の投稿数：1件"));
+    assertFalse(search.body().contains("<h2>operator</h2>"));
+    assertTrue(admin.get("/admin/users?q=missing").body().contains("該当するユーザーが見つかりません。"));
+
+    Long otherId = user("other-author");
+    PlaceForm seaside = form("Seaside Shrine");
+    seaside.setComment("Ocean lookout");
+    Long otherPlace = service.savePlace(null, otherId, seaside, List.of());
+
+    var placeList = admin.get("/admin/places");
+    assertEquals(200, placeList.statusCode());
+    assertTrue(placeList.body().contains("ユーザー管理テストの聖地"));
+    assertTrue(placeList.body().contains("Seaside Shrine"));
+    String detailPath = "/sacred-places/" + otherPlace;
+    assertTrue(placeList.body().contains("href=\"" + detailPath + "?adminQuery=\""));
+    assertTrue(admin.get(detailPath + "?adminQuery=").body().contains("← 聖地管理へ戻る"));
+
+    var placeTitleSearch = admin.get("/admin/places?q=SHRINE");
+    assertEquals(200, placeTitleSearch.statusCode());
+    assertTrue(placeTitleSearch.body().contains("Seaside Shrine"));
+    assertFalse(placeTitleSearch.body().contains("ユーザー管理テストの聖地"));
+
+    var descriptionSearch = admin.get("/admin/places?q=LOOKOUT");
+    assertEquals(200, descriptionSearch.statusCode());
+    assertTrue(descriptionSearch.body().contains("Seaside Shrine"));
+    assertFalse(descriptionSearch.body().contains("ユーザー管理テストの聖地"));
+    String filteredDetailPath = detailPath + "?adminQuery=LOOKOUT";
+    assertTrue(descriptionSearch.body().contains("href=\"" + filteredDetailPath + "\""));
+    var detail = admin.get(filteredDetailPath);
+    assertEquals(200, detail.statusCode());
+    assertTrue(detail.body().contains("href=\"/admin/places?q=LOOKOUT\""));
+    assertFalse(guest.get(filteredDetailPath).body().contains("← 聖地管理へ戻る"));
+    assertFalse(regular.get(filteredDetailPath).body().contains("← 聖地管理へ戻る"));
+
+    var authorSearch = admin.get("/admin/places?q=GUL");
+    assertEquals(200, authorSearch.statusCode());
+    assertTrue(authorSearch.body().contains("ユーザー管理テストの聖地"));
+    assertFalse(authorSearch.body().contains("Seaside Shrine"));
+    assertTrue(admin.get("/admin/places?q=missing").body().contains("該当する聖地が見つかりません。"));
+
+    jdbc.update("UPDATE users SET is_admin = FALSE WHERE name = ?", "operator");
+    assertEquals(404, admin.get("/admin").statusCode());
+    assertEquals(404, admin.get("/admin/users").statusCode());
+    assertEquals(404, admin.get("/admin/places").statusCode());
+    assertFalse(admin.get("/").body().contains("href=\"/admin\""));
+  }
+
+  // HTTP経由でユーザー登録、ログイン、主要画面、編集、CSRF制御を確認する。
   @Test
   void httpFormsAndTemplates() throws Exception {
     Browser b = new Browser();
@@ -247,6 +381,7 @@ class PortalIntegrationTest {
     assertEquals(302, new Browser().get("/sacred-places/" + p + "/edit").statusCode());
   }
 
+  // HTTP経由で写真の登録・表示・削除と、リストの作成・編集・削除を確認する。
   @Test
   void httpMultipartPhotosAndListSave() throws Exception {
     Browser b = new Browser();
@@ -331,6 +466,7 @@ class PortalIntegrationTest {
     assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM locations", Integer.class));
   }
 
+  // トップ掲載、管理対象ユーザーの登録、リスト概要の必須入力、使用中の座標の削除制限を確認する。
   @Test
   void suppliedSchemaFeaturesAndRequiredListComment() {
     Long user = user("feature-user");
@@ -353,6 +489,7 @@ class PortalIntegrationTest {
     assertEquals(List.of(a), service.homePlaces().stream().map(place -> Objects.requireNonNull(place).id()).toList());
   }
 
+  // 写真の表示順と代表画像の切り替え、更新日時、初期データSQLの再実行を確認する。
   @Test
   void photoCoverComesFromOrderedPhotoRows() {
     Long owner=user("photos");

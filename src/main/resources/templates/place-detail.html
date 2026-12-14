@@ -18,7 +18,9 @@
     </th:block>
     
     <main>
-      <a class="back-link" th:href="@{/search}">← 聖地一覧へ</a>
+      <a class="back-link" th:if="${adminQuery != null}"
+          th:href="@{/admin/places(q=${adminQuery})}">← 聖地管理へ戻る</a>
+      <a class="back-link" th:unless="${adminQuery != null}" th:href="@{/search}">← 聖地一覧へ</a>
 
       <article class="card">
         <p class="eyebrow">SACRED PLACE</p>

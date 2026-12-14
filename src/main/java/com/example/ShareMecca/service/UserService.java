@@ -1,6 +1,8 @@
 package com.example.ShareMecca.service;
 
+import com.example.ShareMecca.dto.AdminUserView;
 import com.example.ShareMecca.model.User;
+import java.util.List;
 import com.example.ShareMecca.repository.UserRepository;
 import java.util.Optional;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -65,6 +67,38 @@ public class UserService {
   // ユーザーIDでユーザー情報を取得するメソッド
   public Optional<User> findById(Long userId) {
     return userRepository.findById(userId);
+  }
+
+  // 管理者設定が両方とも未指定なら処理を省略する。
+  // 指定時は入力を検証し、パスワードをハッシュ化して管理者を登録する。
+  public void initializeAdmin(String name, String password) {
+    if (name == null && password == null) {
+      return;
+    }
+    if (name == null || name.isBlank() || name.trim().length() > 50
+        || password == null || !password.matches("[A-Za-z0-9]{8,72}")) {
+      throw new IllegalStateException(
+          "SHAREMECCA_ADMIN_NAME（1～50文字）と SHAREMECCA_ADMIN_PASSWORD"
+              + "（半角英数字8～72文字）を設定してください。");
+    }
+
+    String normalizedName = name.trim();
+    if (userRepository.insertAdmin(normalizedName, passwordEncoder.encode(password)) == 0
+        && userRepository.findByName(normalizedName)
+            .map(user -> !isAdmin(user.getId()))
+            .orElse(true)) {
+      throw new IllegalStateException("初期管理者に指定したユーザー名はすでに使用されています。");
+    }
+  }
+
+  // ユーザー管理画面に表示する一覧を取得する。
+  public List<AdminUserView> searchAdminUsers(String keyword) {
+    return userRepository.findForAdmin(keyword);
+  }
+
+  // ユーザーIDが指定されている場合は、DBに保存された管理者権限を確認する。
+  public boolean isAdmin(Long userId) {
+    return userId != null && userRepository.isAdmin(userId);
   }
 
   // アカウント情報を更新するメソッド
