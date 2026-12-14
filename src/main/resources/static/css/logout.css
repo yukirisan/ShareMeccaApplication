@@ -1,114 +1,139 @@
+/* 文字の形（Noto Sans JP）を読み込む ※必ず一番上に書く */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
 
-/* ページ全体 */
+/* ===== ページ全体 ===== */
 body {
+    min-height: 100vh;
     margin: 0;
-    font-family: sans-serif;
-    background-color: #f5f5f5;
-    color: #333;
+    color: #3a2e2a; /* 文字の色（こげ茶） */
+    /* ふんわりしたオレンジの背景（ログイン画面と同じ） */
+    background:
+        radial-gradient(ellipse at 8% 18%, rgba(253, 226, 208, 0.7), transparent 28rem),
+        radial-gradient(ellipse at 94% 46%, rgba(255, 236, 214, 0.6), transparent 30rem),
+        #fcfaf8;
+    font-family: "Noto Sans JP", sans-serif;
 }
 
-/* ヘッダー */
-header {
-    padding: 20px;
-    background-color: #286b57;
-    color: white;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 25px;
-}
-
-/* ログアウト画面 */
+/* ===== 白いカード ===== */
 .logout-container {
     box-sizing: border-box;
-    width: 90%;
-    max-width: 450px;
-    margin: 100px auto;
-    padding: 40px 30px;
-    background-color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px #00000015;
+    width: min(90%, 480px);
+    margin: 52px auto 72px;
+    padding: 38px 42px;
+    border: 1px solid #f0e6de;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 18px 48px rgba(224, 102, 43, 0.12); /* オレンジっぽい影 */
     text-align: center;
 }
 
-.logout-container h2 {
-    margin-bottom: 20px;
+/* ===== 見出し部分 ===== */
+/* 「またね」 */
+.logout-eyebrow {
+    margin: 0 0 5px;
+    color: #e0662b;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em; /* 文字の間を少しあける */
 }
 
-.logout-container p {
-    color: #666;
-    margin-bottom: 30px;
+/* 「ログアウト」の大きな文字 */
+.logout-container h1 {
+    margin: 0;
+    color: #3a2e2a;
+    font-size: 30px;
+    letter-spacing: 0.04em;
 }
 
-/* ボタン配置 */
+/* 「ログアウトしますか？」 */
+.logout-intro {
+    margin: 10px 0 30px;
+    color: #8a7a72;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ===== ボタン ===== */
+/* 「はい」と「キャンセル」を横に2つ並べる */
 .button-area {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
+    gap: 12px;
 }
 
 .button-area form {
     margin: 0;
 }
 
+/* 2つのボタンの共通の形 */
 .button-area button,
 .button-area a {
     box-sizing: border-box;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    padding: 12px 15px;
-    border-radius: 6px;
-    font-size: 15px;
+    min-height: 52px;
+    border-radius: 999px; /* 丸いボタンにする */
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
+    transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
 }
 
-/* ログアウトするボタン */
+/* 「はい」ボタン（オレンジで塗る） */
 .yes-button {
-    border: none;
-    background-color: #286b57;
-    color: white;
+    border: 0;
+    background: linear-gradient(135deg, #ec8a52, #e0662b);
+    box-shadow: 0 9px 20px rgba(224, 102, 43, 0.22);
+    color: #fff;
 }
 
+/* マウスを乗せると少し上に浮く */
 .yes-button:hover {
-    background-color: #1e5142;
+    transform: translateY(-2px);
 }
 
-/* キャンセルボタン */
+/* 「キャンセル」ボタン（薄いオレンジの枠） */
 .cancel-button {
-    border: 1px solid #286b57;
-    color: #286b57;
+    border: 1px solid #f3d3c0;
+    background: #fff7f2;
+    color: #e0662b;
 }
 
 .cancel-button:hover {
-    background-color: #e8f2ed;
+    border-color: #e0662b;
+    background: #fdeee3;
 }
 
+/* ===== ログアウト完了画面で使う部品 ===== */
 /* 完了マーク */
 .complete-icon {
-    width: 55px;
-    height: 55px;
-    margin: 0 auto 20px;
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 50%;
-    background-color: #e8f2ed;
-    color: #286b57;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 20px;
+    border-radius: 50%; /* 丸にする */
+    background-color: #fdeee3;
+    color: #e0662b;
     font-size: 30px;
 }
 
-/* トップに戻る */
+/* 「トップに戻る」ボタン */
 .home-button {
     display: inline-block;
     padding: 12px 30px;
-    border-radius: 6px;
-    background-color: #286b57;
-    color: white;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ec8a52, #e0662b);
+    color: #fff;
+    font-weight: 700;
     text-decoration: none;
 }
 
 .home-button:hover {
-    background-color: #1e5142;
+    transform: translateY(-2px);
 }

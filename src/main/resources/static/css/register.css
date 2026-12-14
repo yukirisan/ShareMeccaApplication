@@ -1,110 +1,100 @@
+/* 文字の形（Noto Sans JP）を読み込む ※必ず一番上に書く */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap");
+
+/* ===== ページ全体 ===== */
 body.register-page {
 	min-height: 100vh;
 	margin: 0;
-	color: #513b4b;
+	color: #3a2e2a; /* 文字の色（こげ茶） */
+	/* ふんわりしたオレンジの背景（ログイン画面と同じ） */
 	background:
-		radial-gradient(ellipse at 8% 18%, rgba(255, 219, 232, 0.62), transparent 28rem),
-		radial-gradient(ellipse at 94% 46%, rgba(255, 235, 206, 0.55), transparent 30rem),
-		#fffaf8;
-	font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", sans-serif;
+		radial-gradient(ellipse at 8% 18%, rgba(253, 226, 208, 0.7), transparent 28rem),
+		radial-gradient(ellipse at 94% 46%, rgba(255, 236, 214, 0.6), transparent 30rem),
+		#fcfaf8;
+	font-family: "Noto Sans JP", sans-serif;
 }
 
-body.register-page .site-header {
-	background: linear-gradient(110deg, #a94d78, #c45d83);
-	box-shadow: 0 4px 18px rgba(114, 55, 81, 0.16);
-}
-
-body.register-page .header-action-button {
-	border-radius: 999px;
-}
-
-body.register-page .hamburger-button {
-	border-radius: 12px;
-}
-
+/* ===== 白いカード ===== */
 .register-container {
 	box-sizing: border-box;
 	width: min(90%, 500px);
 	margin: 42px auto 68px;
 	padding: 36px 40px;
-	border: 1px solid #f0d7e0;
+	border: 1px solid #f0e6de;
 	border-radius: 30px;
 	background: rgba(255, 255, 255, 0.95);
-	box-shadow: 0 18px 48px rgba(151, 84, 111, 0.13);
+	box-shadow: 0 18px 48px rgba(224, 102, 43, 0.12); /* オレンジっぽい影 */
 }
 
+/* ===== 見出し部分 ===== */
 .register-heading {
 	margin-bottom: 27px;
 	text-align: center;
 }
 
-.register-heading-icon {
-	display: grid;
-	width: 58px;
-	height: 58px;
-	margin: 0 auto 15px;
-	place-items: center;
-	border-radius: 20px;
-	background: linear-gradient(145deg, #fce4ed, #f7eafa);
-	color: #b4577c;
-	font-size: 30px;
-}
-
+/* 「はじめまして」 */
 .register-eyebrow {
 	margin: 0 0 5px;
-	color: #bd718e;
+	color: #e0662b;
 	font-size: 13px;
 	font-weight: 700;
-	letter-spacing: 0.15em;
+	letter-spacing: 0.15em; /* 文字の間を少しあける */
 }
 
+/* 「新規登録」の大きな文字 */
 .register-container h1 {
 	margin: 0;
-	color: #673d59;
+	color: #3a2e2a;
 	font-size: 30px;
 	letter-spacing: 0.04em;
 }
 
+/* 説明の文 */
 .register-intro {
 	margin: 10px 0 0;
-	color: #897987;
+	color: #8a7a72;
 	font-size: 14px;
 	line-height: 1.7;
 }
 
+/* ===== 入力欄 ===== */
 .form-group {
 	margin-bottom: 20px;
 }
 
+/* 「ユーザー名」「パスワード」などの文字 */
 .form-group label {
 	display: block;
 	margin-bottom: 8px;
-	color: #68435c;
+	color: #3a2e2a;
 	font-size: 14px;
 	font-weight: 700;
 }
 
+/* 入力する箱 */
 .form-group input {
 	box-sizing: border-box;
 	width: 100%;
 	min-width: 0;
 	min-height: 50px;
 	padding: 0 15px;
-	border: 1px solid #ead4de;
+	border: 1px solid #f0e6de;
 	border-radius: 14px;
-	background: #fffafd;
-	color: #513b4b;
+	background: #fffcfa;
+	color: #3a2e2a;
 	font: inherit;
 	font-size: 16px;
 	transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+/* 入力中の箱（オレンジの枠にする） */
 .form-group input:focus {
-	border-color: #cb7295;
+	border-color: #e0662b;
 	outline: none;
-	box-shadow: 0 0 0 4px rgba(203, 114, 149, 0.14);
+	box-shadow: 0 0 0 4px rgba(224, 102, 43, 0.12);
 }
 
+/* パスワードの箱と「表示」ボタンを横に並べる */
 .password-row {
 	display: flex;
 	align-items: center;
@@ -115,13 +105,14 @@ body.register-page .hamburger-button {
 	flex: 1;
 }
 
+/* 「表示」ボタン */
 .toggle-password {
 	min-height: 44px;
 	padding: 0 14px;
-	border: 1px solid #e8c3d2;
+	border: 1px solid #f3d3c0;
 	border-radius: 999px;
-	background: #fff5f8;
-	color: #a94d78;
+	background: #fff7f2;
+	color: #e0662b;
 	font: inherit;
 	font-size: 13px;
 	font-weight: 700;
@@ -131,41 +122,45 @@ body.register-page .hamburger-button {
 }
 
 .toggle-password:hover {
-	border-color: #d79ab1;
-	background: #fce8ef;
+	border-color: #e0662b;
+	background: #fdeee3;
 }
 
+/* 「半角英数字8文字以上」の小さい文字 */
 .password-note {
 	margin: 8px 0 0;
-	color: #987e8d;
+	color: #8a7a72;
 	font-size: 12px;
 }
 
+/* エラーメッセージ（ふだんは隠しておく） */
 .password-error {
 	display: none;
 	margin: 0 0 18px;
 	padding: 11px 14px;
-	border: 1px solid #f1cbd6;
+	border: 1px solid #f3c9b3;
 	border-radius: 14px;
-	background: #fff3f6;
-	color: #a33e60;
+	background: #fff4ee;
+	color: #c0521f;
 	font-size: 14px;
 	line-height: 1.6;
 }
 
+/* エラーがあるときだけ表示する */
 .password-error.has-error {
 	display: block;
 }
 
+/* ===== 登録するボタン ===== */
 .register-button {
 	width: 100%;
 	min-height: 52px;
 	margin-top: 4px;
 	border: 0;
 	border-radius: 999px;
-	background: linear-gradient(135deg, #d8799c, #bd5b84);
-	box-shadow: 0 9px 20px rgba(170, 87, 120, 0.2);
-	color: white;
+	background: linear-gradient(135deg, #ec8a52, #e0662b); /* オレンジのグラデーション */
+	box-shadow: 0 9px 20px rgba(224, 102, 43, 0.22);
+	color: #fff;
 	font: inherit;
 	font-size: 16px;
 	font-weight: 700;
@@ -173,34 +168,37 @@ body.register-page .hamburger-button {
 	transition: transform 0.2s, box-shadow 0.2s;
 }
 
+/* マウスを乗せると少し上に浮く */
 .register-button:hover {
 	transform: translateY(-2px);
-	box-shadow: 0 13px 24px rgba(170, 87, 120, 0.28);
+	box-shadow: 0 13px 24px rgba(224, 102, 43, 0.3);
 }
 
+/* ===== ログインへの案内 ===== */
 .login-link {
 	margin: 26px 0 0;
 	padding-top: 22px;
-	border-top: 1px solid #f1e2e8;
+	border-top: 1px solid #f0e6de; /* 上に線を引く */
 	text-align: center;
 }
 
 .login-link p {
 	margin: 0 0 12px;
-	color: #897987;
+	color: #8a7a72;
 	font-size: 14px;
 }
 
+/* 「ログイン」のボタン */
 .login-link a {
 	display: inline-flex;
 	min-height: 42px;
 	align-items: center;
 	justify-content: center;
 	padding: 0 22px;
-	border: 1px solid #e8c3d2;
+	border: 1px solid #f3d3c0;
 	border-radius: 999px;
-	background: #fff7fa;
-	color: #a94d78;
+	background: #fff7f2;
+	color: #e0662b;
 	font-size: 14px;
 	font-weight: 700;
 	text-decoration: none;
@@ -208,46 +206,12 @@ body.register-page .hamburger-button {
 }
 
 .login-link a:hover {
-	border-color: #d79ab1;
-	background: #fce8ef;
+	border-color: #e0662b;
+	background: #fdeee3;
 }
 
+/* キーボードで選んだときの枠 */
 .register-page :focus-visible {
-	outline: 3px solid #915878;
+	outline: 3px solid #e0662b;
 	outline-offset: 3px;
-}
-
-@media (max-width: 600px) {
-	.register-container {
-		width: calc(100% - 32px);
-		margin: 28px auto 48px;
-		padding: 30px 22px;
-		border-radius: 26px;
-	}
-
-	body.register-page .site-header-inner {
-		gap: 7px;
-		padding-right: 12px;
-		padding-left: 12px;
-	}
-
-	body.register-page .site-logo {
-		flex: 1;
-		min-width: 0;
-		font-size: 14px;
-		line-height: 1.4;
-	}
-
-	body.register-page .header-action-button {
-		min-width: 0;
-		min-height: 36px;
-		padding: 0 7px;
-		font-size: 12px;
-	}
-
-	body.register-page .hamburger-button {
-		width: 38px;
-		height: 38px;
-		flex: 0 0 38px;
-	}
 }

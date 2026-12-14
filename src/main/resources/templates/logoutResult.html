@@ -9,21 +9,11 @@
 
     <link rel="stylesheet" th:href="@{/css/logout.css}">
     <!-- 共通ヘッダーのCSS -->
-<link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
 </head>
 
 <body>
-    <!-- ログイン後のハンバーガーメニュー -->
-    <th:block th:if="${isLoggedIn}">
-        <div th:replace="~{fragments/header :: siteHeader}"></div>
-    </th:block>
-
-    <!-- ログイン前のハンバーガーメニュー -->
-    <th:block th:unless="${isLoggedIn}">
-        <div th:replace="~{fragments/header-guest :: guestHeader}"></div>
-    </th:block>
-
-
+    <div th:replace="~{fragments/header :: siteHeader(guestMode=true)}"></div>
 
     <main class="logout-container">
 

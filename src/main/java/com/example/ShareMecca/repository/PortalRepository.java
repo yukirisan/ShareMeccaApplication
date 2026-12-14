@@ -2,8 +2,11 @@ package com.example.ShareMecca.repository;
 
 import com.example.ShareMecca.dto.*;
 import java.math.BigDecimal;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
+import java.util.function.Predicate;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
@@ -90,6 +93,22 @@ public class PortalRepository {
         keyword);
   }
 
+  // 管理画面用に聖地名・投稿者名・説明で検索し、新着順に取得する。
+  public List<PlaceView> searchAdminPlaces(String keyword) {
+    return jdbc.query(
+        PLACE_SELECT
+            + """
+              WHERE strpos(lower(sp.title), lower(?)) > 0
+                  OR strpos(lower(u.name), lower(?)) > 0
+                  OR strpos(lower(sp.comment), lower(?)) > 0
+              ORDER BY sp.created_at DESC, sp.id DESC
+              """,
+        PLACE,
+        keyword,
+        keyword,
+        keyword);
+  }
+
   // 指定されたユーザーが所有する聖地を取得するメソッド
   public List<PlaceView> ownPlaces(Long userId) {
     return jdbc.query(
@@ -124,6 +143,25 @@ public class PortalRepository {
                 rs.getLong(1),
                 rs.getBigDecimal(2),
                 rs.getBigDecimal(3)));
+  }
+
+  // 条件を満たす地点がある聖地のIDを取得する。
+  public Set<Long> placeIdsAt(Predicate<LocationView> containsLocation) {
+    Set<Long> ids = new HashSet<>();
+    jdbc.query(
+        """
+        SELECT x.sacred_place_id, l.id, l.latitude, l.longitude
+        FROM sacred_place_locations x
+        JOIN locations l ON l.id = x.location_id
+        """,
+        rs -> {
+          LocationView location = new LocationView(
+              rs.getLong("id"), rs.getBigDecimal("latitude"), rs.getBigDecimal("longitude"));
+          if (containsLocation.test(location)) {
+            ids.add(rs.getLong("sacred_place_id"));
+          }
+        });
+    return ids;
   }
 
   // 指定された聖地IDに関連する位置情報を取得するメソッド

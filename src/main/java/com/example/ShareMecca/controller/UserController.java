@@ -49,7 +49,6 @@ public class UserController {
 
       model.addAttribute("registrationSuccess", true);
       model.addAttribute("registerName", name.trim());
-      model.addAttribute("registeredPassword", password);
       model.addAttribute("message", "ユーザー登録に成功しました！");
       
     } catch (IllegalArgumentException e) {
@@ -94,7 +93,7 @@ public class UserController {
     session.setAttribute("loginUserId", user.getId());
     session.setAttribute("loginUserName", user.getName());
 
-    return "redirect:/";
+    return userService.isAdmin(user.getId()) ? "redirect:/admin" : "redirect:/";
   }
 
   // ログアウト画面
@@ -125,6 +124,7 @@ public class UserController {
 
     model.addAttribute("loginUserName", user.get().getName());
     model.addAttribute("accountName", user.get().getName());
+    model.addAttribute("isAdmin", userService.isAdmin(userId));
     return "account";
   }
 
