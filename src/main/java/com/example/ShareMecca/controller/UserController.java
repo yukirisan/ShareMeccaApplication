@@ -125,6 +125,7 @@ public class UserController {
 
     model.addAttribute("loginUserName", user.get().getName());
     model.addAttribute("accountName", user.get().getName());
+    model.addAttribute("isAdmin", userService.isAdmin(userId));
     return "account";
   }
 
