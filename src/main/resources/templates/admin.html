@@ -6,14 +6,23 @@
     <title>管理画面 | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-theme.css}">
   </head>
-  <body>
+  <body class="admin-page">
     <header th:replace="~{fragments/header :: siteHeader(adminMenu=true)}"></header>
     <main>
-      <h1>管理画面</h1>
-      <div class="actions">
-        <a class="button" th:href="@{/admin/users}">ユーザー管理</a>
-        <a class="button" th:href="@{/admin/places}">聖地管理</a>
+      <div class="admin-heading">
+        <h1>管理画面</h1>
+      </div>
+      <div class="cards admin-menu-cards">
+        <a class="card admin-menu-card" th:href="@{/admin/users}">
+          <h2>ユーザー管理</h2>
+          <p>ユーザー名で検索し、権限と聖地の投稿数を確認できます。</p>
+        </a>
+        <a class="card admin-menu-card" th:href="@{/admin/places}">
+          <h2>聖地管理</h2>
+          <p>登録された聖地を探し、詳細の確認や削除ができます。</p>
+        </a>
       </div>
     </main>
   </body>

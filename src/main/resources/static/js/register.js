@@ -6,12 +6,15 @@
     const registerForm = document.getElementById("registerForm");
     const passwordError = document.getElementById("passwordError");
 
-    // パスワードの表示・非表示を切り替える
     function bindPasswordToggle(input, button) {
         button.addEventListener("click", function () {
             const showPassword = input.type === "password";
             input.type = showPassword ? "text" : "password";
-            button.textContent = showPassword ? "非表示" : "表示";
+            button.querySelector(".eye-open").hidden = !showPassword;
+            button.querySelector(".eye-closed").hidden = showPassword;
+            button.setAttribute("aria-label", showPassword ? "パスワードを隠す" : "パスワードを表示");
+            button.setAttribute("aria-pressed", String(showPassword));
+            button.title = showPassword ? "パスワードを隠す" : "パスワードを表示";
         });
     }
 

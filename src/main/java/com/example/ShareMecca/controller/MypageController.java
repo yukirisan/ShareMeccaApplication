@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @Controller
 @RequestMapping("/mypage")
 public class MypageController {
+  private static final int PREVIEW_LIMIT = 3;
+
   private final PortalService service;
 
   public MypageController(PortalService service) {
@@ -27,9 +29,10 @@ public class MypageController {
   // マイページの表示を処理するメソッド
   @GetMapping
   public String mypage(HttpSession s, Model m) {
-    if (user(s) == null) return "redirect:/login";
-    m.addAttribute("myPlaces", service.ownPlaces(user(s)));
-    m.addAttribute("myLists", service.ownLists(user(s)));
+    Long userId = user(s);
+    if (userId == null) return "redirect:/login";
+    m.addAttribute("myPlaces", service.recentOwnPlaces(userId, PREVIEW_LIMIT));
+    m.addAttribute("myLists", service.recentOwnLists(userId, PREVIEW_LIMIT));
     return "mypage";
   }
 

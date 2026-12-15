@@ -7,8 +7,9 @@
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" th:if="${adminQuery != null}" th:href="@{/css/admin-theme.css}">
   </head>
-  <body>
+  <body th:classappend="${adminQuery != null} ? 'admin-page' : ''">
     <div th:replace="~{fragments/header :: siteHeader(adminMenu=${adminQuery != null})}"></div>
     
     <main>

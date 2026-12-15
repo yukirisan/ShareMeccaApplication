@@ -46,11 +46,10 @@
             <legend>位置情報 <span class="required">1か所以上</span></legend>
 
             <p class="hint">
-              登録済みの場所を選ぶか、地図をクリックして新しい場所を追加します。
-              保存時に登録されます。
+              地図で場所を選ぶと座標が表示されます。チェックが付いている地点だけを保存します。
             </p>
 
-            <div id="location-map" class="map"></div>
+            <div id="location-map" class="map" tabindex="0" aria-label="聖地の位置を選ぶ地図"></div>
 
             <div class="location-options">
               <label class="check-option" th:each="l : ${locations}">
@@ -63,14 +62,21 @@
             </div>
 
             <h3>住所から追加</h3>
-            <p class="hint">住所を入力して検索すると、緯度・経度が入力され地図にピンを表示します。</p>
+            <p class="hint">
+              郵便番号は任意です。住所と一緒に住所欄へ入力することもできます。住所がある場合は住所を優先し、郵便番号だけの場合はエリアを表示します。
+            </p>
+            <p class="hint">住所検索の結果は道路や街区付近になることがあります。地図のピンをドラッグして建物の位置に調整できます。</p>
             <div class="address-search">
-              <label for="address-input">住所</label>
+              <label for="postal-code-input">郵便番号（任意）</label>
+              <input id="postal-code-input" type="text"
+                  inputmode="numeric" autocomplete="postal-code"
+                  placeholder="例：100-0001">
+              <label for="address-input">住所・施設名</label>
+              <input id="address-input" type="text"
+                  autocomplete="street-address"
+                  placeholder="例：東京都千代田区千代田1-1">
               <div class="address-search-row">
-                <input id="address-input" type="text"
-                    autocomplete="street-address"
-                    placeholder="例：東京都千代田区千代田1-1">
-                <button id="address-search-button" class="secondary" type="button">住所を検索</button>
+                <button id="address-search-button" class="secondary" type="button">場所を検索</button>
               </div>
               <p id="address-message" class="hint" role="status"></p>
             </div>
@@ -96,7 +102,8 @@
                       type="number" min="-180" max="180" step="0.0000001">
                 </label>
                 
-                <button class="remove-coordinate secondary" type="button">除去</button>
+                <input class="coordinate-selection" type="checkbox" checked
+                    aria-label="この座標を聖地の位置に含める">
               </div>
               
               <div class="coordinate-row" th:if="${#lists.isEmpty(form.latitudes)}">
@@ -111,7 +118,8 @@
                   <input name="longitudes" type="number" min="-180" max="180" step="0.0000001">
                 </label>
                 
-                <button class="remove-coordinate secondary" type="button">除去</button>
+                <input class="coordinate-selection" type="checkbox" checked
+                    aria-label="この座標を聖地の位置に含める">
               </div>
             </div>
             

@@ -18,7 +18,7 @@
         <a th:href="@{/search}">キーワード検索 →</a>
       </div>
 
-      <p class="hint">ピンをクリックすると聖地の名前と詳細へのリンクが表示されます。</p>
+      <p class="hint">ピンを押して聖地を選ぶと、詳細ページを開けます。緑のピンには複数の聖地があります。</p>
 
       <div id="public-map" class="map nationwide"
           th:attr="data-url=@{/api/sacred-places},data-detail-base=@{/sacred-places/}"></div>

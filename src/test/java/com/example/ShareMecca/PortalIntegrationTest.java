@@ -470,6 +470,46 @@ class PortalIntegrationTest {
     }
   }
 
+  // マイページは更新の新しい3件を表示し、専用の一覧は全件表示する。
+  @Test
+  void mypageShowsThreeMostRecentlyUpdatedItems() throws Exception {
+    UserService users = context.getBean(UserService.class);
+    users.resister("preview", "Password123", "Password123");
+    Long owner = users.authenticate("preview", "Password123").orElseThrow().getId();
+    Long firstPlace = null;
+    Long firstList = null;
+    for (int i = 1; i <= 4; i++) {
+      Long place = service.savePlace(null, owner, form("投稿" + i), List.of());
+      ListForm list = new ListForm();
+      list.setTitle("巡礼コース" + i);
+      list.setComment("コースの説明");
+      Long listId = service.saveList(null, owner, list);
+      if (i == 1) {
+        firstPlace = place;
+        firstList = listId;
+      }
+    }
+    service.savePlace(firstPlace, owner, service.editPlace(firstPlace, owner), List.of());
+    service.saveList(firstList, owner, service.editList(firstList, owner));
+
+    Browser browser = new Browser();
+    String token = browser.token(browser.get("/login").body());
+    assertEquals(302, browser.post(
+        "/login", "_csrf=" + token + "&name=preview&password=Password123").statusCode());
+
+    var preview = browser.get("/mypage");
+    assertEquals(200, preview.statusCode());
+    for (String label : List.of("投稿", "巡礼コース")) {
+      String html = preview.body();
+      assertTrue(html.contains(label + "3"));
+      assertTrue(html.indexOf(label + "1") >= 0);
+      assertTrue(html.indexOf(label + "1") < html.indexOf(label + "4"));
+      assertFalse(html.contains(label + "2"));
+    }
+    assertTrue(browser.get("/mypage/places").body().contains("投稿2"));
+    assertTrue(browser.get("/lists").body().contains("巡礼コース2"));
+  }
+
   // HTTP経由でユーザー登録、ログイン、主要画面、編集、CSRF制御を確認する。
   @Test
   void httpFormsAndTemplates() throws Exception {
