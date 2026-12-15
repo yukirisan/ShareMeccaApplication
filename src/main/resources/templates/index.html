@@ -8,6 +8,7 @@
     <link rel="stylesheet" th:href="@{/css/index.css}">
 </head>
 <body>
+    <div class="top-bg">
     <div th:replace="~{fragments/header :: siteHeader}"></div>
 
     <div class="wrap" th:if="${session.accountSuccessOnHome}">
@@ -43,6 +44,7 @@
             </form>
         </div>
     </section>
+    </div>
 
     <!-- ===== 2. みんなが登録した聖地 ===== -->
     <main class="spots">
