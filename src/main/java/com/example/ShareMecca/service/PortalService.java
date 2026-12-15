@@ -66,6 +66,16 @@ public class PortalService {
     return repo.ownLists(user);
   }
 
+  // マイページ向けに更新が新しい聖地を取得する。
+  public List<PlaceView> recentOwnPlaces(Long userId, int limit) {
+    return repo.recentOwnPlaces(userId, limit);
+  }
+
+  // マイページ向けに更新が新しいリストを取得する。
+  public List<ListView> recentOwnLists(Long userId, int limit) {
+    return repo.recentOwnLists(userId, limit);
+  }
+
   // 全ての位置情報を取得するメソッド
   public List<LocationView> allLocations() {
     return repo.allLocations();

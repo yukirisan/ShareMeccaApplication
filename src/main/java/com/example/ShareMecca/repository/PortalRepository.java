@@ -121,6 +121,16 @@ public class PortalRepository {
         userId);
   }
 
+  // 更新が新しい聖地を指定件数まで取得する。
+  public List<PlaceView> recentOwnPlaces(Long userId, int limit) {
+    return jdbc.query(
+        PLACE_SELECT
+            + " WHERE sp.user_id=? ORDER BY sp.updated_at DESC, sp.id DESC LIMIT ?",
+        PLACE,
+        userId,
+        limit);
+  }
+
   // 指定されたIDの聖地を取得するメソッド
   public PlaceView place(Long id) {
     return jdbc.queryForObject(PLACE_SELECT + " WHERE sp.id=?", PLACE, id);
@@ -329,12 +339,17 @@ public class PortalRepository {
     jdbc.update("DELETE FROM sacred_places WHERE id=? AND user_id=?", id, owner);
   }
 
+  private static final String OWN_LISTS_SELECT =
+      LIST_SELECT + " WHERE ls.user_id=? ORDER BY ls.updated_at DESC, ls.id DESC";
+
   // 指定されたユーザーが所有するリストを取得するメソッド
   public List<ListView> ownLists(Long userId) {
-    return jdbc.query(
-        LIST_SELECT + " WHERE ls.user_id=? ORDER BY ls.updated_at DESC,ls.id DESC",
-        LIST,
-        userId);
+    return jdbc.query(OWN_LISTS_SELECT, LIST, userId);
+  }
+
+  // 更新が新しいリストを指定件数まで取得する。
+  public List<ListView> recentOwnLists(Long userId, int limit) {
+    return jdbc.query(OWN_LISTS_SELECT + " LIMIT ?", LIST, userId, limit);
   }
 
   // 指定されたIDのリストを取得するメソッド
