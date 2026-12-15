@@ -6,13 +6,16 @@
     <title>聖地管理 | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-theme.css}">
   </head>
-  <body>
+  <body class="admin-page">
     <header th:replace="~{fragments/header :: siteHeader(adminMenu=true)}"></header>
     <main>
-      <a class="back-link" th:href="@{/admin}">← 管理画面へ</a>
-      <h1>聖地管理</h1>
-      <form class="search" method="get" th:action="@{/admin/places}">
+      <div class="admin-heading">
+        <a class="back-link" th:href="@{/admin}">← 管理画面へ</a>
+        <h1>聖地管理</h1>
+      </div>
+      <form class="search admin-search" method="get" th:action="@{/admin/places}">
         <label for="q">聖地名・投稿者名・説明</label>
         <div class="row">
           <input id="q" name="q" type="search" th:value="${q}">
@@ -20,9 +23,9 @@
         </div>
         <a th:if="${!q.isEmpty()}" th:href="@{/admin/places}">絞り込みを解除</a>
       </form>
-      <p class="muted" th:text="|${#lists.size(places)}件|"></p>
+      <p class="admin-result-count" th:text="|該当 ${#lists.size(places)}件|"></p>
       <p class="empty" th:if="${#lists.isEmpty(places)}">該当する聖地が見つかりません。</p>
-      <div class="cards">
+      <div class="cards admin-results" th:unless="${#lists.isEmpty(places)}">
         <article class="card" th:each="place : ${places}">
           <h2>
             <a th:href="@{/sacred-places/{id}(id=${place.id},adminQuery=${q})}" th:text="${place.title}"></a>
