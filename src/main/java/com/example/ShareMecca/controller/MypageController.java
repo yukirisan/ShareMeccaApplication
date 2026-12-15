@@ -5,11 +5,13 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
  * マイページに関連するリクエストを処理するコントローラー
  */
 @Controller
+@RequestMapping("/mypage")
 public class MypageController {
   private final PortalService service;
 
@@ -23,11 +25,20 @@ public class MypageController {
   }
 
   // マイページの表示を処理するメソッド
-  @GetMapping("/mypage")
+  @GetMapping
   public String mypage(HttpSession s, Model m) {
     if (user(s) == null) return "redirect:/login";
     m.addAttribute("myPlaces", service.ownPlaces(user(s)));
     m.addAttribute("myLists", service.ownLists(user(s)));
     return "mypage";
+  }
+
+  // ログイン中のユーザーが登録した聖地を一覧表示する。
+  @GetMapping("/places")
+  public String myPlaces(HttpSession session, Model model) {
+    Long userId = user(session);
+    if (userId == null) return "redirect:/login";
+    model.addAttribute("myPlaces", service.ownPlaces(userId));
+    return "my-places";
   }
 }

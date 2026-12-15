@@ -41,6 +41,8 @@
         <p class="empty" th:if="${#lists.isEmpty(myPlaces)}">
           まだ聖地を登録していません。
         </p>
+
+        <a class="more-link" th:href="@{/mypage/places}">自分が登録した聖地をすべて見る →</a>
       </section>
 
       <!-- 自分の聖地リスト -->

@@ -147,12 +147,25 @@ public class UserController {
       userService.updateAccount(
           userId, name, currentPassword, newPassword, newPasswordConfirm);
       session.setAttribute("loginUserName", name.trim());
-      redirectAttributes.addFlashAttribute("accountSuccess", "アカウント情報を更新しました。");
+      boolean admin = userService.isAdmin(userId);
+      session.setAttribute(
+          admin ? "accountSuccessForAdmin" : "accountSuccessOnHome",
+          "アカウント情報を変更しました");
+      return admin ? "redirect:/admin/account/complete" : "redirect:/";
     } catch (IllegalArgumentException e) {
       redirectAttributes.addFlashAttribute("accountError", e.getMessage());
     }
 
     return "redirect:/account";
+  }
+
+  // ユーザーが変更完了の通知を確認したら、セッションから取り除く。
+  @PostMapping("/account/notice/dismiss")
+  public String dismissAccountNotice(HttpSession session) {
+    session.removeAttribute("accountSuccessOnHome");
+    session.removeAttribute("accountSuccessForAdmin");
+    Long userId = (Long) session.getAttribute("loginUserId");
+    return userService.isAdmin(userId) ? "redirect:/admin" : "redirect:/";
   }
 
   // ログアウト確認画面

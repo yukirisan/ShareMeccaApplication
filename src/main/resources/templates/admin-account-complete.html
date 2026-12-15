@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>アカウント情報の変更完了 | てくてく</title>
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/account.css}">
+  </head>
+  <body class="account-page">
+    <div th:replace="~{fragments/header :: siteHeader(adminMenu=true)}"></div>
+    <main>
+      <section class="account-card">
+        <h1 th:text="${accountSuccess}">アカウント情報を変更しました</h1>
+        <form data-account-notice="redirect" th:action="@{/account/notice/dismiss}" method="post">
+          <input type="hidden" name="_csrf" th:value="${csrfToken}">
+        </form>
+        <script th:src="@{/js/account-notice.js}" defer></script>
+      </section>
+    </main>
+  </body>
+</html>
