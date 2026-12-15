@@ -104,6 +104,11 @@ body.register-page {
 }
 
 /* 目玉ボタン */
+/* アプリの表示切り替えボタンに統一する。 */
+.password-row input[type="password"]::-ms-reveal {
+    display: none;
+}
+
 .toggle-password {
 	position: absolute;
 	top: 50%;
@@ -135,20 +140,6 @@ body.register-page {
 	stroke-linecap: round;
 	stroke-linejoin: round;
 	stroke-width: 1.8;
-}
-
-.toggle-password svg[hidden] {
-	display: none;
-}
-
-.toggle-password[aria-pressed="false"] .eye-open,
-.toggle-password[aria-pressed="true"] .eye-closed {
-	display: none;
-}
-
-.toggle-password[aria-pressed="false"] .eye-closed,
-.toggle-password[aria-pressed="true"] .eye-open {
-	display: block;
 }
 
 /* 「半角英数字8文字以上」の小さい文字 */

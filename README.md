@@ -136,5 +136,9 @@ Linuxでは一般ユーザーで実行してください（PostgreSQLはroot起�
 
 ## 写真の保存
 
+新しくアップロードした写真は、既定で起動ディレクトリの `data/photos` に保存されます。配布先で保存ディレクトリを固定する場合は、起動前に環境変数 `SHAREMECCA_PHOTO_DIR` に書き込み可能な専用ディレクトリの絶対パスを設定してください。たとえば PowerShell では `$env:SHAREMECCA_PHOTO_DIR = 'C:/ShareMeccaData/photos'` と設定できます。
+
+従来の `src/main/resources/static/images` に置かれた写真も、開発環境では既存のURLで表示できます。旧写真を別の環境に引き継ぐときは、ファイル名を変えずに新しい保存ディレクトリにコピーしてください。
+
 写真URLは sacred_place_photos のみに保存し、表示順が先頭の写真を一覧の代表画像として取得します。
 sacred_places に photo_url はありません。場所関連にも display_order はありません。

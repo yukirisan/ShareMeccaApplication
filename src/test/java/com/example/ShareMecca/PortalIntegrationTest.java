@@ -7,9 +7,12 @@ import com.example.ShareMecca.service.*;
 import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import java.net.*;
 import java.net.http.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
 import java.util.regex.*;
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.io.TempDir;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -22,6 +25,8 @@ class PortalIntegrationTest {
   static PortalService service;
   static JdbcTemplate jdbc;
   static String base;
+  @TempDir static Path photoDirectory;
+  @TempDir static Path legacyPhotoDirectory;
 
   // 全テストで使う一時DBとアプリを起動し、接続先とサービスを取得する。
   @BeforeAll
@@ -37,7 +42,9 @@ class PortalIntegrationTest {
             "--server.port=0",
             "--spring.datasource.url=" + pg.getJdbcUrl("postgres", "postgres"),
             "--spring.datasource.username=postgres",
-            "--spring.datasource.password=");
+            "--spring.datasource.password=",
+            "--sharemecca.photos.directory=" + photoDirectory,
+            "--sharemecca.photos.legacy-directory=" + legacyPhotoDirectory);
     service = context.getBean(PortalService.class);
     jdbc = context.getBean(JdbcTemplate.class);
     base = "http://localhost:" + context.getEnvironment().getProperty("local.server.port");
@@ -646,7 +653,19 @@ class PortalIntegrationTest {
         Long.valueOf(response.headers().firstValue("Location").orElseThrow().replaceAll(".*/", ""));
     assertEquals(1, service.photos(id).size());
     String photoUrl = service.photos(id).getFirst().photoUrl();
+    String fileName = photoUrl.substring(photoUrl.lastIndexOf('/') + 1);
+    Path storedPhoto = photoDirectory.resolve(fileName);
+    assertTrue(Files.isRegularFile(storedPhoto));
+    assertFalse(Files.exists(legacyPhotoDirectory.resolve(fileName)));
     assertEquals(200, b.get(photoUrl).statusCode());
+
+    String legacyName = "00000000-0000-0000-0000-000000000098.png";
+    Path legacyPhoto = legacyPhotoDirectory.resolve(legacyName);
+    Files.copy(storedPhoto, legacyPhoto);
+    assertEquals(200, b.get("/images/" + legacyName).statusCode());
+    assertEquals(200, b.get("/uploads/" + legacyName).statusCode());
+    context.getBean(PhotoStorageService.class).delete("/images/" + legacyName);
+    assertFalse(Files.exists(legacyPhoto));
     assertEquals(
         302,
         b.post("/lists", "_csrf=" + token + "&title=MyList&comment=Overview&sacredPlaceIds=" + id)
@@ -662,6 +681,7 @@ class PortalIntegrationTest {
     assertNotNull(service.place(id));
     assertEquals(302, b.post("/sacred-places/" + id + "/delete", "_csrf=" + token).statusCode());
     assertEquals(404, b.get(photoUrl).statusCode());
+    assertFalse(Files.exists(storedPhoto));
     assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM locations", Integer.class));
   }
 
