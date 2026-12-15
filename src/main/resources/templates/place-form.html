@@ -37,11 +37,10 @@
             <legend>位置情報 <span class="required">1か所以上</span></legend>
 
             <p class="hint">
-              登録済みの場所を選ぶか、地図をクリックして新しい場所を追加します。
-              保存時に登録されます。
+              地図で場所を選ぶと座標が表示されます。チェックが付いている地点だけを保存します。
             </p>
 
-            <div id="location-map" class="map"></div>
+            <div id="location-map" class="map" tabindex="0" aria-label="聖地の位置を選ぶ地図"></div>
 
             <div class="location-options">
               <label class="check-option" th:each="l : ${locations}">
@@ -87,7 +86,8 @@
                       type="number" min="-180" max="180" step="0.0000001">
                 </label>
                 
-                <button class="remove-coordinate secondary" type="button">除去</button>
+                <input class="coordinate-selection" type="checkbox" checked
+                    aria-label="この座標を聖地の位置に含める">
               </div>
               
               <div class="coordinate-row" th:if="${#lists.isEmpty(form.latitudes)}">
@@ -102,7 +102,8 @@
                   <input name="longitudes" type="number" min="-180" max="180" step="0.0000001">
                 </label>
                 
-                <button class="remove-coordinate secondary" type="button">除去</button>
+                <input class="coordinate-selection" type="checkbox" checked
+                    aria-label="この座標を聖地の位置に含める">
               </div>
             </div>
             

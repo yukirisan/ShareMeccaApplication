@@ -36,20 +36,47 @@
                 const input=document.createElement('input');input.type='number';input.name=name;input.value=value;
                 input.min=-max;input.max=max;input.step='0.0000001';wrap.append(input);row.append(wrap);
             }
-            const button=document.createElement('button');button.type='button';button.className='remove-coordinate secondary';button.textContent='除去';row.append(button);fields.append(row);return row;
+            const selection = document.createElement('input');
+            selection.type = 'checkbox';
+            selection.className = 'coordinate-selection';
+            selection.checked = true;
+            selection.setAttribute('aria-label', 'この座標を聖地の位置に含める');
+            row.append(selection);
+            fields.append(row);
+            return row;
         };
         document.getElementById('add-coordinate').addEventListener('click',()=>addRow());
-        fields.addEventListener('click',event=>{if(event.target.closest('.remove-coordinate')){event.target.closest('.coordinate-row').remove();redraw();}});
+        fields.addEventListener('change', event => {
+            if (event.target.matches('.coordinate-selection') && !event.target.checked) {
+                event.target.closest('.coordinate-row').remove();
+                document.getElementById('add-coordinate').focus();
+                redraw();
+            }
+        });
         fields.addEventListener('input',redraw);
         document.querySelectorAll('input[name="locationIds"]').forEach(input=>{
             const lat=Number(input.dataset.lat),lng=Number(input.dataset.lng);
             if(!map||!valid(lat,lng))return;
             const marker=L.circleMarker([lat,lng],{radius:8,bubblingMouseEvents:false}).addTo(map);
-            const paint=()=>marker.setStyle({color:input.checked?'#15703c':'#1769aa',fillOpacity:input.checked?.9:.3});
-            input.addEventListener('change',paint);marker.on('click',event=>{
-                if(event.originalEvent)L.DomEvent.stopPropagation(event.originalEvent);
-                input.checked=!input.checked;paint();
-            });paint();if(input.checked)points.push([lat,lng]);
+            const row = input.closest('.check-option');
+            const updateSelection = () => {
+                row.hidden = !input.checked;
+                marker.setStyle({
+                    color: input.checked ? '#15703c' : '#1769aa',
+                    fillOpacity: input.checked ? 0.9 : 0.3
+                });
+            };
+            input.addEventListener('change', () => {
+                updateSelection();
+                if (!input.checked) document.getElementById('location-map').focus();
+            });
+            marker.on('click', event => {
+                if (event.originalEvent) L.DomEvent.stopPropagation(event.originalEvent);
+                input.checked = !input.checked;
+                updateSelection();
+            });
+            updateSelection();
+            if (input.checked) points.push([lat, lng]);
         });
         const addressInput=document.getElementById('address-input');
         const addressButton=document.getElementById('address-search-button');
@@ -119,7 +146,7 @@
             let blank=[...fields.querySelectorAll('.coordinate-row')].find(r=>!r.querySelector('[name="latitudes"]').value&&!r.querySelector('[name="longitudes"]').value);
             if(!blank)blank=addRow();blank.querySelector('[name="latitudes"]').value=lat;blank.querySelector('[name="longitudes"]').value=lng;redraw();
             document.getElementById('map-message').textContent='新しい場所を追加しました。保存すると登録されます。';
-        });}else document.getElementById('map-message').textContent='地図を読み込めませんでした。座標欄から入力できます。';
+        });}else document.getElementById('map-message').textContent='地図を読み込めませんでした。一覧から場所を選ぶか、座標欄に入力できます。';
         redraw();
     }
     const publicMap=document.getElementById('public-map');
