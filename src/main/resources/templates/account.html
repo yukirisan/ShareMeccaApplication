@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" th:href="@{/css/common-header.css}">
   <link rel="stylesheet" th:href="@{/css/account.css}">
+  <link rel="stylesheet" th:href="@{/css/password-toggle.css}">
   <title>アカウント情報 | ShareMecca</title>
   <link rel="stylesheet" th:if="${isAdmin}" th:href="@{/css/admin-theme.css}">
 </head>
@@ -25,18 +26,27 @@
             th:value="${accountName}" autocomplete="username" required>
 
         <label for="currentPassword">現在のパスワード</label>
-        <input id="currentPassword" name="currentPassword"
-            type="password" autocomplete="current-password" required>
+        <div class="account-password-field">
+          <input id="currentPassword" name="currentPassword"
+              type="password" autocomplete="current-password" required>
+          <button th:replace="~{fragments/password-toggle :: toggle('currentPassword')}"></button>
+        </div>
 
         <hr>
 
         <label for="newPassword">新しいパスワード（変更する場合のみ）</label>
-        <input id="newPassword" name="newPassword" type="password" minlength="8"
-            autocomplete="new-password" placeholder="半角英数字8文字以上">
+        <div class="account-password-field">
+          <input id="newPassword" name="newPassword" type="password" minlength="8"
+              autocomplete="new-password" placeholder="半角英数字8文字以上">
+          <button th:replace="~{fragments/password-toggle :: toggle('newPassword')}"></button>
+        </div>
 
         <label for="newPasswordConfirm">新しいパスワード（確認）</label>
-        <input id="newPasswordConfirm" name="newPasswordConfirm" type="password"
-            minlength="8" autocomplete="new-password" placeholder="確認のためもう一度入力">
+        <div class="account-password-field">
+          <input id="newPasswordConfirm" name="newPasswordConfirm" type="password"
+              minlength="8" autocomplete="new-password" placeholder="確認のためもう一度入力">
+          <button th:replace="~{fragments/password-toggle :: toggle('newPasswordConfirm')}"></button>
+        </div>
 
         <p class="account-note">
           ユーザー名またはパスワードを変更するときは、現在のパスワードが必要です。
@@ -49,5 +59,6 @@
       </form>
     </section>
   </main>
+  <script th:src="@{/js/password-toggle.js}" defer></script>
 </body>
 </html>
