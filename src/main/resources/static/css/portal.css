@@ -474,19 +474,19 @@ legend {
 }
 
 .address-search-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.address-search-row input {
-  flex: 1;
-  min-width: 0;
+  display: block;
+  margin-top: 14px;
 }
 
 .address-search-row button {
-  flex: 0 0 auto;
+  display: block;
+  width: 100%;
+  max-width: 220px;
   white-space: nowrap;
+}
+
+.location-options .check-option[hidden] {
+  display: none;
 }
 
 .coordinate-row label {
@@ -495,9 +495,9 @@ legend {
   font-size: 13px;
 }
 
-.coordinate-row button {
-  padding: 12px;
-  font-size: 13px;
+.coordinate-row .coordinate-selection {
+  flex: 0 0 auto;
+  margin: 0 6px 12px;
 }
 
 .photo-gallery {
@@ -596,11 +596,6 @@ legend {
 
   .coordinate-row label {
     flex-basis: 40%;
-  }
-
-  .address-search-row {
-    align-items: stretch;
-    flex-direction: column;
   }
 
   .map {
