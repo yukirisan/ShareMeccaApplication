@@ -32,6 +32,16 @@ public class AdminController {
     return "admin";
   }
 
+  // 管理者のアカウント情報変更後に完了画面を表示する。
+  @GetMapping("/account/complete")
+  public String accountComplete(HttpSession session, Model model) {
+    requireAdmin(session);
+    Object message = session.getAttribute("accountSuccessForAdmin");
+    if (message == null) return "redirect:/admin";
+    model.addAttribute("accountSuccess", message);
+    return "admin-account-complete";
+  }
+
   // ユーザー名で絞り込んだユーザー一覧を表示する。
   @GetMapping("/users")
   public String userList(

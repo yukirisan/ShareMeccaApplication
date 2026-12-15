@@ -114,12 +114,6 @@ body.account-page {
   overflow-wrap: anywhere;
 }
 
-.account-success {
-  border-color: #b6d7c8;
-  background: #edf7f2;
-  color: #245a46;
-}
-
 .account-error {
   border-color: #edc4bb;
   background: #fff4f1;

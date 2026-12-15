@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>自分が登録した聖地 | てくてく</title>
+    <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/portal.css}">
+  </head>
+  <body>
+    <div th:replace="~{fragments/header :: siteHeader}"></div>
+    <main>
+      <a class="back-link" th:href="@{/mypage}">← マイページに戻る</a>
+      <div class="page-heading">
+        <h1>自分が登録した聖地</h1>
+        <a class="button" th:href="@{/sacred-places/new}">＋ 聖地を登録</a>
+      </div>
+      <p class="empty" th:if="${#lists.isEmpty(myPlaces)}">まだ聖地を登録していません。</p>
+      <ul class="card link-list" th:unless="${#lists.isEmpty(myPlaces)}">
+        <li th:each="place : ${myPlaces}">
+          <a th:href="@{/sacred-places/{id}(id=${place.id})}" th:text="${place.title}"></a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>

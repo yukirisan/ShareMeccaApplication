@@ -10,6 +10,15 @@
 <body>
     <div th:replace="~{fragments/header :: siteHeader}"></div>
 
+    <div class="wrap" th:if="${session.accountSuccessOnHome}">
+        <form class="account-update-notice" data-account-notice="hide"
+            th:action="@{/account/notice/dismiss}" method="post">
+            <input type="hidden" name="_csrf" th:value="${csrfToken}">
+            <p role="status" th:text="${session.accountSuccessOnHome}"></p>
+        </form>
+        <script th:src="@{/js/account-notice.js}" defer></script>
+    </div>
+
     <!-- ===== 1. 上の部分（見出し・検索） ===== -->
     <section class="hero">
         <div class="wrap">

@@ -51,6 +51,69 @@
                 input.checked=!input.checked;paint();
             });paint();if(input.checked)points.push([lat,lng]);
         });
+        const addressInput=document.getElementById('address-input');
+        const addressButton=document.getElementById('address-search-button');
+        const addressMessage=document.getElementById('address-message');
+        const searchAddress=async()=>{
+            const address=addressInput.value.trim();
+            if(!address){
+                addressMessage.textContent='住所を入力してください。';
+                addressInput.focus();
+                return;
+            }
+            addressButton.disabled=true;
+            addressButton.textContent='検索中...';
+            addressMessage.textContent='住所を検索しています。';
+            try{
+                const params=new URLSearchParams({q:address});
+                const response=await fetch(`/api/geocode?${params}`,{
+                    headers:{Accept:'application/json'},
+                    credentials:'same-origin'
+                });
+                if(!response.ok)throw Error('geocoding failed');
+                const results=await response.json();
+                if(!results.found){
+                    addressMessage.textContent=results.message||'場所が見つかりませんでした。';
+                    return;
+                }
+                const lat=Number(results.latitude),lng=Number(results.longitude);
+                if(!valid(lat,lng)){
+                    addressMessage.textContent='有効な位置を取得できませんでした。';
+                    return;
+                }
+                const latText=lat.toFixed(7),lngText=lng.toFixed(7);
+                let blank=[...fields.querySelectorAll('.coordinate-row')].find(row=>{
+                    const latValue=row.querySelector('[name="latitudes"]').value;
+                    const lngValue=row.querySelector('[name="longitudes"]').value;
+                    return !latValue.trim()&&!lngValue.trim();
+                });
+                if(!blank)blank=addRow();
+                blank.querySelector('[name="latitudes"]').value=latText;
+                blank.querySelector('[name="longitudes"]').value=lngText;
+                redraw();
+                if(map){
+                    map.setView([lat,lng],16);
+                    addressMessage.textContent=`検索結果を座標に反映しました：${results.displayName||address}`;
+                }else{
+                    addressMessage.textContent='座標欄に反映しました。地図を表示できない場合はこの座標を保存できます。';
+                }
+            }catch(error){
+                console.error(error);
+                addressMessage.textContent='住所を検索できませんでした。しばらく待ってから再試行してください。';
+            }finally{
+                addressButton.disabled=false;
+                addressButton.textContent='住所を検索';
+            }
+        };
+        if(addressInput&&addressButton&&addressMessage){
+            addressButton.addEventListener('click',searchAddress);
+            addressInput.addEventListener('keydown',event=>{
+                if(event.key==='Enter'){
+                    event.preventDefault();
+                    searchAddress();
+                }
+            });
+        }
         if(map){fit(map,points);map.on('click',event=>{
             const lat=event.latlng.lat.toFixed(7),lng=event.latlng.wrap().lng.toFixed(7);
             let blank=[...fields.querySelectorAll('.coordinate-row')].find(r=>!r.querySelector('[name="latitudes"]').value&&!r.querySelector('[name="longitudes"]').value);
