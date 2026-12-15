@@ -54,14 +54,21 @@
             </div>
 
             <h3>住所から追加</h3>
-            <p class="hint">住所を入力して検索すると、緯度・経度が入力され地図にピンを表示します。</p>
+            <p class="hint">
+              郵便番号は任意です。住所と一緒に住所欄へ入力することもできます。住所がある場合は住所を優先し、郵便番号だけの場合はエリアを表示します。
+            </p>
+            <p class="hint">住所検索の結果は道路や街区付近になることがあります。地図のピンをドラッグして建物の位置に調整できます。</p>
             <div class="address-search">
-              <label for="address-input">住所</label>
+              <label for="postal-code-input">郵便番号（任意）</label>
+              <input id="postal-code-input" type="text"
+                  inputmode="numeric" autocomplete="postal-code"
+                  placeholder="例：100-0001">
+              <label for="address-input">住所・施設名</label>
+              <input id="address-input" type="text"
+                  autocomplete="street-address"
+                  placeholder="例：東京都千代田区千代田1-1">
               <div class="address-search-row">
-                <input id="address-input" type="text"
-                    autocomplete="street-address"
-                    placeholder="例：東京都千代田区千代田1-1">
-                <button id="address-search-button" class="secondary" type="button">住所を検索</button>
+                <button id="address-search-button" class="secondary" type="button">場所を検索</button>
               </div>
               <p id="address-message" class="hint" role="status"></p>
             </div>
