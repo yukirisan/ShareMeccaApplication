@@ -8,12 +8,19 @@
             maxZoom:19,attribution:'&copy; OpenStreetMap contributors'
         }).addTo(map);return map;
     };
+    const pinIcon=(color)=>L.divIcon({
+        className:'map-pin-icon',
+        html:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 42" width="32" height="42" aria-hidden="true"><path d="M16 1C7.7 1 1 7.7 1 16c0 11.2 15 25 15 25s15-13.8 15-25C31 7.7 24.3 1 16 1z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#fff"/></svg>`,
+        iconSize:[32,42],
+        iconAnchor:[16,42],
+        popupAnchor:[0,-38]
+    });
     const fit=(map,points)=>{if(map&&points.length)map.fitBounds(L.latLngBounds(points),{padding:[25,25],maxZoom:15});};
     if(document.getElementById('detail-map')){
         const map=makeMap('detail-map'),points=[];
         document.querySelectorAll('.coordinates li[data-lat]').forEach(row=>{
             const lat=Number(row.dataset.lat),lng=Number(row.dataset.lng);
-            if(map&&valid(lat,lng)){points.push([lat,lng]);L.circleMarker([lat,lng],{radius:9}).addTo(map);}
+            if(map&&valid(lat,lng)){points.push([lat,lng]);L.marker([lat,lng],{icon:pinIcon('#1769aa')}).addTo(map);}
         });fit(map,points);
         if(!map)document.getElementById('detail-map').textContent='地図を読み込めません。下の座標とGoogleマップへのリンクをご利用ください。';
     }
@@ -26,7 +33,21 @@
             fields.querySelectorAll('.coordinate-row').forEach(row=>{
                 const a=row.querySelector('[name="latitudes"]').value,b=row.querySelector('[name="longitudes"]').value;
                 const lat=Number(a),lng=Number(b);
-                if(a.trim()&&b.trim()&&valid(lat,lng))L.circleMarker([lat,lng],{radius:10,color:'#d7447b',interactive:false}).addTo(previews);
+                if(a.trim()&&b.trim()&&valid(lat,lng)){
+                    const marker=L.marker([lat,lng],{
+                        icon:pinIcon('#d7447b'),
+                        draggable:true,
+                        bubblingMouseEvents:false,
+                        title:'ドラッグして位置を調整'
+                    }).addTo(previews);
+                    marker.on('dragend',()=>{
+                        const position=marker.getLatLng();
+                        row.querySelector('[name="latitudes"]').value=position.lat.toFixed(7);
+                        row.querySelector('[name="longitudes"]').value=position.lng.toFixed(7);
+                        redraw();
+                        document.getElementById('map-message').textContent='ピンの位置を調整しました。保存すると反映されます。';
+                    });
+                }
             });
         };
         const addRow=(lat='',lng='')=>{
@@ -57,14 +78,14 @@
         document.querySelectorAll('input[name="locationIds"]').forEach(input=>{
             const lat=Number(input.dataset.lat),lng=Number(input.dataset.lng);
             if(!map||!valid(lat,lng))return;
-            const marker=L.circleMarker([lat,lng],{radius:8,bubblingMouseEvents:false}).addTo(map);
+            const marker = L.marker([lat, lng], {
+                icon: pinIcon(input.checked ? '#15703c' : '#1769aa'),
+                bubblingMouseEvents: false
+            }).addTo(map);
             const row = input.closest('.check-option');
             const updateSelection = () => {
                 row.hidden = !input.checked;
-                marker.setStyle({
-                    color: input.checked ? '#15703c' : '#1769aa',
-                    fillOpacity: input.checked ? 0.9 : 0.3
-                });
+                marker.setIcon(pinIcon(input.checked ? '#15703c' : '#1769aa'));
             };
             input.addEventListener('change', () => {
                 updateSelection();
@@ -79,20 +100,22 @@
             if (input.checked) points.push([lat, lng]);
         });
         const addressInput=document.getElementById('address-input');
+        const postalCodeInput=document.getElementById('postal-code-input');
         const addressButton=document.getElementById('address-search-button');
         const addressMessage=document.getElementById('address-message');
         const searchAddress=async()=>{
             const address=addressInput.value.trim();
-            if(!address){
-                addressMessage.textContent='住所を入力してください。';
+            const postalCode=postalCodeInput.value.trim();
+            if(!address&&!postalCode){
+                addressMessage.textContent='住所・施設名または郵便番号を入力してください。';
                 addressInput.focus();
                 return;
             }
             addressButton.disabled=true;
             addressButton.textContent='検索中...';
-            addressMessage.textContent='住所を検索しています。';
+            addressMessage.textContent='場所を検索しています。';
             try{
-                const params=new URLSearchParams({q:address});
+                const params=new URLSearchParams({q:address,postalCode});
                 const response=await fetch(`/api/geocode?${params}`,{
                     headers:{Accept:'application/json'},
                     credentials:'same-origin'
@@ -119,8 +142,8 @@
                 blank.querySelector('[name="longitudes"]').value=lngText;
                 redraw();
                 if(map){
-                    map.setView([lat,lng],16);
-                    addressMessage.textContent=`検索結果を座標に反映しました：${results.displayName||address}`;
+                    map.setView([lat,lng],18);
+                    addressMessage.textContent=`検索結果を反映しました。ピンをドラッグして位置を調整できます：${results.displayName||address||postalCode}`;
                 }else{
                     addressMessage.textContent='座標欄に反映しました。地図を表示できない場合はこの座標を保存できます。';
                 }
@@ -129,17 +152,19 @@
                 addressMessage.textContent='住所を検索できませんでした。しばらく待ってから再試行してください。';
             }finally{
                 addressButton.disabled=false;
-                addressButton.textContent='住所を検索';
+                addressButton.textContent='場所を検索';
             }
         };
-        if(addressInput&&addressButton&&addressMessage){
+        if(addressInput&&postalCodeInput&&addressButton&&addressMessage){
             addressButton.addEventListener('click',searchAddress);
-            addressInput.addEventListener('keydown',event=>{
+            const submitSearchOnEnter=event=>{
                 if(event.key==='Enter'){
                     event.preventDefault();
                     searchAddress();
                 }
-            });
+            };
+            addressInput.addEventListener('keydown',submitSearchOnEnter);
+            postalCodeInput.addEventListener('keydown',submitSearchOnEnter);
         }
         if(map){fit(map,points);map.on('click',event=>{
             const lat=event.latlng.lat.toFixed(7),lng=event.latlng.wrap().lng.toFixed(7);
