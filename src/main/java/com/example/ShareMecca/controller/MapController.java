@@ -78,9 +78,9 @@ public class MapController {
         if (result != null && !result.isEmpty()) {
           return Map.of(
               "found", true,
-              "latitude", Double.parseDouble(result.get("lat").asText()),
-              "longitude", Double.parseDouble(result.get("lon").asText()),
-              "displayName", result.path("display_name").asText(q));
+              "latitude", Double.parseDouble(result.get("lat").asString()),
+              "longitude", Double.parseDouble(result.get("lon").asString()),
+              "displayName", result.path("display_name").asString(q));
         }
       } catch (IOException e) {
         LOG.warn("Nominatim検索に失敗しました", e);
@@ -159,7 +159,7 @@ public class MapController {
     }
     for (JsonNode feature : results) {
       JsonNode properties = feature.path("properties");
-      String title = properties.path("title").asText("");
+      String title = properties.path("title").asString("");
       if (title.isEmpty()) {
         continue;
       }
