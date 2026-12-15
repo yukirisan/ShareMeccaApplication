@@ -1,0 +1,16 @@
+{
+  "properties": [
+    {
+      "name": "sharemecca.photos.directory",
+      "type": "java.lang.String",
+      "description": "新しくアップロードした聖地写真の保存先。SHAREMECCA_PHOTO_DIR で変更できます。",
+      "defaultValue": "./data/photos"
+    },
+    {
+      "name": "sharemecca.photos.legacy-directory",
+      "type": "java.lang.String",
+      "description": "既存の聖地写真を参照するための従来の保存先。",
+      "defaultValue": "./src/main/resources/static/images"
+    }
+  ]
+}

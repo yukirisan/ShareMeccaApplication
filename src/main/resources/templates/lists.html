@@ -1,43 +1,62 @@
 <!DOCTYPE html>
 <html lang="ja" xmlns:th="http://www.thymeleaf.org">
-  <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>聖地リスト | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
-    <link rel="stylesheet" th:href="@{/css/portal.css}">
-  </head>
-  <body>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/lists.css}">
+</head>
+<body>
     <div th:replace="~{fragments/header :: siteHeader}"></div>
-    
-    <main>
-      <a class="back-link" th:href="@{/mypage}">← マイページに戻る</a>
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">MY LISTS</p>
-          <h1>聖地リスト</h1>
-        </div>
-        
-        <a class="button" th:href="@{/lists/new}">＋ 新規リスト作成</a>
-      </div>
-      
-      <div class="cards">
-        <article class="card" th:each="l : ${lists}">
-          <p class="eyebrow" th:text="|${l.placeCount} SPOTS|"></p>
 
-          <h2>
-            <a th:href="@{/lists/{id}(id=${l.id})}" th:text="${l.title}"></a>
-          </h2>
-          
-          <p class="excerpt" th:text="${l.comment}"></p>
-          <a th:href="@{/lists/{id}/edit(id=${l.id})}">リストを編集 →</a>
-        </article>
-      </div>
-      
-      <p class="empty" th:if="${#lists.isEmpty(lists)}">
-        お気に入りの聖地をまとめたリストを作成しましょう。
-      </p>
-    
+    <section class="hero list-hero">
+        <div class="wrap">
+            <p class="eyebrow">MY LISTS</p>
+            <h1>お気に入りの聖地を、<br><span class="accent">リストに。</span></h1>
+            <p class="lead">好きな場所をまとめて、あなただけの聖地リストを作ろう。</p>
+            <a class="create-list-button" th:href="@{/lists/new}">＋ 新規リスト作成</a>
+        </div>
+    </section>
+
+    <main class="spots">
+        <div class="wrap">
+            <a class="more-link list-back-link" th:href="@{/mypage}">← マイページに戻る</a>
+
+            <div class="section-head">
+                <h2>あなたの聖地リスト</h2>
+                <div class="section-side">
+                    <span class="count" th:text="|${#lists.size(lists)} LISTS|">0 LISTS</span>
+                </div>
+            </div>
+
+            <div class="cards">
+                <article class="card list-card" th:each="l : ${lists}">
+                    <a class="list-card-link" th:href="@{/lists/{id}(id=${l.id})}">
+                        <div class="card-photo list-card-photo" aria-hidden="true">
+                            <span class="list-card-count" th:text="${l.placeCount}">0</span>
+                            <span>SPOTS</span>
+                        </div>
+                        <p class="card-work">MY LIST</p>
+                        <h3 th:text="${l.title}">リスト名</h3>
+                        <p class="card-place" th:text="${l.comment}">リストの説明</p>
+                    </a>
+                    <a class="more-link list-card-edit"
+                       th:href="@{/lists/{id}/edit(id=${l.id})}">リストを編集 →</a>
+                </article>
+            </div>
+
+            <p class="empty" th:if="${#lists.isEmpty(lists)}">
+                お気に入りの聖地をまとめたリストを作成しましょう。
+            </p>
+        </div>
     </main>
-  </body>
+
+    <footer class="site-footer">
+        てくてく
+        <span class="slash">/</span>
+        好きな物語の、その先へ。
+    </footer>
+</body>
 </html>

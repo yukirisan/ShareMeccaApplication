@@ -119,3 +119,36 @@ body.account-page {
   background: #fff4f1;
   color: #9f3024;
 }
+
+.account-password-field { position: relative; }
+.account-form .account-password-field input { padding-right: 56px; }
+.account-password-field input[type="password"]::-ms-reveal { display: none; }
+
+.account-password-field .toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid #e8c6b4;
+  border-radius: 50%;
+  background: #fff7f2;
+  color: #943a16;
+  cursor: pointer;
+}
+
+.account-password-field .toggle-password:hover { background: #fdeee3; }
+
+.account-password-field .toggle-password svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}

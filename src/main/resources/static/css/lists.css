@@ -1,0 +1,59 @@
+.create-list-button {
+	display: inline-block;
+	padding: 12px 22px;
+	border-radius: 999px;
+	background: var(--accent);
+	box-shadow: 0 6px 20px rgba(224, 102, 43, 0.16);
+	color: white;
+	font-size: 14px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.create-list-button:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 10px 24px rgba(224, 102, 43, 0.2);
+}
+
+.list-back-link {
+	display: inline-block;
+	margin-bottom: 20px;
+}
+
+.list-card-photo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	color: var(--accent);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+}
+
+.list-card-count {
+	font-size: 42px;
+	font-weight: 900;
+	line-height: 1.1;
+	letter-spacing: normal;
+}
+
+.list-card-link {
+	display: block;
+	color: inherit;
+	text-decoration: none;
+}
+
+.list-card-link:focus-visible,
+.list-card-edit:focus-visible,
+.create-list-button:focus-visible,
+.list-back-link:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+.list-card-edit {
+	display: inline-block;
+	margin: 12px 10px 0;
+}

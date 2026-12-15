@@ -6,18 +6,27 @@
     <title>聖地の登録・編集 | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" th:href="@{/css/place-form.css}">
   </head>
-  <body>
+  <body class="place-form-page">
     <div th:replace="~{fragments/header :: siteHeader}"></div>
-    
-    <main>
-      <a class="back-link" th:if="${postId == null}" th:href="@{/mypage/places}">← 自分が登録した聖地に戻る</a>
-      <a class="back-link" th:unless="${postId == null}" th:href="@{/mypage}">← マイページへ</a>
-      
-      <section class="card form-card">
+
+    <section class="hero">
+      <div class="wrap">
         <p class="eyebrow">SACRED PLACE</p>
         <h1 th:text="${postId == null ? '聖地を登録する' : '聖地を編集する'}"></h1>
+        <p class="lead">場所や写真を登録して、お気に入りの聖地を共有しましょう。</p>
+      </div>
+    </section>
+
+    <main class="spots place-form-main">
+      <div class="wrap">
+        <a class="more-link back-link" th:if="${postId == null}" th:href="@{/mypage/places}">← 自分が登録した聖地に戻る</a>
+        <a class="more-link back-link" th:unless="${postId == null}" th:href="@{/mypage}">← マイページへ</a>
+
+      <section class="card form-card place-form-card">
         <p class="error" th:if="${errorMessage}" th:text="${errorMessage}" role="alert"></p>
         
         <form th:action="${postId == null} ? @{/sacred-places} 
@@ -153,8 +162,15 @@
           </form>
         </section>
       </section>
+      </div>
     </main>
-    
+
+    <footer class="site-footer">
+      てくてく
+      <span class="slash">/</span>
+      好きな物語の、その先へ。
+    </footer>
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script th:src="@{/js/portal-map.js}" defer></script>
   </body>

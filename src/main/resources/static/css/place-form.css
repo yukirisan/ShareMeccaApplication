@@ -1,0 +1,125 @@
+.place-form-main {
+	max-width: none;
+	padding: 48px 0 56px;
+}
+
+.place-form-main .wrap {
+	max-width: 900px;
+}
+
+.place-form-main .back-link {
+	margin-bottom: 20px;
+}
+
+.place-form-card {
+	max-width: 900px;
+	margin: 0 auto;
+	padding: 28px;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: white;
+	box-shadow: 0 6px 20px rgba(224, 102, 43, 0.08);
+}
+
+.place-form-card:hover {
+	transform: none;
+	box-shadow: 0 6px 20px rgba(224, 102, 43, 0.08);
+}
+
+.place-form-card form > label {
+	color: var(--text);
+}
+
+.place-form-page input:not([type=checkbox]):not([type=hidden]),
+.place-form-page textarea {
+	border-color: var(--line);
+	border-radius: 10px;
+	color: var(--text);
+}
+
+.place-form-page input:not([type=checkbox]):not([type=hidden]):focus,
+.place-form-page textarea:focus {
+	border-color: var(--accent);
+	outline: 2px solid rgba(224, 102, 43, 0.18);
+}
+
+.place-form-page .required {
+	background: var(--hero-bg);
+	color: var(--accent);
+}
+
+.place-form-page .hint {
+	color: var(--sub);
+}
+
+.place-form-page fieldset {
+	border-color: var(--line);
+	border-radius: 12px;
+}
+
+.place-form-page .check-option {
+	border-color: var(--line);
+	background: #fffdfa;
+}
+
+.place-form-page .check-option:has(input:checked) {
+	border-color: var(--accent);
+	background: #fff7f1;
+}
+
+.place-form-page .check-option input {
+	accent-color: var(--accent);
+}
+
+.place-form-page button {
+	border-radius: 10px;
+	background: var(--accent);
+	color: white;
+}
+
+.place-form-page button:hover {
+	background: #ca5420;
+}
+
+.place-form-page .secondary {
+	border: 1px solid var(--accent);
+	background: white;
+	color: var(--accent);
+}
+
+.place-form-page .secondary:hover {
+	background: var(--hero-bg);
+}
+
+.place-form-page .large {
+	background: var(--accent);
+}
+
+.place-form-page .danger {
+	border: 1px solid #b73535;
+	background: white;
+	color: #b73535;
+}
+
+.place-form-page .danger:hover {
+	background: #b73535;
+	color: white;
+}
+
+.place-form-page .form-actions > a {
+	color: var(--accent);
+}
+
+.place-form-page :focus-visible {
+	outline-color: var(--accent);
+}
+
+@media (max-width: 650px) {
+	.place-form-main {
+		padding: 32px 0 48px;
+	}
+
+	.place-form-card {
+		padding: 21px 17px;
+	}
+}

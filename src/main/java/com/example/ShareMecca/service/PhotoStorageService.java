@@ -8,6 +8,7 @@ import java.util.UUID;
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -19,9 +20,28 @@ public class PhotoStorageService {
 
   private static final long MAX_FILE_SIZE = 5L * 1024 * 1024;
 
-  private final Path imageDirectory =
-      Path.of("src", "main", "resources", "static", "images")
-          .toAbsolutePath().normalize();
+  private final Path imageDirectory;
+  private final Path legacyDirectory;
+
+  public PhotoStorageService(
+      @Value("${sharemecca.photos.directory}") String imageDirectory,
+      @Value("${sharemecca.photos.legacy-directory}") String legacyDirectory) {
+    if (imageDirectory.isBlank() || legacyDirectory.isBlank()) {
+      throw new IllegalArgumentException("写真の保存先に空のディレクトリは指定できません。");
+    }
+    this.imageDirectory = Path.of(imageDirectory).toAbsolutePath().normalize();
+    this.legacyDirectory = Path.of(legacyDirectory).toAbsolutePath().normalize();
+  }
+
+  // 配信では現在の保存先を優先し、旧保存先にある写真も参照する。
+  public String[] resourceLocations() {
+    return new String[] {directoryUri(imageDirectory), directoryUri(legacyDirectory)};
+  }
+
+  private static String directoryUri(Path directory) {
+    String uri = directory.toUri().toString();
+    return uri.endsWith("/") ? uri : uri + "/";
+  }
 
   // 写真を保存するメソッド
   public String save(MultipartFile photo) throws IOException {
@@ -56,14 +76,15 @@ public class PhotoStorageService {
       throw new IllegalArgumentException("写真の保存先が正しくありません。");
     }
 
-    String fileName = photoPath.substring(photoPath.lastIndexOf('/') + 1);
-    Path destination = imageDirectory.resolve(fileName).normalize();
-
-    if (!destination.getParent().equals(imageDirectory)) {
+    String fileName = photoPath.substring(photoPath.indexOf('/', 1) + 1);
+    if (fileName.isEmpty() || fileName.contains("/") || fileName.contains("\\")
+        || fileName.contains(":") || fileName.equals(".") || fileName.equals("..")) {
       throw new IllegalArgumentException("写真の保存先が正しくありません。");
     }
 
-    Files.deleteIfExists(destination);
+    if (!Files.deleteIfExists(imageDirectory.resolve(fileName))) {
+      Files.deleteIfExists(legacyDirectory.resolve(fileName));
+    }
   }
 
   // ファイルの拡張子を検出するメソッド
