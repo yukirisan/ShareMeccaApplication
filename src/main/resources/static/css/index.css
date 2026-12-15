@@ -266,3 +266,56 @@ body {
     margin: 0;
     font-weight: 700;
 }
+
+/* ヘッダーと上の部分の背景をグラデーションにする（オレンジ → クリーム → 水色） */
+.top-bg {
+	background: linear-gradient(120deg, #ffe3d6, #fff4e6 45%, #dcecf7);
+}
+
+/* グラデーションが見えるように、ヘッダーを透明にする */
+.top-bg .site-header,
+.top-bg .site-header-inner {
+	background: transparent;
+	border-bottom: none;
+	box-shadow: none;
+}
+
+/* 上の部分のうすいオレンジをやめて、グラデーションを見せる */
+.top-bg .hero {
+	background-color: transparent;
+}
+
+/* 上の部分を、飾りを置く台にする */
+.hero {
+	position: relative;
+	overflow: hidden; /* 飾りがはみ出さないようにする */
+}
+
+/* 文字と検索バーを、飾りより手前に出す */
+.hero .wrap {
+	position: relative;
+	z-index: 1;
+}
+
+/* 左下の点線の道 */
+.hero::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: 30px;
+	width: 300px;
+	height: 110px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='110'%3E%3Cpath d='M4 104 C 80 104 100 34 170 42 S 260 84 294 40' fill='none' stroke='%23e0662b' stroke-opacity='.4' stroke-width='3' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+}
+
+/* 右上の地図のピン */
+.hero::after {
+	content: "";
+	position: absolute;
+	top: 36px;
+	right: 10%;
+	width: 30px;
+	height: 40px;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath d='M12 31s10-11 10-19A10 10 0 0 0 2 12c0 8 10 19 10 19Z' fill='%23e0662b'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain;
+	filter: drop-shadow(0 6px 8px rgba(224, 102, 43, 0.35)); /* ピンの影 */
+}
