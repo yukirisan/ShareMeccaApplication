@@ -1,0 +1,129 @@
+.admin-page {
+  --admin-ink: #3a2e2a;
+  --admin-muted: #6e5a50;
+  --admin-accent: #a43f16;
+  --admin-paper: #fcfaf8;
+  --admin-wash: #fdeee3;
+  --admin-line: #eadbd1;
+  --admin-shadow: 0 8px 24px #5f30120d;
+  background: var(--admin-paper);
+  color: var(--admin-ink);
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+.admin-page main a {
+  color: var(--admin-accent);
+}
+
+.admin-page main :focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+
+.admin-heading {
+  margin-bottom: 24px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--admin-line);
+  border-radius: 18px;
+  background: var(--admin-wash);
+}
+
+.admin-heading h1 {
+  margin: 0;
+}
+
+.admin-heading .back-link {
+  margin-bottom: 8px;
+}
+
+.admin-page .card,
+.admin-page .search,
+.admin-page .account-card {
+  border-color: var(--admin-line);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-page .admin-menu-card {
+  display: block;
+  min-height: 132px;
+  color: var(--admin-ink);
+  text-decoration: none;
+}
+
+.admin-menu-card h2,
+.admin-results h2 {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.admin-menu-card h2 {
+  color: var(--admin-accent);
+}
+
+.admin-menu-card h2::after {
+  margin-left: .5em;
+  content: "→" / "";
+}
+
+.admin-menu-card:hover {
+  border-color: var(--admin-accent);
+  background: #fff7f2;
+}
+
+.admin-menu-card p,
+.admin-results p,
+.admin-result-count {
+  margin: 0;
+  color: var(--admin-muted);
+}
+
+.admin-results p {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.admin-search .row {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-search input[type="search"] {
+  flex: 1 1 12rem;
+  border-color: var(--admin-line);
+}
+
+.admin-search input[type="search"]:focus {
+  border-color: var(--admin-accent);
+}
+
+.admin-search button,
+.admin-page main .button {
+  background: var(--admin-accent);
+  color: #fff;
+}
+
+.admin-search button:hover,
+.admin-page main .button:hover {
+  background: #853210;
+}
+
+.admin-search > a {
+  display: inline-block;
+  margin-top: 10px;
+}
+
+.admin-result-count {
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+.admin-page .empty {
+  border-color: var(--admin-line);
+  background: #fff;
+  color: var(--admin-muted);
+}
+
+.admin-page .muted,
+.admin-page .hint {
+  color: var(--admin-muted);
+}

@@ -379,9 +379,75 @@ legend {
   z-index: 0;
 }
 
-.map-pin-icon {
-  background: transparent;
-  border: 0;
+/* 公開地図の聖地一覧 */
+#public-map .place-map-popup {
+  color: var(--ink);
+  font-family: "Noto Sans JP", sans-serif;
+}
+
+#public-map .place-map-popup .leaflet-popup-content {
+  margin: 16px 18px;
+}
+
+#public-map .place-map-popup .leaflet-popup-close-button {
+  color: var(--green);
+  font-size: 20px;
+}
+
+.place-map-popup__heading {
+  margin: 0 0 10px;
+  padding-right: 12px;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.place-map-popup__list {
+  display: grid;
+  gap: 6px;
+  width: min(254px, calc(100vw - 116px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#public-map .place-map-popup__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f5f7f4;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+#public-map .place-map-popup__link::after {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+  content: "";
+}
+
+#public-map .place-map-popup__link:hover,
+#public-map .place-map-popup__link:focus-visible {
+  border-color: var(--green);
+  background: #e8f1ec;
+}
+
+#public-map .place-map-popup__link:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
 }
 
 .nationwide {

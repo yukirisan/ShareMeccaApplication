@@ -158,14 +158,54 @@
             if(!response.ok)throw Error('API error');return response.json();
         }).then(places=>{
             if(!Array.isArray(places))throw Error('invalid data');
-            const points=[];
-            places.forEach(p=>{
-                const lat=Number(p.latitude),lng=Number(p.longitude);if(!valid(lat,lng))return;points.push([lat,lng]);
-                const popup=document.createElement('div'),title=document.createElement('strong'),link=document.createElement('a');
-                title.textContent=p.title;link.textContent='聖地の詳細を見る';link.href=publicMap.dataset.detailBase+encodeURIComponent(p.id);
-                popup.append(title,document.createElement('br'),link);
-                L.marker([lat,lng],{icon:pinIcon('#1769aa')}).addTo(map).bindPopup(popup);
-            });fit(map,points);message.textContent=points.length?'ピンをクリックして詳細を確認できます。':'まだ場所が登録されていません。';
+            // 同じ座標の聖地を1つのピンにまとめる。
+            const locations = new Map();
+            for (const place of places) {
+                const latitude = Number(place.latitude);
+                const longitude = Number(place.longitude);
+                if (!valid(latitude, longitude)) continue;
+
+                const key = `${latitude},${longitude}`;
+                if (!locations.has(key)) {
+                    locations.set(key, { point: [latitude, longitude], places: [] });
+                }
+                locations.get(key).places.push(place);
+            }
+
+            const points = [];
+            for (const location of locations.values()) {
+                points.push(location.point);
+                const popup = document.createElement('div');
+                const sharedLocation = location.places.length > 1;
+                if (sharedLocation) {
+                    const heading = document.createElement('h2');
+                    heading.className = 'place-map-popup__heading';
+                    heading.textContent = `この地点の聖地（${location.places.length}件）`;
+                    popup.append(heading);
+                }
+
+                const list = document.createElement('ul');
+                list.className = 'place-map-popup__list';
+                for (const place of location.places) {
+                    const item = document.createElement('li');
+                    const link = document.createElement('a');
+                    link.className = 'place-map-popup__link';
+                    link.textContent = place.title;
+                    link.href = publicMap.dataset.detailBase + encodeURIComponent(place.id);
+                    item.append(link);
+                    list.append(item);
+                }
+                popup.append(list);
+                const markerOptions = sharedLocation
+                    ? { radius: 10, color: '#2f6757', fillOpacity: 0.65 }
+                    : { radius: 8 };
+                L.circleMarker(location.point, markerOptions).addTo(map)
+                    .bindPopup(popup, { className: 'place-map-popup', maxHeight: 240, minWidth: 0 });
+            }
+            fit(map, points);
+            message.textContent = points.length
+                ? 'ピンをクリックして聖地を選べます。'
+                : 'まだ場所が登録されていません。';
         }).catch(error=>{console.error(error);message.textContent='聖地を読み込めませんでした。再読み込みしてください。';});
     }
 })();

@@ -6,8 +6,9 @@
   <link rel="stylesheet" th:href="@{/css/common-header.css}">
   <link rel="stylesheet" th:href="@{/css/account.css}">
   <title>アカウント情報 | ShareMecca</title>
+  <link rel="stylesheet" th:if="${isAdmin}" th:href="@{/css/admin-theme.css}">
 </head>
-<body class="account-page">
+<body class="account-page" th:classappend="${isAdmin} ? 'admin-page' : ''">
   <div th:replace="~{fragments/header :: siteHeader(adminMenu=${isAdmin})}"></div>
 
   <main>
