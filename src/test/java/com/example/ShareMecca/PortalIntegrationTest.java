@@ -412,12 +412,71 @@ class PortalIntegrationTest {
     assertFalse(combined.body().contains("<h2>別のロケ地</h2>"));
   }
 
+  // パスワード変更後の通知と遷移先を、一般ユーザーと管理者で確認する。
+  @Test
+  void passwordChangeRedirectsByRole() throws Exception {
+    UserService users = context.getBean(UserService.class);
+    users.resister("regular", "Password123", "Password123");
+    users.initializeAdmin("operator", "Password123");
+    assertEquals(404, new Browser().get("/admin/account/complete").statusCode());
+
+    for (String name : List.of("regular", "operator")) {
+      Browser browser = new Browser();
+      String token = browser.token(browser.get("/login").body());
+      assertEquals(302, browser.post("/login",
+          "_csrf=" + token + "&name=" + name + "&password=Password123").statusCode());
+      String destination = name.equals("operator") ? "/admin/account/complete" : "/";
+      String update = "_csrf=" + token + "&name=" + name
+          + "&newPassword=Changed123&newPasswordConfirm=Changed123";
+      var rejected = browser.post("/account/update", update + "&currentPassword=Wrong123");
+      assertEquals(302, rejected.statusCode());
+      assertEquals("/account", URI.create(rejected.headers().firstValue("Location").orElseThrow()).getPath());
+      assertTrue(browser.get("/account").body().contains("現在のパスワードが正しくありません"));
+
+      var saved = browser.post("/account/update", update + "&currentPassword=Password123");
+      assertEquals(302, saved.statusCode());
+      assertEquals(destination, URI.create(saved.headers().firstValue("Location").orElseThrow()).getPath());
+      var result = browser.get(destination);
+      assertEquals(200, result.statusCode());
+      assertTrue(result.body().contains("アカウント情報を変更しました"));
+      assertTrue(users.authenticate(name, "Changed123").isPresent());
+      assertTrue(users.authenticate(name, "Password123").isEmpty());
+      assertTrue(browser.get(destination).body().contains("アカウント情報を変更しました"));
+      boolean admin = name.equals("operator");
+      assertTrue(result.body().contains("data-account-notice=\"" + (admin ? "redirect" : "hide") + "\""));
+      assertTrue(result.body().contains("src=\"/js/account-notice.js\""));
+      assertFalse(result.body().contains(admin ? "管理画面へ戻る" : ">閉じる</button>"));
+      assertEquals(200, browser.get("/js/account-notice.js").statusCode());
+      if (!admin) {
+        assertEquals(404, browser.get("/admin/account/complete").statusCode());
+      }
+      var dismissed = browser.post("/account/notice/dismiss", "_csrf=" + token);
+      assertEquals(302, dismissed.statusCode());
+      assertEquals(admin ? "/admin" : "/",
+          URI.create(dismissed.headers().firstValue("Location").orElseThrow()).getPath());
+      var afterDismiss = browser.get(destination);
+      assertEquals(admin ? 302 : 200, afterDismiss.statusCode());
+      assertFalse(afterDismiss.body().contains("アカウント情報を変更しました"));
+
+      var renamed = browser.post("/account/update",
+          "_csrf=" + token + "&name=" + name + "Renamed&currentPassword=Changed123");
+      assertEquals(302, renamed.statusCode());
+      assertEquals(destination,
+          URI.create(renamed.headers().firstValue("Location").orElseThrow()).getPath());
+      var renameResult = browser.get(destination);
+      assertEquals(200, renameResult.statusCode());
+      assertTrue(renameResult.body().contains("アカウント情報を変更しました"));
+      assertTrue(users.authenticate(name + "Renamed", "Changed123").isPresent());
+    }
+  }
+
   // HTTP経由でユーザー登録、ログイン、主要画面、編集、CSRF制御を確認する。
   @Test
   void httpFormsAndTemplates() throws Exception {
     Browser b = new Browser();
     assertEquals(200, b.get("/").statusCode());
     assertEquals(302, b.get("/mypage").statusCode());
+    assertEquals(302, b.get("/mypage/places").statusCode());
     String token = b.token(b.get("/register").body());
     String credentials = "name=alice&password=Password123&passwordConfirm=Password123";
     assertEquals(403, b.post("/register/complete", credentials).statusCode());
@@ -454,6 +513,18 @@ class PortalIntegrationTest {
       assertEquals(200, r.statusCode(), path + " " + r.body());
     }
     assertTrue(b.get("/mypage").body().contains("HTTP聖地"));
+    assertTrue(b.get("/mypage").body().contains("自分が登録した聖地をすべて見る"));
+    assertTrue(b.get("/lists").body().contains("マイページに戻る"));
+    service.savePlace(null, user("other"), form("他のユーザーの聖地"), List.of());
+    var myPlaces = b.get("/mypage/places");
+    assertEquals(200, myPlaces.statusCode());
+    assertTrue(myPlaces.body().contains("HTTP聖地"));
+    var newPlace = b.get("/sacred-places/new");
+    assertEquals(200, newPlace.statusCode());
+    assertTrue(newPlace.body().contains("href=\"/mypage/places\">← 自分が登録した聖地に戻る"));
+    assertTrue(Pattern.compile("href=\"/mypage/places\">\\s*キャンセル")
+        .matcher(newPlace.body()).find());
+    assertFalse(myPlaces.body().contains("他のユーザーの聖地"));
     assertEquals(200, b.get("/api/sacred-places").statusCode());
     assertEquals(403, b.post("/sacred-places/" + p + "/delete", "").statusCode());
     assertEquals(

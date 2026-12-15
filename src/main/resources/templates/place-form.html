@@ -12,7 +12,8 @@
     <div th:replace="~{fragments/header :: siteHeader}"></div>
     
     <main>
-      <a class="back-link" th:href="@{/mypage}">← マイページへ</a>
+      <a class="back-link" th:if="${postId == null}" th:href="@{/mypage/places}">← 自分が登録した聖地に戻る</a>
+      <a class="back-link" th:unless="${postId == null}" th:href="@{/mypage}">← マイページへ</a>
       
       <section class="card form-card">
         <p class="eyebrow">SACRED PLACE</p>
@@ -133,7 +134,7 @@
           
           <div class="form-actions">
             <button class="large" type="submit">保存する</button>
-            <a th:href="${postId == null} ? @{/mypage} 
+            <a th:href="${postId == null} ? @{/mypage/places}
                 : @{/sacred-places/{id}(id=${postId})}">
               キャンセル
             </a>
