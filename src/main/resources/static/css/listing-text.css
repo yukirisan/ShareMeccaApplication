@@ -1,0 +1,48 @@
+.entry-title,
+.entry-excerpt {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.entry-title-single {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-entry-title] {
+  position: relative;
+}
+
+[data-entry-title]:is(:hover, :focus-within) {
+  z-index: 2;
+}
+
+[data-entry-title]:is(:hover, :focus-within)::after {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(calc(100% - 12px), 26rem);
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #3a2e2a;
+  box-shadow: 0 4px 14px #3a2e2a30;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  pointer-events: none;
+  content: attr(data-entry-title) / "";
+}

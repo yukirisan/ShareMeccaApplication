@@ -6,6 +6,7 @@
     <title>トップ | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/index.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
 </head>
 <body>
     <div class="top-bg">
@@ -64,7 +65,7 @@
             <div class="cards">
                 <!-- 聖地のカード（6件まで）。カード全体がリンク -->
                 <a class="card" th:each="p, stat : ${places}" th:if="${stat.index < 6}"
-                   th:href="@{/sacred-places/{id}(id=${p.id})}">
+                   th:attr="data-entry-title=${p.title}" th:href="@{/sacred-places/{id}(id=${p.id})}">
 
                     <!-- 写真：あれば写真、なければうすいオレンジの箱 -->
                     <img th:if="${p.photoUrl != null}" th:src="${p.photoUrl}"
@@ -72,8 +73,8 @@
                     <div th:if="${p.photoUrl == null}" class="card-photo"></div>
 
                     <p class="card-work" th:text="|投稿：${p.userName}|">投稿：だれか</p>
-                    <h3 th:text="${p.title}">聖地名</h3>
-                    <p class="card-place" th:text="${p.comment}">コメント</p>
+                    <h3 class="entry-title" th:text="${p.title}">聖地名</h3>
+                    <p class="card-place entry-excerpt" th:text="${p.comment}">コメント</p>
                 </a>
             </div>
 

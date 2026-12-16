@@ -6,6 +6,7 @@
     <title>自分が登録した聖地 | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
   </head>
   <body>
     <div th:replace="~{fragments/header :: siteHeader}"></div>
@@ -18,7 +19,9 @@
       <p class="empty" th:if="${#lists.isEmpty(myPlaces)}">まだ聖地を登録していません。</p>
       <ul class="card link-list" th:unless="${#lists.isEmpty(myPlaces)}">
         <li th:each="place : ${myPlaces}">
-          <a th:href="@{/sacred-places/{id}(id=${place.id})}" th:text="${place.title}"></a>
+          <a th:href="@{/sacred-places/{id}(id=${place.id})}" th:attr="data-entry-title=${place.title}">
+            <span class="entry-title" th:text="${place.title}"></span>
+          </a>
         </li>
       </ul>
     </main>

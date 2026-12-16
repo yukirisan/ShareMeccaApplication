@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
     <link rel="stylesheet" th:href="@{/css/admin-theme.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
   </head>
   <body class="admin-page">
     <header th:replace="~{fragments/header :: siteHeader(adminMenu=true)}"></header>
@@ -26,8 +27,8 @@
       <p class="admin-result-count" th:text="|該当 ${#lists.size(places)}件|"></p>
       <p class="empty" th:if="${#lists.isEmpty(places)}">該当する聖地が見つかりません。</p>
       <div class="cards admin-results" th:unless="${#lists.isEmpty(places)}">
-        <article class="card" th:each="place : ${places}">
-          <h2>
+        <article class="card" th:each="place : ${places}" th:attr="data-entry-title=${place.title}">
+          <h2 class="entry-title">
             <a th:href="@{/sacred-places/{id}(id=${place.id},adminQuery=${q})}" th:text="${place.title}"></a>
           </h2>
           <p th:text="|投稿者：${place.userName}|"></p>

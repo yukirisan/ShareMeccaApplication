@@ -9,6 +9,7 @@
     <link rel="stylesheet" th:href="@{/css/mypage.css}">
     <!-- 共通ヘッダーのCSS -->
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
   </head>
   <body class="mypage-page">
     <div th:replace="~{fragments/header :: siteHeader}"></div>
@@ -17,7 +18,6 @@
       <!-- 上の見出し -->
       <div class="page-heading">
         <div>
-          <p class="eyebrow">MY PAGE</p>
           <h1>マイページ</h1>
           <p class="user-name" th:text="|${loginUserName} さん|"></p>
         </div>
@@ -34,7 +34,9 @@
 
         <ul class="link-list">
           <li th:each="p : ${myPlaces}">
-            <a th:href="@{/sacred-places/{id}(id=${p.id})}" th:text="${p.title}"></a>
+            <a th:href="@{/sacred-places/{id}(id=${p.id})}" th:attr="data-entry-title=${p.title}">
+              <span class="mypage-entry-title entry-title-single" th:text="${p.title}"></span>
+            </a>
           </li>
         </ul>
 
@@ -54,9 +56,9 @@
 
         <ul class="link-list">
           <li th:each="l : ${myLists}">
-            <a th:href="@{/lists/{id}(id=${l.id})}">
-              <span th:text="${l.title}"></span>
-              <span class="muted" th:text="|${l.placeCount}件|"></span>
+            <a th:href="@{/lists/{id}(id=${l.id})}" th:attr="data-entry-title=${l.title}">
+              <span class="mypage-entry-title entry-title-single" th:text="${l.title}"></span>
+              <span class="mypage-entry-count" th:text="|${l.placeCount}件|"></span>
             </a>
           </li>
         </ul>

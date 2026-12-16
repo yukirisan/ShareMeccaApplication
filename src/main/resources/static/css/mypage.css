@@ -32,22 +32,14 @@ body.mypage-page main {
 body.mypage-page .page-heading {
 	display: flex;
 	align-items: center;
-	justify-content: space-between; /* 左と右に分ける */
-	gap: 16px;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px 16px;
 }
 
 /* 一番上の見出しの下のすき間 */
 body.mypage-page main > .page-heading {
 	margin-bottom: 28px;
-}
-
-/* 「MY PAGE」 */
-body.mypage-page .eyebrow {
-	margin: 0 0 5px;
-	color: #e0662b;
-	font-size: 13px;
-	font-weight: 700;
-	letter-spacing: 0.15em; /* 文字の間を少しあける */
 }
 
 /* 「マイページ」の大きな文字 */
@@ -61,7 +53,8 @@ body.mypage-page h1 {
 /* 「〇〇 さん」 */
 body.mypage-page .user-name {
 	margin: 6px 0 0;
-	color: #8a7a72;
+	overflow-wrap: anywhere;
+	color: #6e5a50;
 	font-size: 14px;
 }
 
@@ -138,37 +131,48 @@ body.mypage-page .link-list {
 	list-style: none; /* ・の印を消す */
 }
 
-/* 1行ずつ線で区切る */
-body.mypage-page .link-list li {
-	border-top: 1px solid #f0e6de;
+body.mypage-page .link-list li + li {
+	margin-top: 8px;
 }
 
-/* 一番上の行は線なし */
-body.mypage-page .link-list li:first-child {
-	border-top: 0;
-}
-
-/* リストの1行（行全体を押せる） */
 body.mypage-page .link-list a {
 	display: flex;
-	justify-content: space-between; /* 名前を左、件数を右に */
-	padding: 14px 8px;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1px solid #eadbd1;
 	border-radius: 10px;
+	background: #fffcfa;
 	color: #3a2e2a;
 	font-size: 15px;
 	text-decoration: none;
 }
 
-/* マウスを乗せたら薄いオレンジに */
 body.mypage-page .link-list a:hover {
 	background: #fdeee3;
-	color: #e0662b;
+	color: #943a16;
 }
 
-/* 「3件」などの灰色の文字 */
-body.mypage-page .muted {
-	color: #8a7a72;
+body.mypage-page .link-list a:focus-visible {
+	outline: 2px solid #ad451c;
+	outline-offset: 2px;
+}
+
+.mypage-entry-title {
+	flex: 1;
+}
+
+.mypage-entry-count {
+	flex: 0 0 auto;
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #fdeee3;
+	color: #943a16;
 	font-size: 13px;
+	font-weight: 700;
+	white-space: nowrap;
 }
 
 /* まだ何もないとき */

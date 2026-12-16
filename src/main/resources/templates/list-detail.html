@@ -6,14 +6,15 @@
     <title>リストの詳細 | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:href="@{/css/lists.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
   </head>
-  <body>
+  <body class="list-detail-page">
     <div th:replace="~{fragments/header :: siteHeader}"></div>
     
     <main>
       <a class="back-link" th:href="@{/lists}">← 自分のリストへ</a>
-      <section class="card">
-        <p class="eyebrow">PILGRIMAGE LIST</p>
+      <section class="card list-summary">
         <h1 th:text="${list.title}"></h1>
         <p class="muted" th:text="|作成者：${list.userName} ／ ${list.placeCount}件|"></p>
         <p class="body-text" th:text="${list.comment}"></p>
@@ -23,18 +24,19 @@
       
       <h2 class="section-title">リストの聖地</h2>
       
-      <div class="cards">
-        <article class="card place-card" th:each="p : ${places}">
-
+      <div class="cards list-member-cards" th:unless="${#lists.isEmpty(places)}">
+        <article class="card place-card list-member-card" th:each="p : ${places}"
+            th:attr="data-entry-title=${p.title}">
           <a th:href="@{/sacred-places/{id}(id=${p.id})}">
-            <img th:if="${p.photoUrl != null}" th:src="${p.photoUrl}"
+            <img class="list-member-photo" th:if="${p.photoUrl != null}" th:src="${p.photoUrl}"
                 alt="聖地の写真" loading="lazy">
-            <div th:if="${p.photoUrl == null}" class="no-image">TEKUTEKU</div>
-            <h2 th:text="${p.title}"></h2>
+            <div class="list-member-photo no-image" th:if="${p.photoUrl == null}" aria-hidden="true"></div>
+            <div class="list-member-copy">
+              <h3 class="entry-title" th:text="${p.title}"></h3>
+              <p class="muted" th:text="|投稿者：${p.userName}|"></p>
+              <p class="entry-excerpt" th:text="${p.comment}"></p>
+            </div>
           </a>
-          
-          <p class="muted" th:text="|投稿者：${p.userName}|"></p>
-          <p class="excerpt" th:text="${p.comment}"></p>
         </article>
       </div>
       

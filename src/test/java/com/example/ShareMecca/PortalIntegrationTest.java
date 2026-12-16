@@ -406,17 +406,17 @@ class PortalIntegrationTest {
     Browser browser = new Browser();
     var tokyo = browser.get("/search?prefecture=%E6%9D%B1%E4%BA%AC%E9%83%BD");
     assertEquals(200, tokyo.statusCode());
-    assertTrue(tokyo.body().contains("<h2>共通ロケ地</h2>"));
-    assertFalse(tokyo.body().contains("<h2>別のロケ地</h2>"));
+    assertTrue(tokyo.body().contains("<h2 class=\"entry-title\">共通ロケ地</h2>"));
+    assertFalse(tokyo.body().contains("<h2 class=\"entry-title\">別のロケ地</h2>"));
     String kyotoSearch = "/search?prefecture=%E4%BA%AC%E9%83%BD%E5%BA%9C";
     var kyotoResults = browser.get(kyotoSearch);
     assertEquals(200, kyotoResults.statusCode());
-    assertTrue(kyotoResults.body().contains("<h2>共通ロケ地</h2>"));
-    assertTrue(kyotoResults.body().contains("<h2>別のロケ地</h2>"));
+    assertTrue(kyotoResults.body().contains("<h2 class=\"entry-title\">共通ロケ地</h2>"));
+    assertTrue(kyotoResults.body().contains("<h2 class=\"entry-title\">別のロケ地</h2>"));
     var combined = browser.get(kyotoSearch + "&q=%E5%85%B1%E9%80%9A");
     assertEquals(200, combined.statusCode());
-    assertTrue(combined.body().contains("<h2>共通ロケ地</h2>"));
-    assertFalse(combined.body().contains("<h2>別のロケ地</h2>"));
+    assertTrue(combined.body().contains("<h2 class=\"entry-title\">共通ロケ地</h2>"));
+    assertFalse(combined.body().contains("<h2 class=\"entry-title\">別のロケ地</h2>"));
   }
 
   // パスワード変更後の通知と遷移先を、一般ユーザーと管理者で確認する。
@@ -562,6 +562,16 @@ class PortalIntegrationTest {
     assertTrue(b.get("/mypage").body().contains("HTTP聖地"));
     assertTrue(b.get("/mypage").body().contains("自分が登録した聖地をすべて見る"));
     assertTrue(b.get("/lists").body().contains("マイページに戻る"));
+    for (String page : List.of("/lists", "/search?q=HTTP")) {
+      String stylesheet = page.equals("/lists") ? "lists" : "search-page";
+      String html = b.get(page).body();
+      for (String name : List.of("index", stylesheet)) {
+        Matcher css = Pattern.compile("href=\"(/css/" + name + "-[0-9a-f]{32}\\.css)\"")
+            .matcher(html);
+        assertTrue(css.find(), page + ": " + name);
+        assertEquals(200, b.get(css.group(1)).statusCode(), css.group(1));
+      }
+    }
     service.savePlace(null, user("other"), form("他のユーザーの聖地"), List.of());
     var myPlaces = b.get("/mypage/places");
     assertEquals(200, myPlaces.statusCode());

@@ -155,7 +155,7 @@ body {
 /* カードを3列にならべる */
 .cards {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 16px;
 }
 
@@ -196,18 +196,16 @@ body {
 
 /* 聖地名 */
 .card h3 {
+	overflow-wrap: anywhere;
 	margin: 0 10px 8px;
 	font-size: 17px;
 }
 
-/* コメント（灰色・1行まで、長いと「…」） */
+/* コメント */
 .card-place {
 	margin: 0 10px;
 	color: var(--sub);
 	font-size: 12px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
 /* 0件のとき */
@@ -239,7 +237,7 @@ body {
    ======================================== */
 @media (max-width: 860px) {
 	.cards {
-		grid-template-columns: repeat(2, 1fr);
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
@@ -249,7 +247,7 @@ body {
 	}
 
 	.cards {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 	}
 }
 

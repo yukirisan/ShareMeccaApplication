@@ -7,40 +7,29 @@
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/index.css}">
     <link rel="stylesheet" th:href="@{/css/lists.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
 </head>
 <body>
     <div th:replace="~{fragments/header :: siteHeader}"></div>
-
-    <section class="hero list-hero">
-        <div class="wrap">
-            <p class="eyebrow">MY LISTS</p>
-            <h1>お気に入りの聖地を、<br><span class="accent">リストに。</span></h1>
-            <p class="lead">好きな場所をまとめて、あなただけの聖地リストを作ろう。</p>
-            <a class="create-list-button" th:href="@{/lists/new}">＋ 新規リスト作成</a>
-        </div>
-    </section>
 
     <main class="spots">
         <div class="wrap">
             <a class="more-link list-back-link" th:href="@{/mypage}">← マイページに戻る</a>
 
-            <div class="section-head">
-                <h2>あなたの聖地リスト</h2>
-                <div class="section-side">
-                    <span class="count" th:text="|${#lists.size(lists)} LISTS|">0 LISTS</span>
+            <div class="list-heading">
+                <div>
+                    <h1>聖地リスト</h1>
+                    <p class="list-total" th:text="|${#lists.size(lists)}件のリスト|">0件のリスト</p>
                 </div>
+                <a class="create-list-button" th:href="@{/lists/new}">＋ 新規リスト作成</a>
             </div>
 
-            <div class="cards">
-                <article class="card list-card" th:each="l : ${lists}">
+            <div class="cards list-cards" th:unless="${#lists.isEmpty(lists)}">
+                <article class="card list-card" th:each="l : ${lists}" th:attr="data-entry-title=${l.title}">
                     <a class="list-card-link" th:href="@{/lists/{id}(id=${l.id})}">
-                        <div class="card-photo list-card-photo" aria-hidden="true">
-                            <span class="list-card-count" th:text="${l.placeCount}">0</span>
-                            <span>SPOTS</span>
-                        </div>
-                        <p class="card-work">MY LIST</p>
-                        <h3 th:text="${l.title}">リスト名</h3>
-                        <p class="card-place" th:text="${l.comment}">リストの説明</p>
+                        <p class="list-card-count" th:text="|聖地 ${l.placeCount}件|">聖地 0件</p>
+                        <h2 class="entry-title" th:text="${l.title}">リスト名</h2>
+                        <p class="list-card-description entry-excerpt" th:text="${l.comment}">リストの説明</p>
                     </a>
                     <a class="more-link list-card-edit"
                        th:href="@{/lists/{id}/edit(id=${l.id})}">リストを編集 →</a>

@@ -6,6 +6,7 @@
     <title>リストの作成・編集 | てくてく</title>
     <link rel="stylesheet" th:href="@{/css/common-header.css}">
     <link rel="stylesheet" th:href="@{/css/portal.css}">
+    <link rel="stylesheet" th:href="@{/css/listing-text.css}">
   </head>
   <body>
     <div th:replace="~{fragments/header :: siteHeader}"></div>
@@ -39,14 +40,14 @@
             </p>
 
             <div class="place-options">
-              <label class="check-option" th:each="p : ${places}">
+              <label class="check-option" th:each="p : ${places}" th:attr="data-entry-title=${p.title}">
                 <input type="checkbox" name="sacredPlaceIds"th:value="${p.id}"
                     th:checked="${form.sacredPlaceIds != null
                          and #lists.contains(form.sacredPlaceIds,p.id)}">
                 <span>
-                  <strong th:text="${p.title}"></strong>
+                  <strong class="entry-title" th:text="${p.title}"></strong>
                   <small th:text="|投稿者：${p.userName}|"></small>
-                  <span class="excerpt" th:text="${p.comment}"></span>
+                  <span class="entry-excerpt" th:text="${p.comment}"></span>
                 </span>
                     
                 <a th:href="@{/sacred-places/{id}(id=${p.id})}" target="_blank"
