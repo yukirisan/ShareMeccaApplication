@@ -12,6 +12,10 @@
 body.search-page {
 	min-height: 100vh;
 	margin: 0;
+	--text: #3a2e2a;
+	--sub: #8a7a72;
+	--accent: #e0662b;
+	--line: #f0e6de;
 	color: #3a2e2a; /* 文字の色（こげ茶） */
 	/* ふんわりしたオレンジの背景（ログイン画面と同じ） */
 	background:
@@ -19,6 +23,20 @@ body.search-page {
 		radial-gradient(ellipse at 94% 46%, rgba(255, 236, 214, 0.6), transparent 30rem),
 		#fcfaf8;
 	font-family: "Noto Sans JP", sans-serif;
+}
+
+body.search-page .hero {
+	text-align: center;
+}
+
+body.search-page .hero .wrap {
+	max-width: 1000px;
+	margin: 0 auto;
+	padding: 0 24px;
+}
+
+body.search-page .search-filters {
+	margin: 0 auto;
 }
 
 /* 中身を真ん中に置く */
