@@ -299,11 +299,8 @@ body {
 .hero::before {
 	content: "";
 	position: absolute;
-	left: 0;
-	bottom: 30px;
-	width: 300px;
-	height: 110px;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='110'%3E%3Cpath d='M4 104 C 80 104 100 34 170 42 S 260 84 294 40' fill='none' stroke='%23e0662b' stroke-opacity='.4' stroke-width='3' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+	inset: 0;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 72 C 5 98 11 98 15 89 S 23 80 28 91 S 38 99 44 93 S 54 85 60 93 S 71 100 77 90 S 85 78 82 66 S 93 56 88 46 S 83 34 88 29 S 89 25 88.8 22' fill='none' stroke='%23e0662b' stroke-opacity='.4' stroke-width='3' stroke-dasharray='2 12' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
 
 /* 右上の地図のピン */

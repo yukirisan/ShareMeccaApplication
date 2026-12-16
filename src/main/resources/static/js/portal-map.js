@@ -100,13 +100,11 @@
             if (input.checked) points.push([lat, lng]);
         });
         const addressInput=document.getElementById('address-input');
-        const postalCodeInput=document.getElementById('postal-code-input');
         const addressButton=document.getElementById('address-search-button');
         const addressMessage=document.getElementById('address-message');
         const searchAddress=async()=>{
             const address=addressInput.value.trim();
-            const postalCode=postalCodeInput.value.trim();
-            if(!address&&!postalCode){
+            if(!address){
                 addressMessage.textContent='住所・施設名または郵便番号を入力してください。';
                 addressInput.focus();
                 return;
@@ -115,7 +113,7 @@
             addressButton.textContent='検索中...';
             addressMessage.textContent='場所を検索しています。';
             try{
-                const params=new URLSearchParams({q:address,postalCode});
+                const params=new URLSearchParams({q:address});
                 const response=await fetch(`/api/geocode?${params}`,{
                     headers:{Accept:'application/json'},
                     credentials:'same-origin'
@@ -143,7 +141,7 @@
                 redraw();
                 if(map){
                     map.setView([lat,lng],18);
-                    addressMessage.textContent=`検索結果を反映しました。ピンをドラッグして位置を調整できます：${results.displayName||address||postalCode}`;
+                    addressMessage.textContent=`検索結果を反映しました。ピンをドラッグして位置を調整できます：${results.displayName||address}`;
                 }else{
                     addressMessage.textContent='座標欄に反映しました。地図を表示できない場合はこの座標を保存できます。';
                 }
@@ -155,7 +153,7 @@
                 addressButton.textContent='場所を検索';
             }
         };
-        if(addressInput&&postalCodeInput&&addressButton&&addressMessage){
+        if(addressInput&&addressButton&&addressMessage){
             addressButton.addEventListener('click',searchAddress);
             const submitSearchOnEnter=event=>{
                 if(event.key==='Enter'){
@@ -164,7 +162,6 @@
                 }
             };
             addressInput.addEventListener('keydown',submitSearchOnEnter);
-            postalCodeInput.addEventListener('keydown',submitSearchOnEnter);
         }
         if(map){fit(map,points);map.on('click',event=>{
             const lat=event.latlng.lat.toFixed(7),lng=event.latlng.wrap().lng.toFixed(7);
